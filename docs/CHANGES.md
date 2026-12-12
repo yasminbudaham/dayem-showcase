@@ -1,0 +1,64 @@
+# What changed on 12 Dec | ما الذي تغيّر في 12 ديسمبر
+
+Check-in 2 was submitted on 10 Dec. These changes were made after it, on GitHub only. Each picture shows **before** (Check-in 2) and **after**.
+
+## Summary
+| Area | Before (10 Dec) | After (12 Dec) |
+|---|---|---|
+| Name | Producer | **Business owner**, everywhere (app, guides, README, survey) |
+| Users | Buyer (no account), producer, admin | Guest buyer, **registered buyer**, business owner, **business manager**, admin (**one or more**) |
+| Saving businesses | Anyone, on that phone | Registered buyers only (❤️ My businesses), so it works on any phone later |
+| Order | Name, mobile, pickup or delivery | Delivery: contact method, emirate, area and **address (required)**. Pickup: **shop address** and how the buyer wants the location |
+| Products | Name and price | **Up to 5 photos**, optional description, **discounts** (% or first N buyers) with price before and after and "only X left" |
+| Business owner dashboard | Numbers only | **Clickable numbers** with full reports by day, week, month and year, Excel download |
+| Customers | Not there | Repeat buyers, **loyalty** (every 5 orders a gift), **birthdays** (only if the buyer agrees), WhatsApp messages |
+| QR cards | Made by hand, with a website address box | **Made automatically** when a business joins, plus a **payment card** if bank details are added. Admins don't see them |
+| Admin | One admin, My producers and Track pages | **Who is logged in**, several admins, **people and access** (approve, stop, remove, add managers and admins with a position) |
+| Events | Not there | 🎪 **Events at the stalls**: live demonstrations, fresh batches, workshops |
+| Sign in | Producer / admin login with a demo box | One page with **"I am a"**, Sign in and Join tabs, demo accounts in the guide only |
+| Register a business | Long form | **One screen, no scrolling**, with 4 steps |
+| Judge | Admin or producer (Um Saeed) | Admin or business owner of **YBME by Yasmin** (@ybme.yasminbudaham) |
+| Look | Times New Roman for Arabic | **El Messiri and Tajawal** Arabic fonts, **animated logo loader**, footer in English only or Arabic only with 🍃 |
+| Example label | None | "Example businesses for the prototype. Real Al Dhafra home businesses will be added soon." |
+| Survey | 4 surveys | "Who can fill this" intro, **filling on behalf of someone**, and **would you open an account? Yes / Maybe / No and why**, with a report |
+
+## Pictures
+![Home](changes/01-home.jpg)
+![Shop](changes/02-shop.jpg)
+![Sign in](changes/03-sign-in.jpg)
+![Business owner dashboard](changes/04-owner-dashboard.jpg)
+![QR cards](changes/05-qr-cards.jpg)
+![Customers](changes/06-customers.jpg)
+![Reports](changes/07-reports.jpg)
+![Pickup](changes/08-pickup.jpg)
+![Events](changes/09-events.jpg)
+![Admin](changes/10-admin.jpg)
+![My businesses](changes/11-my-businesses.jpg)
+![Register your business](changes/12-register-business.jpg)
+![Judge as YBME](changes/13-judge-ybme.jpg)
+![Arabic font](changes/14-arabic-font.jpg)
+
+## Files changed
+`app.js` (rewritten), `data.js` (rewritten), `index.html`, `styles.css`, `sw.js`, `manifest.json`, `favicon.ico` (new), `fonts/` (new), `survey/index.html`, `README.md`, `README.ar.md`, every file in `docs/` that mentions producers, new `docs/CHANGES.md`, `docs/DATABASE_PLAN.md`, `docs/Dayem_Register_a_Business_Guide.docx`, `docs/videos/`, `docs/changes/`. Removed: `docs/producer.jpg` (now `docs/owner.jpg`).
+
+---
+
+<div dir="rtl">
+
+## بالعربي
+سُلّمت المرحلة الثانية في 10 ديسمبر، وهذه التغييرات بعدها على GitHub فقط.
+- **"المنتج" أصبح "صاحب المشروع"** في كل مكان.
+- **مستخدمون جدد:** مشتري مسجّل، مدير حساب المشروع، وأكثر من مشرف.
+- **الحفظ** للمشتري المسجّل فقط (❤️ مشاريعي).
+- **الطلب:** التوصيل يطلب طريقة التواصل والعنوان (إجباري)، والاستلام يعرض عنوان المتجر وطريقة إرسال الموقع.
+- **المنتجات:** حتى 5 صور، وصف اختياري، وخصومات بالسعر قبل وبعد و"باقي X".
+- **لوحة صاحب المشروع:** أرقام قابلة للضغط مع تقارير باليوم والأسبوع والشهر والسنة.
+- **الزبائن:** المتكررون، الولاء، أعياد الميلاد (بموافقة المشتري).
+- **بطاقات QR تلقائية** مع بطاقة دفع عند إضافة الحساب البنكي، ولا يراها المشرف.
+- **المشرف:** من دخل الآن، الأشخاص والصلاحيات، إضافة مدير أو مشرف مع المنصب.
+- **الفعاليات** في البسطات.
+- **صفحة دخول واحدة** مع "أنا"، و**تسجيل المشروع في شاشة واحدة**.
+- **خط عربي جديد** وشاشة تحميل متحركة وتذييل عربي فقط أو إنجليزي فقط.
+- **الاستبيان:** من يمكنه التعبئة، التعبئة نيابة عن شخص، وسؤال فتح الحساب مع السبب.
+
+</div>

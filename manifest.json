@@ -1,7 +1,7 @@
 {
   "name": "Dayem - Min Al Dhafra | دايم - من الظفرة",
   "short_name": "Dayem",
-  "description": "Save Al Dhafra home-business producers and order again all year.",
+  "description": "Save Al Dhafra home businesses and order again all year.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
