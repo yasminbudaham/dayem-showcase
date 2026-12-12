@@ -36,14 +36,14 @@ Passwords are **not** in this table. Supabase keeps them safely in its own sign-
 ### 2. `businesses`
 | Field | Type | Example | Notes |
 |---|---|---|---|
-| id | text | ybme | Used in the QR card link |
+| id | text | umsaeed | Used in the QR card link |
 | owner_id | uuid | the owner's profile | |
-| name_en, name_ar | text | YBME by Yasmin | |
+| name_en, name_ar | text | Um Saeed Dates | |
 | category | text | gifts / dates / food / sadu / oud / honey | |
 | area | text | liwa / other | |
 | about_en, about_ar | text | | |
 | whatsapp | text | 9715xxxxxxxx | |
-| instagram | text | ybme.yasminbudaham | Shown as a link on the shop |
+| socials | jsonb | [{"type":"instagram","url":"https://instagram.com/..."}, {"type":"tiktok",...}] | As many social media and website links as the business has, shown on the shop |
 | address_en, address_ar, map_link | text | Liwa Village souq, row A | For pickup |
 | delivery | boolean | true | |
 | pickup | boolean | true | |

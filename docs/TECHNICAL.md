@@ -2,7 +2,7 @@
 
 ## Built with
 - Plain HTML, CSS and JavaScript. No build step, no server needed.
-- `index.html` app shell, loader and footer · `app.js` all pages, sign in, dashboards and reports · `data.js` example businesses, products, discounts, categories, areas, events and demo accounts (edit it to add businesses) · `styles.css` design
+- `index.html` app shell, loader and footer · `app.js` all pages, sign in, dashboards and reports · `data.js` example businesses, products, discounts, categories, areas, events and demo accounts (edit it to add businesses) · `icons.js` the line icons used in the menu and buttons · `styles.css` design
 - `survey/index.html` field survey app for the souq (business owners, visitors, staff, souq office), with photos and Excel export
 - `vendor/qrcode.js` QR codes (MIT licence, Kazuhiko Arase)
 - `fonts/` Arabic fonts El Messiri (titles) and Tajawal (text), SIL Open Font Licence. They apply only to Arabic letters; English stays in Times New Roman
@@ -10,7 +10,7 @@
 - Product photos are made smaller in the browser before they are saved (up to 5 per product)
 
 ## Where data is saved
-- Today: in the browser of each device (localStorage, key `dy_db3`). Orders, accounts, saves and products stay on that device. Passwords are scrambled with SHA-256.
+- Today: in the browser of each device (localStorage, key `dy_db4`). Orders, accounts, saves and products stay on that device. Passwords are scrambled with SHA-256.
 - Next: a shared online database (Supabase), so orders reach business owners' phones and accounts work on any phone. Sign in with Google comes with it. Full plan: [DATABASE_PLAN.md](DATABASE_PLAN.md).
 
 ## Run it
@@ -24,7 +24,6 @@
 |---|---|
 | Dayem_Proposal_Updated.pdf / .docx | Proposal: the idea, how it grew, what works today |
 | Dayem_Guide_for_Judges.docx | Guide for judges and for running the project |
-| Dayem_Register_a_Business_Guide.docx | Step-by-step guide with pictures for a business owner (example: YBME by Yasmin) |
 | TRY_THE_DEMO.md | Demo accounts and a walkthrough |
 | CHANGES.md | What changed on 12 Dec, with before and after pictures |
 | DATABASE_PLAN.md | The tables, what goes in and out, and who can see what |

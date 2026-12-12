@@ -2,7 +2,7 @@
 
 Live link: https://yasminbudaham.github.io/dayem-showcase/
 
-The businesses in the demo are **examples for the prototype**. Real Al Dhafra home businesses will be added soon. YBME by Yasmin is a real small business (Instagram @ybme.yasminbudaham) used as the demo shop for business owners.
+The businesses in the demo are **examples for the prototype**. Real Al Dhafra home businesses will be added soon.
 
 ## Demo accounts
 Press **Sign in / Join**, choose who you are in **I am a**, then sign in. Buyers can browse and order without an account.
@@ -10,13 +10,12 @@ Press **Sign in / Join**, choose who you are in **I am a**, then sign in. Buyers
 | I am a | Username | Password | What you see |
 |---|---|---|---|
 | 🛍️ Buyer | fatima | Buyer@2026 | My businesses (saved), My orders, Profile |
-| 🧺 Business owner | ybme | Ybme@2026 | YBME by Yasmin: orders, products, QR cards, customers, reports |
 | 🧺 Business owner | umsaeed | Dates@2026 | Um Saeed Dates (the most orders, loyalty and birthdays) |
 | 🧺 Business owner | sadu | Sadu@2026 | Bint Al Sadu |
 | 🤝 Business manager | saeed | Manage@2026 | Manages Um Saeed Dates for the owner |
 | 🎛️ Admin | admin | Admin@2026 | Control room (Yasmin, Dayem founder) |
 | 🎛️ Admin | support | Support@2026 | Control room (Aisha, business support) |
-| Judge (any type) | judge | Judge@2026 | Pop-up: continue as Admin or Business owner (YBME) |
+| Judge (any type) | judge | Judge@2026 | Pop-up: continue as Admin or Business owner (Um Saeed Dates) |
 
 ## Try it in 4 minutes
 1. **Guest buyer:** open **Um Saeed Dates** → add Khalas dates with **+** (see the discount and "discounts left") → **Delivery** → contact method, emirate, area and address → **Send order**. Keep the order number.
@@ -47,7 +46,6 @@ Today the demo saves data in the browser of each device, so an order sent on one
 | أنا | اسم المستخدم | كلمة المرور |
 |---|---|---|
 | 🛍️ مشتري | fatima | Buyer@2026 |
-| 🧺 صاحب مشروع (YBME) | ybme | Ybme@2026 |
 | 🧺 صاحب مشروع (تمور أم سعيد) | umsaeed | Dates@2026 |
 | 🤝 مدير حساب مشروع | saeed | Manage@2026 |
 | 🎛️ مشرف | admin | Admin@2026 |

@@ -18,13 +18,9 @@ const DAYEM = {
     { id: "ready",     en: "Ready / on the way",          ar: "جاهز / في الطريق" },
     { id: "done",      en: "Delivered",                   ar: "تم التسليم" }
   ],
-  /* products: [English, Arabic, price in AED, icon, optional discount] - discount: { pct, firstN } (firstN = only the first N buyers) */
+  /* products: [English, Arabic, price in AED, icon, optional discount] - discount: { pct, firstN } (firstN = only the first N buyers)
+     socials: optional list of the business's social media and website links, e.g. [{ type: "instagram", url: "https://instagram.com/..." }] */
   businesses: [
-    { id: "ybme", owner: "ybme", en: "YBME by Yasmin", ar: "YBME من ياسمين", cat: "gifts", area: "other", whatsapp: "971500000009", instagram: "ybme.yasminbudaham",
-      address: "Dubai (guest seller at festival pop-ups)", addressAr: "دبي (بائعة ضيفة في أسواق المهرجانات)", map: "https://maps.google.com/?q=Dubai",
-      storyEn: "Handmade punch needle pieces, Bu Teela jalabiyas and stationery, made at home by Yasmin. Guest seller from Dubai.",
-      storyAr: "قطع بانش نيدل وجلابيات بو تيلة وقرطاسية مصنوعة يدوياً في البيت على يد ياسمين. بائعة ضيفة من دبي.",
-      products: [["Punch needle hoop, UAE flag", "طارة بانش نيدل بعلم الإمارات", 85, "🧵", { pct: 15, firstN: 10 }], ["Bu Teela jalabiya", "جلابية بو تيلة", 250, "👗"], ["Handmade notebook", "دفتر مصنوع يدوياً", 35, "📓"]] },
     { id: "umsaeed", owner: "umsaeed", en: "Um Saeed Dates", ar: "تمور أم سعيد", cat: "dates", area: "liwa", whatsapp: "971500000001",
       address: "Mezaira'a, Liwa, near the date market", addressAr: "مزيرعة، ليوا، قرب سوق التمور", map: "https://maps.google.com/?q=Mezairaa+Liwa",
       storyEn: "Family date farm in Liwa for three generations. Khalas and Khenaizi, plus date paste for home cooking.",
@@ -55,17 +51,15 @@ const DAYEM = {
   events: [
     { biz: "luqaimat", en: "Fresh luqaimat made live at the stall", ar: "لقيمات طازجة تُحضّر مباشرة في البسطة", where: "Liwa Village souq, row B", whereAr: "سوق قرية ليوا، الصف ب", start: -0.5, hours: 2 },
     { biz: "bintsadu", en: "Sadu weaving demonstration", ar: "عرض حي لنسج السدو", where: "Liwa Village souq, crafts corner", whereAr: "سوق قرية ليوا، ركن الحرف", day: 0, hour: 19, hours: 1.5 },
-    { biz: "umsaeed", en: "New Khalas harvest: tasting", ar: "حصاد خلاص جديد: تذوق", where: "Liwa Village souq, row A", whereAr: "سوق قرية ليوا، الصف أ", day: 1, hour: 17, hours: 3 },
-    { biz: "ybme", en: "Punch needle mini workshop", ar: "ورشة بانش نيدل مصغرة", where: "Liwa Village souq, guest sellers", whereAr: "سوق قرية ليوا، البائعون الضيوف", day: 2, hour: 18, hours: 1 }
+    { biz: "umsaeed", en: "New Khalas harvest: tasting", ar: "حصاد خلاص جديد: تذوق", where: "Liwa Village souq, row A", whereAr: "سوق قرية ليوا، الصف أ", day: 1, hour: 17, hours: 3 }
   ],
   /* Demo accounts. Saved (password scrambled) in the app's database the first time it opens.
      kind: "buyer" (registered buyer), "owner" (business owner), "manager" (runs a business account for an owner),
-     "admin" (many admins, each with a position). The judge account can continue as Admin or as Business owner (YBME). */
+     "admin" (many admins, each with a position). The judge account can continue as Admin or as Business owner (Um Saeed Dates). */
   demoAccounts: [
-    { name: "Judge (demo)",     username: "judge",    password: "Judge@2026", kind: "admin", roles: ["admin", "owner"], biz: ["ybme"], position: "Hackathon judge" },
+    { name: "Judge (demo)",     username: "judge",    password: "Judge@2026", kind: "admin", roles: ["admin", "owner"], biz: ["umsaeed"], position: "Hackathon judge" },
     { name: "Yasmin Budaham",   username: "admin",    password: "Admin@2026", kind: "admin", roles: ["admin"], position: "Dayem founder" },
     { name: "Aisha (Dayem support)", username: "support", password: "Support@2026", kind: "admin", roles: ["admin"], position: "Business support" },
-    { name: "Yasmin (YBME)",    username: "ybme",     password: "Ybme@2026",  kind: "owner", roles: ["owner"], biz: ["ybme"] },
     { name: "Um Saeed",         username: "umsaeed",  password: "Dates@2026", kind: "owner", roles: ["owner"], biz: ["umsaeed"] },
     { name: "Bint Al Sadu",     username: "sadu",     password: "Sadu@2026",  kind: "owner", roles: ["owner"], biz: ["bintsadu"] },
     { name: "Saeed (manages Um Saeed Dates)", username: "saeed", password: "Manage@2026", kind: "manager", roles: ["manager"], biz: ["umsaeed"], position: "Son of the owner" },

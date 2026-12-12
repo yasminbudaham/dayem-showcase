@@ -1,3 +1,17 @@
+# Version 4 (12 Dec, afternoon) | النسخة 4
+
+| Area | Change |
+|---|---|
+| YBME | Removed from the demo (shop, events, account and pictures). The judge now continues as Admin or as the owner of Um Saeed Dates |
+| Social media | A business can add **as many social media links as it has** (Instagram, TikTok, Snapchat, X, Facebook, YouTube, website, other): when joining, and later in **My business, Shop details**. Buyers see them all on the shop |
+| Tab | Tab icon has a transparent background |
+| Menu | New line icons. The menu and the logo **stay in the same place in English and Arabic**; only the words change. Logo on the left, language button on the right |
+| Phone home | The first screen fits the phone. The bottom menu appears once you start scrolling |
+| Loader | Bigger logo, no rings and no repeated name |
+| How it works | New icons, and each step opens something: Scan (example QR card), Save (free account), Order again (shops or My orders), Receive (pickup and delivery) |
+| Numbers | Icons, numbers that count up, and each opens a ranking of businesses (most saved, most ordered, most buyers who came back) |
+| Sign in | No repeated logo or icons: one icon for the account type |
+
 # What changed on 12 Dec | ما الذي تغيّر في 12 ديسمبر
 
 Check-in 2 was submitted on 10 Dec. These changes were made after it, on GitHub only. Each picture shows **before** (Check-in 2) and **after**.
@@ -17,7 +31,7 @@ Check-in 2 was submitted on 10 Dec. These changes were made after it, on GitHub 
 | Events | Not there | 🎪 **Events at the stalls**: live demonstrations, fresh batches, workshops |
 | Sign in | Producer / admin login with a demo box | One page with **"I am a"**, Sign in and Join tabs, demo accounts in the guide only |
 | Register a business | Long form | **One screen, no scrolling**, with 4 steps |
-| Judge | Admin or producer (Um Saeed) | Admin or business owner of **YBME by Yasmin** (@ybme.yasminbudaham) |
+| Judge | Admin or producer (Um Saeed) | Admin or business owner of **Um Saeed Dates** |
 | Look | Times New Roman for Arabic | **El Messiri and Tajawal** Arabic fonts, **animated logo loader**, footer in English only or Arabic only with 🍃 |
 | Example label | None | "Example businesses for the prototype. Real Al Dhafra home businesses will be added soon." |
 | Survey | 4 surveys | "Who can fill this" intro, **filling on behalf of someone**, and **would you open an account? Yes / Maybe / No and why**, with a report |
@@ -35,11 +49,10 @@ Check-in 2 was submitted on 10 Dec. These changes were made after it, on GitHub 
 ![Admin](changes/10-admin.jpg)
 ![My businesses](changes/11-my-businesses.jpg)
 ![Register your business](changes/12-register-business.jpg)
-![Judge as YBME](changes/13-judge-ybme.jpg)
 ![Arabic font](changes/14-arabic-font.jpg)
 
 ## Files changed
-`app.js` (rewritten), `data.js` (rewritten), `index.html`, `styles.css`, `sw.js`, `manifest.json`, `favicon.ico` (new), `fonts/` (new), `survey/index.html`, `README.md`, `README.ar.md`, every file in `docs/` that mentions producers, new `docs/CHANGES.md`, `docs/DATABASE_PLAN.md`, `docs/Dayem_Register_a_Business_Guide.docx`, `docs/videos/`, `docs/changes/`. Removed: `docs/producer.jpg` (now `docs/owner.jpg`).
+`app.js` (rewritten), `data.js` (rewritten), `index.html`, `styles.css`, `sw.js`, `manifest.json`, `favicon.ico` (new), `fonts/` (new), `survey/index.html`, `README.md`, `README.ar.md`, every file in `docs/` that mentions producers, new `docs/CHANGES.md`, `docs/DATABASE_PLAN.md`, `docs/videos/`, `docs/changes/`. Removed: `docs/producer.jpg` (now `docs/owner.jpg`).
 
 ---
 

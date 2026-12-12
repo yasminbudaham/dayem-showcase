@@ -20,7 +20,7 @@ Home and family businesses in Al Dhafra meet many buyers at festivals, but lose 
 ## The solution
 Dayem keeps that link all year.
 1. **Scan** the Dayem QR card at the stall. It opens the business's shop.
-2. **Order** with pickup or delivery, with no app and no account. WhatsApp and Instagram are one tap away.
+2. **Order** with pickup or delivery, with no app and no account. WhatsApp and all of the business's social media links (Instagram, TikTok, Snapchat, X, Facebook, YouTube, website) are one tap away.
 3. **Save** your favourite businesses with a free buyer account (❤️ My businesses), and order again with one tap.
 4. **Follow** the order until it is delivered.
 
@@ -31,7 +31,7 @@ Business owners get a shop page, orders with a status, their customers (repeat b
 |---|---|---|
 | Guest buyer | None | Scan a card, browse, order with pickup or delivery, track the order |
 | Registered buyer | Free, optional | The same, plus ❤️ My businesses, My orders, order again, profile with optional birthday |
-| Business owner (home or family business) | Business owner, shop shown after an admin approves it | Shop, products with photos and discounts, orders, customers, reports, QR cards, events, who can manage |
+| Business owner (home or family business) | Business owner, shop shown after an admin approves it | Shop, shop details with as many social media links as they have, products with photos and discounts, orders, customers, reports, QR cards, events, who can manage |
 | Business manager | Given by the owner or an admin | Runs the business account for the owner (for example a son or daughter, or a team member) |
 | Admin (one or more) | Admin, approved by another admin | Approves businesses (licence checked), manages people and access, sees all orders |
 
@@ -95,7 +95,6 @@ Every real contact is logged with its date in [docs/evidence-log.csv](docs/evide
 | Pitch deck | Coming with the final submission on 19 Dec |
 | Demo accounts and walkthrough | [docs/TRY_THE_DEMO.md](docs/TRY_THE_DEMO.md) |
 | Guide for the judges | [docs/Dayem_Guide_for_Judges.docx](docs/Dayem_Guide_for_Judges.docx) |
-| Guide: register a home business | [docs/Dayem_Register_a_Business_Guide.docx](docs/Dayem_Register_a_Business_Guide.docx) |
 | What changed on 12 Dec | [docs/CHANGES.md](docs/CHANGES.md) |
 | Database plan | [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md) |
 | QR cards for the example businesses | [docs/QR_Cards_Dayem.pdf](docs/QR_Cards_Dayem.pdf) · [images](docs/qr/) |
