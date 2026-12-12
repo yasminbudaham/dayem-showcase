@@ -169,7 +169,7 @@ function render() {
   document.documentElement.lang = S.lang; document.documentElement.dir = S.lang === "ar" ? "rtl" : "ltr";
   const r = route(); nav(r.page); document.body.dataset.page = r.page;
   $("main").innerHTML = (VIEWS[r.page] || VIEWS.home)(r);
-  $("foot").textContent = t("Dayem · Tatweer Hackathon Edition 2 · Track 2: Community · Al Dhafra · Yasmin 🍃 Budaham", "دايم · هاكاثون تطوير، النسخة الثانية · المسار الثاني: المجتمع · الظفرة · ياسمين 🍃 بودهام");
+  $("foot").innerHTML = t("Dayem · Tatweer Hackathon Edition 2 · Track 2: Community · Al Dhafra · Yasmin 🍃 Budaham", "دايم · هاكاثون تطوير، النسخة الثانية · المسار الثاني: المجتمع · الظفرة · ياسمين 🍃 بودهام") + ` · <a href="https://github.com/yasminbudaham/dayem-showcase/blob/main/docs/PRIVACY.md" target="_blank" rel="noopener">${t("Privacy", "الخصوصية")}</a>`;
 }
 window.addEventListener("hashchange", () => { render(); window.scrollTo({ top: 0 }); });
 window.addEventListener("storage", e => { if (e.key === "dy_db3") { DB = store.get("dy_db3", DB); render(); } });
@@ -283,7 +283,8 @@ const VIEWS = {
       ${r === "buyer" ? `<div><label>${t("Birthday (optional)", "تاريخ الميلاد (اختياري)")}</label><input id="pfDob" type="date" value="${esc(u.dob)}"></div><div><label>${t("Contact me by", "تواصلوا معي عبر")}</label><select id="pfContact">${[["whatsapp", "WhatsApp", "واتساب"], ["call", "Phone call", "اتصال"], ["sms", "SMS", "رسالة نصية"]].map(([v, en, ar]) => `<option value="${v}" ${u.contact === v ? "selected" : ""}>${t(en, ar)}</option>`).join("")}</select></div>` : `<div><label>${t("Position", "المنصب")}</label><input id="pfPos" value="${esc(u.position)}"></div>`}</div>
       ${r === "buyer" ? `<label class="check"><input type="checkbox" id="pfDobOk" ${u.dobOk ? "checked" : ""}> ${t("Businesses I order from may see my birthday to send me a greeting or gift.", "يمكن للمشاريع التي أطلب منها رؤية تاريخ ميلادي لإرسال تهنئة أو هدية.")}</label>
         <button class="btn sm ghost" disabled title="${t("Coming when the shared database is live", "قريباً مع قاعدة البيانات المشتركة")}">G ${t("Link my Google account (coming soon)", "ربط حساب Google (قريباً)")}</button>` : ""}
-      <button class="btn w" style="margin-top:12px" onclick="saveProfile()">💾 ${t("Save", "حفظ")}</button></div>`;
+      <button class="btn w" style="margin-top:12px" onclick="saveProfile()">💾 ${t("Save", "حفظ")}</button>
+      <div class="row" style="margin-top:10px"><a class="btn ghost sm" href="https://github.com/yasminbudaham/dayem-showcase/blob/main/docs/PRIVACY.md" target="_blank" rel="noopener">🔒 ${t("Privacy", "الخصوصية")}</a>${r === "buyer" ? `<button class="btn ghost sm" style="color:#b23b2e" onclick="deleteMyData()">🗑️ ${t("Delete my account and data", "حذف حسابي وبياناتي")}</button>` : `<span class="note">${t("To close a business or team account, contact the Dayem team.", "لإغلاق حساب مشروع أو حساب فريق، تواصل مع فريق دايم.")}</span>`}</div></div>`;
   }
 };
 
@@ -292,6 +293,7 @@ function orderForm(p, sub, disc) {
   const u = isBuyer() ? me() : null, m = S.method || "";
   const who = u ? `<div class="whobox">🛍️ ${t("Ordering as", "تطلب باسم")} <b>${esc(u.name)}</b> · ${esc(u.mobile)} <a href="#/profile">${t("change", "تغيير")}</a></div>`
     : `<div class="two"><div><label>${t("Your name", "اسمك")}</label><input id="oName" autocomplete="name"></div><div><label>${t("Mobile", "الجوال")}</label><input id="oMobile" inputmode="tel" placeholder="05x xxx xxxx"></div></div>
+      <p class="note" style="margin:4px 0 0">🔒 ${t("Your name, mobile and address go only to this business, to prepare and deliver your order.", "اسمك ورقمك وعنوانك تذهب لهذا المشروع فقط لتجهيز طلبك وتوصيله.")}</p>
       <div class="orrow"><button class="btn sm ghost" disabled>G ${t("Continue with Google (coming soon)", "المتابعة بحساب Google (قريباً)")}</button><a class="note" href="#/login" onclick="S.loginKind='buyer'">${t("Have an account? Sign in", "عندك حساب؟ ادخل")}</a></div>`;
   const deliv = m === "delivery" ? `<div class="two"><div><label>${t("How should the business contact you?", "كيف يتواصل معك صاحب المشروع؟")}</label><select id="oVia">${[["whatsapp", "WhatsApp", "واتساب"], ["call", "Phone call", "اتصال"], ["sms", "SMS", "رسالة نصية"]].map(([v, en, ar]) => `<option value="${v}" ${u && u.contact === v ? "selected" : ""}>${t(en, ar)}</option>`).join("")}</select></div>
       <div><label>${t("Emirate", "الإمارة")}</label><select id="oEm">${DAYEM.emirates.map(e => `<option value="${esc(e[0])}">${esc(t(e[0], e[1]))}</option>`).join("")}</select></div></div>
@@ -321,6 +323,14 @@ function placeOrder(bid) {
   location.hash = "#/order/" + o.code;
 }
 function orderAgain(code) { const o = DB.orders.find(x => x.code === code); S.cartFor = o.biz; S.cart = {}; o.items.forEach(x => S.cart[x.id] = x.q); S.method = o.method; S.view = "customer"; location.hash = "#/p/" + o.biz; toast("🔁", t("Your last order is in the basket.", "طلبك السابق في السلة.")); }
+function deleteMyData() {
+  const u = me(); if (!u || role() !== "buyer") return;
+  if (!confirm(t("Delete your account and your details? Your saved businesses are removed, and your past orders keep only the items and totals, without your name, mobile or address. This cannot be undone.", "حذف حسابك وبياناتك؟ تُحذف مشاريعك المحفوظة، وتبقى طلباتك السابقة بالمنتجات والمبالغ فقط بدون اسمك أو رقمك أو عنوانك. لا يمكن التراجع."))) return;
+  DB.saves = DB.saves.filter(s => s.user !== u.username);
+  DB.orders.forEach(o => { if (o.username === u.username) Object.assign(o, { username: "", name: t("Deleted buyer", "مشتري محذوف"), mobile: "", area: "", address: "", note: "" }); });
+  DB.users = DB.users.filter(x => x.username !== u.username); save();
+  logout(); toast("🗑️", t("Your account and details were deleted.", "تم حذف حسابك وبياناتك."));
+}
 function saveProfile() {
   const u = me(), v = id => (($(id) || {}).value || "").trim();
   u.name = v("pfName") || u.name; u.mobile = v("pfMobile"); if ($("pfDob")) { u.dob = v("pfDob"); u.dobOk = $("pfDobOk").checked; u.contact = v("pfContact"); } if ($("pfPos")) u.position = v("pfPos");
@@ -474,7 +484,7 @@ VIEWS.login = function () {
   const reg = !!S.showRegister, k = S.loginKind || "buyer", R = ROLES[k];
   if (reg && k === "owner") return VIEWS.joinbiz();
   const sel = `<label>${t("I am a", "أنا")}</label><select id="rKind" onchange="S.loginKind=this.value;render()">${Object.entries(ROLES).map(([v, x]) => `<option value="${v}" ${v === k ? "selected" : ""}>${x.ic} ${t(x.en, x.ar)}</option>`).join("")}</select>`;
-  const extra = !reg ? "" : k === "buyer" ? `<div><label>${t("Mobile", "الجوال")}</label><input id="rMobile" inputmode="tel" placeholder="05x xxx xxxx"></div><div><label>${t("Birthday (optional)", "تاريخ الميلاد (اختياري)")}</label><input id="rDob" type="date"></div>`
+  const extra = !reg ? "" : k === "buyer" ? `<div><label>${t("Mobile", "الجوال")}</label><input id="rMobile" inputmode="tel" placeholder="05x xxx xxxx"></div><div><label>${t("Birthday (optional)", "تاريخ الميلاد (اختياري)")}</label><input id="rDob" type="date"></div><p class="note" style="grid-column:1/-1;margin:0">🔒 ${t("Your mobile goes only to businesses you order from. Your birthday is shown only if you agree in your profile. You can delete your account any time.", "رقمك يذهب فقط للمشاريع التي تطلب منها. تاريخ ميلادك لا يظهر إلا بموافقتك في ملفك. يمكنك حذف حسابك في أي وقت.")}</p>`
     : k === "manager" ? `<div><label>${t("Which business?", "أي مشروع؟")}</label><select id="rBiz">${DB.businesses.map(b => `<option value="${b.id}">${esc(bname(b))}</option>`).join("")}</select></div><div><label>${t("Your relation or position", "صلتك أو منصبك")}</label><input id="rPos" placeholder="${t("e.g. Son of the owner", "مثال: ابن صاحبة المشروع")}"></div>`
     : `<div><label>${t("Position in the Dayem team", "منصبك في فريق دايم")}</label><input id="rPos" placeholder="${t("e.g. Business support", "مثال: دعم المشاريع")}"></div>`;
   return `<div class="auth"><div class="authside"><img src="assets/logo-full.png" alt=""><div class="bigic">${R.ic}</div><h2>${t(R.en, R.ar)}</h2><p>${esc(t(...R.d))}</p></div>

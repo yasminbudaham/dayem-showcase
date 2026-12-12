@@ -1,0 +1,66 @@
+# Dayem privacy | خصوصية دايم
+
+Last updated: 12 Dec 2026. Dayem is a prototype for Tatweer Hackathon Edition 2.
+
+## In short
+- Buyers can browse and order **without an account**.
+- Today everything is saved **only in the browser of the device you use**. Nothing is sent to a server yet.
+- Your details go **only to the business you order from**.
+- Buyers can **delete their account and details** any time (Profile, then Delete my account and data).
+
+## What Dayem collects and why
+| What | When | Why | Who can see it |
+|---|---|---|---|
+| Name and mobile | When you order | So the business can confirm and prepare your order | That business (owner and its managers) and Dayem admins |
+| Emirate, area, address, how to contact you | Delivery orders only | To deliver your order | That business and Dayem admins |
+| Pickup location choice | Pickup orders only | So the business sends you its location the way you like | That business |
+| Username and password | Only if you open an account | For My businesses, My orders and order again | Admins. Passwords are scrambled (SHA-256) and never kept as plain text |
+| Saved businesses | Registered buyers | For My businesses; businesses see only the **number** of saves | You. Businesses see counts, not names |
+| Birthday | Optional, buyers only | For a birthday greeting or gift | Only businesses you ordered from, and **only if you tick yes** in your profile |
+| Business details, licence number, bank details | Business owners | To show the shop, check the Tajer licence, and make the payment QR card | Licence and bank details: the owner and Dayem admins only |
+
+Dayem does not use cookies for ads, and does not sell or share data.
+
+## How long it is kept
+- Prototype: until you delete it, or the browser data is cleared.
+- With the shared database (planned): order details are kept as long as the business needs them for its records; buyers can delete their account any time, and old orders then keep only items and totals.
+
+## Delete your data
+- **Buyer account:** Profile, then **Delete my account and data**. Your account and saved businesses are deleted, and your past orders keep only the items and totals, without your name, mobile or address.
+- **Order without an account, business or team accounts:** email Yasmin Budaham, the team lead (the address will be added here before any real data is collected) with your order number or username. Please don't put personal details in a public GitHub issue.
+
+## When the shared database is switched on
+Dayem will use Supabase, in the region closest to the UAE, with rules so each person sees only what is listed above (see [DATABASE_PLAN.md](DATABASE_PLAN.md)). This page will be updated before any real data is collected.
+
+## Contact
+- Questions about the project: open an issue on this GitHub repository.
+- Private questions and deletion requests: email Yasmin Budaham, the team lead (the address will be added here before any real data is collected)
+
+This page is a plain-language summary for a prototype, not legal advice.
+
+---
+
+<div dir="rtl">
+
+## بالعربي
+آخر تحديث: 12 ديسمبر 2026. دايم نموذج أولي لهاكاثون تطوير، النسخة الثانية.
+
+- يمكن الطلب **بدون حساب**.
+- حالياً تُحفظ البيانات **في متصفح جهازك فقط** ولا تُرسل لأي خادم.
+- بياناتك تذهب **فقط للمشروع الذي تطلب منه**.
+- يمكن للمشتري **حذف حسابه وبياناته** في أي وقت (ملفي ثم حذف حسابي وبياناتي).
+
+**ما نجمعه ولماذا:**
+- **الاسم والجوال:** ليؤكد المشروع طلبك ويجهزه. يراها المشروع والمشرفون.
+- **العنوان وطريقة التواصل:** لطلبات التوصيل فقط.
+- **المشاريع المحفوظة:** المشروع يرى العدد فقط وليس الأسماء.
+- **تاريخ الميلاد (اختياري):** لا يظهر للمشاريع التي طلبت منها إلا إذا وافقت في ملفك.
+- **الرخصة والحساب البنكي لصاحب المشروع:** يراها صاحب المشروع والمشرفون فقط.
+
+لا نبيع البيانات أو نشاركها.
+
+**حذف بياناتك:** المشتري من صفحة ملفي. ولغير ذلك راسل ياسمين بودهام، قائدة الفريق (سيُضاف البريد هنا قبل جمع أي بيانات حقيقية) مع رقم الطلب، وليس في GitHub العام.
+
+هذه الصفحة ملخص مبسط لنموذج أولي وليست استشارة قانونية.
+
+</div>

@@ -200,3 +200,4 @@ button.kpi.click{cursor:pointer;border:1px solid var(--line);font:inherit;text-a
 .jside h2{font-size:24px;margin:6px 0}.jside img{width:70px}.jsteps li{margin:6px 0;font-size:16px}.jform input,.jform select{padding:8px}.jform label{margin:6px 0 3px;font-size:16px}
 @media (max-width:640px){.evitem{display:grid;grid-template-columns:1fr auto;gap:6px 10px}.evitem .evtime{grid-column:1/-1;min-width:0}.evitem>div{min-width:0}}
 @media (max-width:640px){.prod{display:grid;grid-template-columns:64px 1fr;gap:6px 10px}.prod>*:last-child{grid-column:2;justify-self:start}.pimg,.picon{width:64px;height:64px}}
+#foot a{color:inherit;text-decoration:underline}

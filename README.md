@@ -66,11 +66,11 @@ Sources: [docs/SOURCES.md](docs/SOURCES.md)
 ## Project journey: the idea and what works today
 | Stage | Date | What it was |
 |---|---|---|
-| Check-in 1 | 5 Dec | A QR card at festival stalls so buyers save home and family businesses and order again all year, with no app. |
-| Check-in 2 | 10 Dec | Working prototype in English and Arabic: shops, QR cards, saved businesses, orders with tracking, one-tap repeat order, WhatsApp, admin approval, demo video. |
-| Update | 11 Dec | Field survey app for the souq, gifts category and guest sellers, flowchart, updated proposal. |
-| Update | 12 Dec | Business owners, registered buyers and business managers; product photos and discounts; delivery address and pickup location; customers, loyalty and birthdays; reports; automatic QR cards; events; several admins. See [docs/CHANGES.md](docs/CHANGES.md). |
-| Next | 13 to 19 Dec | Souq surveys, shared online database, pilot with 2 or 3 real business owners, first real orders. |
+| **Check&#8209;in&nbsp;1** | 5&nbsp;Dec | A QR card at festival stalls so buyers save home and family businesses and order again all year, with no app. |
+| **Check&#8209;in&nbsp;2** | 10&nbsp;Dec | Working prototype in English and Arabic: shops, QR cards, saved businesses, orders with tracking, one-tap repeat order, WhatsApp, admin approval, demo video. |
+| **Update** | 11&nbsp;Dec | Field survey app for the souq, gifts category and guest sellers, flowchart, updated proposal. |
+| **Update** | 12&nbsp;Dec | Business owners, registered buyers and business managers; product photos and discounts; delivery address and pickup location; customers, loyalty and birthdays; reports; automatic QR cards; events; several admins. See [docs/CHANGES.md](docs/CHANGES.md). |
+| **Next** | 13&#8209;19&nbsp;Dec | Souq surveys, shared online database, pilot with 2 or 3 real business owners, first real orders. |
 
 **Working now:** QR card to shop, order with pickup or delivery, tracking, saved businesses and repeat order for registered buyers, business owner dashboard with customers and reports, product photos and discounts, events, admin approval with several admins, English and Arabic on all devices, souq survey app.
 **Planned:** shared online database (orders reach business owners' phones), order alerts, sign in with Google, pilot with real business owners. The database plan: [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md). Details: [proposal](docs/Dayem_Proposal_Updated.pdf).
@@ -102,6 +102,7 @@ Every real contact is logged with its date in [docs/evidence-log.csv](docs/evide
 | Souq survey app | [survey/](https://yasminbudaham.github.io/dayem-showcase/survey/) |
 | Evidence log | [docs/evidence-log.csv](docs/evidence-log.csv) |
 | Sources | [docs/SOURCES.md](docs/SOURCES.md) |
+| Privacy: what is collected and how to delete it | [docs/PRIVACY.md](docs/PRIVACY.md) |
 | How it is built and how to run it | [docs/TECHNICAL.md](docs/TECHNICAL.md) |
 
 ## Next steps
@@ -109,4 +110,8 @@ Every real contact is logged with its date in [docs/evidence-log.csv](docs/evide
 - Pilot with 2 or 3 real home businesses
 - Sign in with Google, and "fresh batch" alerts for seasonal products
 
-<p align="center">Made by Yasmin Budaham · Team Naqaa · MIT licence</p>
+## Contact
+- Questions about the project: open an [issue](https://github.com/yasminbudaham/dayem-showcase/issues) on this repository.
+- Private questions and requests to delete data: email Yasmin Budaham, the team lead (the address will be added here before any real data is collected) (please don't put personal details in a public issue). See [docs/PRIVACY.md](docs/PRIVACY.md).
+
+<p align="center">Made by <a href="https://github.com/yasminbudaham">Yasmin Budaham</a> · Team Naqaa · <a href="LICENSE">MIT licence</a></p>
