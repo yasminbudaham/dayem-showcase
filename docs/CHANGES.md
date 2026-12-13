@@ -1,3 +1,20 @@
+# Version 5 (13 Dec) | النسخة 5
+
+| Area | Change |
+|---|---|
+| Name | **Dayem is now Zabayen \| زباين** ("customers" in Emirati), because dayem.ae is an existing project with a similar idea. New logo, icons and repository link: yasminbudaham.github.io/zabayen-showcase |
+| Festivals | New **Festivals and markets** page and home section: on now, coming soon and ended, with dates, number of days, opening hours, place, emirate, directions, add to calendar and share. Each festival lists its home businesses. "Looking for a business?" shows which festivals a business joins |
+| Festival organisers | New account type. Organisers add festivals and markets and **accept or decline** businesses that ask to join. An admin approves organisers. Demo: organiser / Fest@2026 |
+| Joining a festival | Business owners tap **Join this festival**: what they sell, what they need (table, stall, electricity), which days, a note. Accepted businesses show on the festival page and "Find us at" on their shop |
+| Stall events | Events now belong to a festival and show on its page |
+| Sign in | Username and password only; the account decides which page opens. "I am a" is only for joining |
+| Judge account | Removed. Every account is shared in TRY_THE_DEMO.md |
+| Footer and privacy | Clean footer without the leaf, and privacy opens inside the app |
+| Logo | Tapping the logo plays the opening screen again, then goes home |
+| Devices | Screens fit phone, tablet and laptop; the tab icon loads at once |
+| Team | Team name is now **Team Nakhla \| فريق نخلة** |
+| Videos | New demo video and how-to videos with the new name, logo and features, including a festival organiser video |
+
 # Version 4 (12 Dec, afternoon) | النسخة 4
 
 | Area | Change |

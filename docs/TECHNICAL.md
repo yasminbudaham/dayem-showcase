@@ -1,4 +1,4 @@
-# How Dayem is built and how to run it
+# How Zabayen is built and how to run it
 
 ## Built with
 - Plain HTML, CSS and JavaScript. No build step, no server needed.
@@ -22,15 +22,15 @@
 ## Files in docs/
 | File | What it is |
 |---|---|
-| Dayem_Proposal_Updated.pdf / .docx | Proposal: the idea, how it grew, what works today |
-| Dayem_Guide_for_Judges.docx | Guide for judges and for running the project |
+| Zabayen_Proposal_Updated.pdf / .docx | Proposal: the idea, how it grew, what works today |
+| Zabayen_Guide_for_Judges.docx | Guide for judges and for running the project |
 | TRY_THE_DEMO.md | Demo accounts and a walkthrough |
 | CHANGES.md | What changed on 12 Dec, with before and after pictures |
 | DATABASE_PLAN.md | The tables, what goes in and out, and who can see what |
 | SOURCES.md | All sources with links |
-| dayem-flow.png / .svg | Flowchart |
-| QR_Cards_Dayem.pdf, qr/ | Printable QR cards and one image per example business |
-| Dayem_Demo_Video.mp4 | 1-minute demo video |
+| zabayen-flow.png / .svg | Flowchart |
+| QR_Cards_Zabayen.pdf, qr/ | Printable QR cards and one image per example business |
+| Zabayen_Demo_Video.mp4 | 1-minute demo video |
 | videos/ | How-to videos: buyer on a phone, business owner on a phone, admin on a laptop |
 | changes/ | Pictures used in CHANGES.md |
 | evidence-log.csv | Real contacts and tests, dated (initials or roles only) |

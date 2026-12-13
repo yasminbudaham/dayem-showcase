@@ -1,4 +1,4 @@
-# Dayem database plan | خطة قاعدة البيانات
+# Zabayen database plan | خطة قاعدة البيانات
 
 Today the demo saves everything in the browser of each device. The next step is one shared online database (Supabase, free plan), so an order sent from a buyer's phone reaches the business owner's phone at once, and accounts work on any phone.
 
@@ -89,7 +89,7 @@ This table gives the "buyers saved you" chart by day, week, month and year.
 ### 6. `orders`
 | Field | Type | Example | Notes |
 |---|---|---|---|
-| code | text, unique | DY-1023 | Automatically |
+| code | text, unique | ZB-1023 | Automatically |
 | business_id | text | umsaeed | |
 | buyer_id | uuid or empty | | Empty for guest buyers |
 | buyer_name, buyer_mobile | text | | |
@@ -104,7 +104,7 @@ This table gives the "buyers saved you" chart by day, week, month and year.
 ### 7. `order_items`
 | Field | Type | Example |
 |---|---|---|
-| order_code | text | DY-1023 |
+| order_code | text | ZB-1023 |
 | product_id | uuid | |
 | name | text | Khalas dates 1 kg (copied, so old orders stay right if the product changes) |
 | qty | number | 2 |
@@ -114,7 +114,7 @@ This table gives the "buyers saved you" chart by day, week, month and year.
 ### 8. `order_history`
 | Field | Type | Example |
 |---|---|---|
-| order_code | text | DY-1023 |
+| order_code | text | ZB-1023 |
 | status | text | ready |
 | by_id | uuid | the owner or manager |
 | at | timestamp | |
@@ -151,7 +151,7 @@ Bank details are seen only by the owner and admins. Buyers' mobiles are seen onl
 - For the pitch: number of businesses, saves, orders, repeat buyers, sales per month.
 
 ## Steps to connect (when ready)
-1. Create a Supabase project (region: closest to the UAE). The free plan allows 2 projects (one for Naqaa, one for Dayem) and pauses a project after 7 days without use, so open it once a week.
+1. Create a Supabase project (region: closest to the UAE). The free plan allows 2 projects (one for Naqaa, one for Zabayen) and pauses a project after 7 days without use, so open it once a week.
 2. Run the SQL that creates the tables above and the security rules.
 3. Put **only** the Project URL and the publishable (anon) key in the app. Never put the database password or the service_role key in GitHub.
 4. Turn on sign-in with mobile (and Google later).

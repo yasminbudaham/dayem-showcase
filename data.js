@@ -1,7 +1,7 @@
-/* Dayem data: business categories, areas, order statuses, example businesses, events and demo accounts.
+/* Zabayen data: business categories, areas, order statuses, example businesses, events and demo accounts.
    The businesses below are EXAMPLES for the prototype. Real Al Dhafra home businesses will be added soon.
    Edit this file to add your own. */
-const DAYEM = {
+const ZABAYEN = {
   categories: {
     dates:   { en: "Dates and sweets",    ar: "تمور وحلويات",      icon: "🌴" },
     food:    { en: "Home food",           ar: "أكل بيت",           icon: "🍲" },
@@ -49,20 +49,40 @@ const DAYEM = {
   ],
   /* events at the stalls: live now (start = hours from now) or on a day (0 = today) at an hour, and how long */
   events: [
-    { biz: "luqaimat", en: "Fresh luqaimat made live at the stall", ar: "لقيمات طازجة تُحضّر مباشرة في البسطة", where: "Liwa Village souq, row B", whereAr: "سوق قرية ليوا، الصف ب", start: -0.5, hours: 2 },
-    { biz: "bintsadu", en: "Sadu weaving demonstration", ar: "عرض حي لنسج السدو", where: "Liwa Village souq, crafts corner", whereAr: "سوق قرية ليوا، ركن الحرف", day: 0, hour: 19, hours: 1.5 },
-    { biz: "umsaeed", en: "New Khalas harvest: tasting", ar: "حصاد خلاص جديد: تذوق", where: "Liwa Village souq, row A", whereAr: "سوق قرية ليوا، الصف أ", day: 1, hour: 17, hours: 3 }
+    { biz: "luqaimat", en: "Fresh luqaimat made live at the stall", ar: "لقيمات طازجة تُحضّر مباشرة في البسطة", fest: "wintersouq", where: "Liwa Village souq, row B", whereAr: "سوق قرية ليوا، الصف ب", start: -0.5, hours: 2 },
+    { biz: "bintsadu", en: "Sadu weaving demonstration", ar: "عرض حي لنسج السدو", fest: "wintersouq", where: "Liwa Village souq, crafts corner", whereAr: "سوق قرية ليوا، ركن الحرف", day: 0, hour: 19, hours: 1.5 },
+    { biz: "umsaeed", en: "New Khalas harvest: tasting", ar: "حصاد خلاص جديد: تذوق", fest: "wintersouq", where: "Liwa Village souq, row A", whereAr: "سوق قرية ليوا، الصف أ", day: 1, hour: 17, hours: 3 }
   ],
   /* Demo accounts. Saved (password scrambled) in the app's database the first time it opens.
      kind: "buyer" (registered buyer), "owner" (business owner), "manager" (runs a business account for an owner),
      "admin" (many admins, each with a position). The judge account can continue as Admin or as Business owner (Um Saeed Dates). */
+  /* festivals and markets (made-up examples for the prototype). startDay = days from today (negative = already started), days = how long it runs.
+     joined = businesses already accepted by the organiser, waiting = businesses that asked to join */
+  festivals: [
+    { id: "wintersouq", en: "Al Dhafra Winter Souq", ar: "سوق الظفرة الشتوي", place: "Liwa Village area, Liwa", placeAr: "منطقة قرية ليوا، ليوا", emirate: 0, map: "https://maps.google.com/?q=Liwa+Village+Liwa",
+      startDay: -6, days: 32, hours: "4 pm - 11 pm daily", hoursAr: "يومياً ٤ عصراً - ١١ مساءً", stalls: 60, fee: "Free entry", feeAr: "الدخول مجاني",
+      about: "Home businesses from across Al Dhafra: dates, sadu crafts, oud, honey and fresh luqaimat, with live demonstrations every evening.", aboutAr: "مشاريع منزلية من كل الظفرة: تمور وسدو وعود وعسل ولقيمات طازجة، مع عروض حية كل مساء.",
+      joined: ["umsaeed", "bintsadu", "luqaimat", "nahal"], waiting: ["oudmirfa"] },
+    { id: "heritagenights", en: "Madinat Zayed Heritage Nights", ar: "ليالي التراث في مدينة زايد", place: "Madinat Zayed, near the heritage village", placeAr: "مدينة زايد، قرب القرية التراثية", emirate: 0, map: "https://maps.google.com/?q=Madinat+Zayed",
+      startDay: 9, days: 10, hours: "5 pm - 12 am", hoursAr: "٥ مساءً - ١٢ منتصف الليل", stalls: 35, fee: "Free entry", feeAr: "الدخول مجاني",
+      about: "Ten nights of folk music, traditional food and handmade gifts. Registration is open for home businesses.", aboutAr: "عشر ليالٍ من الفنون الشعبية والأكل الشعبي والهدايا اليدوية. التسجيل مفتوح للمشاريع المنزلية.",
+      joined: ["umsaeed"], waiting: [] },
+    { id: "mirfasea", en: "Mirfa Sea Breeze Market", ar: "سوق نسيم البحر في المرفأ", place: "Mirfa corniche", placeAr: "كورنيش المرفأ", emirate: 0, map: "https://maps.google.com/?q=Mirfa+Corniche",
+      startDay: 38, days: 3, hours: "3 pm - 10 pm", hoursAr: "٣ عصراً - ١٠ مساءً", stalls: 25, fee: "Free entry", feeAr: "الدخول مجاني",
+      about: "A weekend seaside market for families, with oud, perfumes, sweets and kids' crafts.", aboutAr: "سوق عائلي على البحر في نهاية الأسبوع: عود وعطور وحلويات وحرف للأطفال.",
+      joined: [], waiting: [] },
+    { id: "ruwaisfair", en: "Ruwais Family Fair", ar: "معرض الرويس العائلي", place: "Ruwais community park", placeAr: "حديقة الرويس العامة", emirate: 0, map: "https://maps.google.com/?q=Ruwais",
+      startDay: -45, days: 4, hours: "4 pm - 10 pm", hoursAr: "٤ عصراً - ١٠ مساءً", stalls: 20, fee: "Free entry", feeAr: "الدخول مجاني",
+      about: "A family weekend with food stalls and games. Ended: see who was there and order from them now.", aboutAr: "نهاية أسبوع عائلية مع بسطات أكل وألعاب. انتهى: شوف من كان موجوداً واطلب منه الآن.",
+      joined: ["luqaimat", "bintsadu"], waiting: [] }
+  ],
   demoAccounts: [
-    { name: "Judge (demo)",     username: "judge",    password: "Judge@2026", kind: "admin", roles: ["admin", "owner"], biz: ["umsaeed"], position: "Hackathon judge" },
-    { name: "Yasmin Budaham",   username: "admin",    password: "Admin@2026", kind: "admin", roles: ["admin"], position: "Dayem founder" },
-    { name: "Aisha (Dayem support)", username: "support", password: "Support@2026", kind: "admin", roles: ["admin"], position: "Business support" },
+    { name: "Yasmin Budaham",   username: "admin",    password: "Admin@2026", kind: "admin", roles: ["admin"], position: "Zabayen founder" },
+    { name: "Aisha (Zabayen support)", username: "support", password: "Support@2026", kind: "admin", roles: ["admin"], position: "Business support" },
     { name: "Um Saeed",         username: "umsaeed",  password: "Dates@2026", kind: "owner", roles: ["owner"], biz: ["umsaeed"] },
     { name: "Bint Al Sadu",     username: "sadu",     password: "Sadu@2026",  kind: "owner", roles: ["owner"], biz: ["bintsadu"] },
     { name: "Saeed (manages Um Saeed Dates)", username: "saeed", password: "Manage@2026", kind: "manager", roles: ["manager"], biz: ["umsaeed"], position: "Son of the owner" },
+    { name: "Al Dhafra Events Team (example)", username: "organiser", password: "Fest@2026", kind: "organiser", roles: ["organiser"], position: "Festival organiser" },
     { name: "Fatima Al Mansoori", username: "fatima", password: "Buyer@2026", kind: "buyer", roles: ["buyer"], mobile: "0501111111", dob: "1994-12-20", contact: "whatsapp" }
   ]
 };

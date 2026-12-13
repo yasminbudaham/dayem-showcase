@@ -1,6 +1,6 @@
 # Sources | المصادر
 
-Every outside fact used in Dayem's proposal, README and pitch, with its link. Checked 11 December 2026.
+Every outside fact used in Zabayen's proposal, README and pitch, with its link. Checked 11 December 2026.
 
 ## Selling online and home businesses
 | Source | What it supports |
