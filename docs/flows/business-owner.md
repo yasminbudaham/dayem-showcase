@@ -12,7 +12,8 @@ flowchart LR
 
 ## What they can see
 - Orders, customers (repeat buyers, loyalty, birthdays), reports and charts
-- Products, in stock or out of stock
+- Products with quantity in stock
+- Gift tracker for loyalty and birthday gifts
 - QR cards, festivals they joined, stall events, who can manage
 
 ## What they can do
@@ -20,7 +21,11 @@ flowchart LR
 - Add products with up to 5 photos and discounts; switch a product out of stock and back
 - Edit shop details and social media links
 - Join a festival (what they sell, what they need, which days); add stall events at that festival
-- Give a manager access; download sales to Excel
+- Cancel an order with a reason; accept or refuse a return
+- Follow each gift: to be sent, on the way, received or came back
+- Download reports as Excel (.xlsx) and PDF; print QR cards or QR codes only
+- Add a logo, email and mobile (optional); ask to close the business account
+- Give a manager access
 
 **Limits:** Sees only their own business and its customers.
 

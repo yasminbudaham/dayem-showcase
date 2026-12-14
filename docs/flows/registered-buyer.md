@@ -12,11 +12,13 @@ flowchart LR
 
 ## What they can see
 - Everything a guest sees
-- My businesses (saved shops), My orders
-- Profile with optional birthday
+- My favourites: products, businesses, markets and festivals
+- My orders: in the cart, on the way, cancelled (with the reason), returns, delivered
+- Profile with photo, saved delivery address and optional birthday
 
 ## What they can do
-- Save a shop with the heart
+- Save a shop, a product or a festival with the heart
+- Cancel before the business confirms; ask to return within 14 days
 - Order again in one tap
 - Share birthday with shops only if they tick yes
 - Delete their account and data

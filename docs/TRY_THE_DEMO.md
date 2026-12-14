@@ -11,7 +11,7 @@ Press **Sign in** and type the username and password. Zabayen opens the right pa
 
 | Account | Username | Password | What you see |
 |---|---|---|---|
-| 🛍️ Buyer | fatima | Buyer@2026 | My businesses (saved), My orders, Profile |
+| 🛍️ Buyer | fatima | Buyer@2026 | My favourites (products, businesses, festivals), My orders (cart, on the way, cancelled, return), Profile |
 | 🧺 Business owner | umsaeed | Dates@2026 | Um Saeed Dates (the most orders, loyalty and birthdays) |
 | 🧺 Business owner | sadu | Sadu@2026 | Bint Al Sadu |
 | 🤝 Business manager | saeed | Manage@2026 | Manages Um Saeed Dates for the owner |
@@ -20,17 +20,20 @@ Press **Sign in** and type the username and password. Zabayen opens the right pa
 | 🎪 Festival organiser | organiser | Fest@2026 | My festivals: add festivals, accept or decline businesses that ask to join |
 
 ## Try it in 4 minutes
-1. **Guest buyer:** open **Um Saeed Dates** → add Khalas dates with **+** (see the discount and "discounts left") → **Delivery** → contact method, emirate, area and address → **Send order**. Keep the order number.
+1. **Guest buyer:** open **Um Saeed Dates** → **Add to cart** on Khalas dates (see the discount and "discounts left") → **View cart** → **Checkout** (the discount pop-up shows) → **Delivery** → contact method, emirate, area and address → **Send order**. Keep the order number.
 2. **Pickup:** open **Bait Al Luqaimat** → **I will pick it up** → the shop address and "How do you want our location?".
-3. **Registered buyer:** sign in as fatima / Buyer@2026 → **My businesses** (saved shops) → **My orders** → **Order again**.
+3. **Registered buyer:** sign in as fatima / Buyer@2026 → **My favourites** (products, businesses, festivals) → **My orders**: items in the cart, an order on the way, a cancelled order, a returned bukhoor → **Order again**.
 4. **Business owner:** sign in as umsaeed / Dates@2026 → confirm the new order → **Ready** → **Delivered**. Tap the number boxes: **buyers saved you** (charts by day, week, month, year), **delivered sales** (full report and Excel download).
 5. **Customers:** see Fatima: 5 orders (🎁 loyalty gift due) and 🎂 birthday soon, with ready WhatsApp messages.
 6. **Products:** add a product with up to 5 photos and a discount for the first 10 buyers.
 7. **QR cards:** made automatically for each business; print or show on the phone.
 8. **Admin:** sign in as support / Support@2026 → People and access → approve, stop, add a manager or admin.
 9. **Festivals:** Home → **Festivals and markets** → open a festival: dates, hours, place, directions, add to calendar, and the home businesses there. Choose a business in "Looking for a business?" to see which festivals it joins.
-10. **Join a festival:** sign in as umsaeed → Festivals → **Mirfa Sea Breeze Market** → **Join this festival** → send. Then sign in as organiser / Fest@2026 → Requests → **Accept**. The business now shows on the festival page and "Find us at" shows on its shop.
+10. **Join a festival:** sign in as umsaeed → Festivals → **Zabayen Home Business Market (test event)** → **Join this festival** → send. Then sign in as organiser / Fest@2026 → Requests → **Accept**. The business now shows on the festival page and "Find us at" shows on its shop.
 11. **Add a festival:** as the organiser, fill in **Add a festival or market** (name, place, dates, hours, map link).
+12. **Gifts:** as umsaeed → Customers → **Gift tracker**: start Fatima's gift, then follow it to Received.
+13. **Reports:** as umsaeed → Reports → **Download Excel** and **Download PDF**.
+14. **Admin adds access or a market:** as support → People and access → choose Home business, Market or festival, or Zabayen admin → **Add access**.
 
 ## Accounts
 - **Buyer (free):** Sign in → Join → I am a: Buyer → name, username, password, mobile, optional birthday (shared only if you tick yes).
@@ -41,7 +44,7 @@ Press **Sign in** and type the username and password. Zabayen opens the right pa
 - Passwords are scrambled (SHA-256) and never saved as plain text.
 
 ## Simulation note
-The businesses and festivals are made-up examples (badge **example**). Areas and places are real Al Dhafra places.
+The **festivals are real**, with their real names, dates and places (each links to its official source), but they are **not registered with Zabayen** and are not partners. The **businesses are test examples** (badge **test**). The "Zabayen Home Business Market (test event)" is made up, to show how an organiser uses Zabayen. Areas and places are real Al Dhafra places.
 
 ## Good to know
 Today the demo saves data in the browser of each device, so an order sent on one phone shows on that phone only. Use one device (or one browser) to try the whole flow. The shared online database is the next step (see DATABASE_PLAN.md).
@@ -61,7 +64,7 @@ Today the demo saves data in the browser of each device, so an order sent on one
 | 🎪 منظم مهرجان | organiser | Fest@2026 |
 
 1. **مشتري ضيف:** افتح تمور أم سعيد ← أضف بزر + ← توصيل ← طريقة التواصل والعنوان ← إرسال الطلب.
-2. **مشتري مسجّل:** ادخل بـ fatima ← مشاريعي ← طلباتي ← اطلب مرة ثانية.
+2. **مشتري مسجّل:** ادخل بـ fatima ← مفضلتي ← طلباتي ← اطلب مرة ثانية.
 3. **صاحب المشروع:** ادخل بـ umsaeed ← أكّد الطلب ← جاهز ← تم التسليم، واضغط على الأرقام لترى التقارير.
 4. **الزبائن:** فاطمة لديها 5 طلبات (تستحق هدية الولاء) وعيد ميلادها قريب.
 5. **المشرف:** ادخل بـ support ← الأشخاص والصلاحيات.

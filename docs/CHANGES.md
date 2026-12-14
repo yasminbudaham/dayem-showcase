@@ -1,3 +1,28 @@
+# Version 6 (14 Dec) | النسخة 6
+
+| Area | Change |
+|---|---|
+| Festivals | **Real festivals with their real names and dates** (Liwa International Festival 2027 until 2 Jan 2027, Al Dhafra Festival, Sheikh Zayed Festival, Mother of the Nation in Al Dhafra, Liwa Dates Festival, Liwa 2026), each with its official source. They are **not registered with Zabayen**; the businesses at them are **test data**. One made-up "test event" shows how an organiser uses Zabayen |
+| Festivals page | Search by festival, place or business, plus "On this date". **Join** button with two options: as a festival or market, or as a home business. Heart to save a festival. "You're in" or "You were here" signs. Business names shown as small chips on each festival |
+| Shop | New product grid with photos, **Add to cart**, heart to save a product, "Only 2 left" and "Sold out". **Side cart** with checkout, and a big **discount pop-up** before checkout |
+| Stock | Products have a **quantity in stock**: set it when adding a product, change it with + and -. Orders lower it; cancelled orders put it back |
+| Buyers | **My favourites** (was My businesses) with three groups: products, businesses, markets and festivals. **My orders**: in your cart, on the way, cancelled (with the reason), returns (with the reason) and delivered. Buyers can cancel before the business confirms, and ask to return within 14 days. Saved **delivery address**; after saving it you go back to where you were. **Profile photo** |
+| Home | Scan opens the **camera** to scan the card. Steps have no numbers (any order). **Order** and Receive are now one step (most ordered businesses, then track). "Home businesses" opens a new **all businesses** page with search and filters. "Buyers who came back" shows **stories**: which market each business met them at. New business cards |
+| Business owners | New **My business** design. **Gift tracker** for loyalty and birthday gifts: eligible, to be sent, with the next order, on the way, received, or came back (not home), with the next steps. **Reports** in the business colours with **Excel (.xlsx) and PDF** downloads. QR printing: **the cards, or the QR codes only**. "See my shop": owner view without cart, checkout or WhatsApp |
+| Business profile | No position. Business name required; mobile, email and **logo** optional. The welcome card shows the photo or logo, or a button to add it |
+| Closing a business | The owner sends a closing request: the shop is hidden at once, open orders and returns are finished, and an admin confirms within 7 days. The owner can keep it open before then. Managers can stop managing |
+| Admin | **Add access or a market**: choose Home business (the owner with a new shop, or someone else who manages a registered business, with the relationship), Market or festival (dates, place, who can join, stall fee, who accepts the businesses), or Zabayen admin (another admin approves). Admins can **remove a market** |
+| Sign in | Same design as Dirtna. The join panel no longer says Buyer. Privacy is a plain link |
+| Look | Tab icon with a transparent background. In Arabic the menu keeps its place and starts from Home on the right |
+| Videos | New demo video and how-to videos for Version 6 |
+
+![Festivals](festivals.jpg)
+![Cart and discount](cart-discount.jpg)
+![My favourites](my-favourites.jpg)
+![My orders](my-orders.jpg)
+![Gift tracker](gifts.jpg)
+![Admin: add a market](admin-add-market.jpg)
+
 # Version 5 (13 Dec) | النسخة 5
 
 | Area | Change |

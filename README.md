@@ -24,7 +24,7 @@ Home and family businesses in Al Dhafra meet many buyers at festivals, but lose 
 Zabayen keeps that link all year.
 1. **Scan** the Zabayen QR card at the stall. It opens the business's shop.
 2. **Order** with pickup or delivery, with no app and no account. WhatsApp and all of the business's social media links (Instagram, TikTok, Snapchat, X, Facebook, YouTube, website) are one tap away.
-3. **Save** your favourite businesses with a free buyer account (❤️ My businesses), and order again with one tap.
+3. **Save** your favourite businesses with a free buyer account (❤️ My favourites: products, businesses and festivals), and order again with one tap.
 4. **Follow** the order until it is delivered.
 5. **Find them at festivals:** see which festivals and markets are on, where, for how many days, and which home businesses are there. Festival organisers add their festivals and accept businesses that ask to join.
 
@@ -34,7 +34,7 @@ Business owners get a shop page, orders with a status, their customers (repeat b
 | User | Account | What they do |
 |---|---|---|
 | Guest buyer | None | Scan a card, browse, order with pickup or delivery, track the order |
-| Registered buyer | Free, optional | The same, plus ❤️ My businesses, My orders, order again, profile with optional birthday |
+| Registered buyer | Free, optional | The same, plus ❤️ My favourites, My orders (cart, on the way, cancelled, returns), order again, profile with optional birthday |
 | Business owner (home or family business) | Business owner, shop shown after an admin approves it | Shop, shop details with as many social media links as they have, products with photos and discounts, orders, customers, reports, QR cards, joining festivals, stall events, who can manage |
 | Business manager | Given by the owner or an admin | Runs the business account for the owner (for example a son or daughter, or a team member) |
 | Festival organiser | Approved by an admin | Adds festivals and markets (dates, hours, place, map, stalls), accepts or declines businesses that ask to join |
@@ -75,12 +75,13 @@ Sources: [docs/SOURCES.md](docs/SOURCES.md)
 | **Update** | 11&nbsp;Dec | Field survey app for the souq, gifts category and guest sellers, flowchart, updated proposal. |
 | **Update** | 12&nbsp;Dec | Business owners, registered buyers and business managers; product photos and discounts; delivery address and pickup location; customers, loyalty and birthdays; reports; automatic QR cards; events; several admins. See [docs/CHANGES.md](docs/CHANGES.md). |
 | **Update** | 13&nbsp;Dec | Renamed from Dayem to Zabayen with a new logo. Festivals and markets: festival organisers, join requests from business owners, "Find us at" on each shop, add to calendar and directions. In-app privacy page, single sign-in, phone/tablet/laptop fit. |
+| **Update** | 14&nbsp;Dec | Version 6: real festivals with real dates (not registered with Zabayen, test businesses), search and Join options; shop with cart, side checkout and discount pop-up; stock quantities; My favourites (products, businesses, festivals); cancelled orders and returns; gift tracker; reports with Excel and PDF; admin adds access or a market. See [docs/CHANGES.md](docs/CHANGES.md). |
 | **Next** | 14&#8209;19&nbsp;Dec | Souq surveys, shared online database, pilot with 2 or 3 real business owners, first real orders. |
 
 **Working now:** QR card to shop, order with pickup or delivery, tracking, saved businesses and repeat order for registered buyers, business owner dashboard with customers and reports, product photos and discounts, festivals and markets with join requests, stall events, admin approval with several admins, English and Arabic on all devices, souq survey app.
 **Planned:** shared online database (orders reach business owners' phones), order alerts, sign in with Google, pilot with real business owners. The database plan: [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md). Details: [proposal](docs/Zabayen_Proposal_Updated.pdf).
 
-## Status and evidence (updated 12 Dec 2026)
+## Status and evidence (updated 14 Dec 2026)
 - [x] Working prototype, live link, demo video, how-to videos, QR cards
 - [x] Field survey for business owners, visitors, staff and the souq office, with a question on whether they would open an account: https://yasminbudaham.github.io/zabayen-showcase/survey/
 - [ ] 10 business owners contacted at the Liwa Village souq
@@ -96,7 +97,7 @@ Every real contact is logged with its date in [docs/evidence-log.csv](docs/evide
 | Live prototype | https://yasminbudaham.github.io/zabayen-showcase/ |
 | Demo video (1 minute) | [docs/Zabayen_Demo_Video.mp4](docs/Zabayen_Demo_Video.mp4) |
 | How-to videos: buyer, business owner, admin, festival organiser | [docs/videos/](docs/videos/) |
-| Proposal (updated 12 Dec, renamed 13 Dec) | [PDF](docs/Zabayen_Proposal_Updated.pdf) · [Word](docs/Zabayen_Proposal_Updated.docx) |
+| Proposal (updated 14 Dec) | [PDF](docs/Zabayen_Proposal_Updated.pdf) · [Word](docs/Zabayen_Proposal_Updated.docx) |
 | Pitch deck | Coming with the final submission on 19 Dec |
 | Demo accounts and walkthrough | [docs/TRY_THE_DEMO.md](docs/TRY_THE_DEMO.md) |
 | Guide for the judges | [docs/Zabayen_Guide_for_Judges.docx](docs/Zabayen_Guide_for_Judges.docx) |

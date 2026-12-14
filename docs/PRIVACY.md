@@ -14,8 +14,11 @@ Last updated: 13 Dec 2026. Zabayen is a prototype for Tatweer Hackathon Edition 
 | Name and mobile | When you order | So the business can confirm and prepare your order | That business (owner and its managers) and Zabayen admins |
 | Emirate, area, address, how to contact you | Delivery orders only | To deliver your order | That business and Zabayen admins |
 | Pickup location choice | Pickup orders only | So the business sends you its location the way you like | That business |
-| Username and password | Only if you open an account | For My businesses, My orders and order again | Admins. Passwords are scrambled (SHA-256) and never kept as plain text |
-| Saved businesses | Registered buyers | For My businesses; businesses see only the **number** of saves | You. Businesses see counts, not names |
+| Username and password | Only if you open an account | For My favourites, My orders and order again | Admins. Passwords are scrambled (SHA-256) and never kept as plain text |
+| Saved businesses, products and festivals | Registered buyers | For My favourites; businesses see only the **number** of saves | You. Businesses see counts, not names |
+| Profile photo, saved delivery address, cart | Optional, registered buyers | To show your picture, fill in checkout faster, and keep your cart | You; the address goes only to a business you order delivery from |
+| Business logo and email | Optional, business owners | To show on the shop, QR cards and reports | Everyone sees the logo; the email only the owner and admins |
+| Reasons for cancelling or returning | When an order is cancelled or returned | So the buyer and the business know why | That business, the buyer and admins |
 | Birthday | Optional, buyers only | For a birthday greeting or gift | Only businesses you ordered from, and **only if you tick yes** in your profile |
 | Business details, licence number, bank details | Business owners | To show the shop, check the Tajer licence, and make the payment QR card | Licence and bank details: the owner and Zabayen admins only |
 | Festival details (organisers) and join requests (business owners) | When an organiser adds a festival, or a business asks to join one | So visitors know where and when, and the organiser can plan the stalls | Festival details: everyone. A join request (what the business sells, what it needs, note): that organiser, the business and Zabayen admins |

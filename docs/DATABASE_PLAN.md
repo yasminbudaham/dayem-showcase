@@ -145,7 +145,7 @@ Bank details are seen only by the owner and admins. Buyers' mobiles are seen onl
 ## What goes in and what comes out
 **In:** sign-ups, business details, products with photos and discounts, orders with address or pickup choice, saves, status updates, events.
 **Out:**
-- Buyers: shops, products with prices before and after discounts, My businesses, My orders, order status.
+- Buyers: shops, products with prices before and after discounts, My favourites, My orders, order status.
 - Business owners: new orders, customers (repeat buyers, loyalty due, birthdays within 30 days), reports (saves, orders and sales by day, week, month and year, top products), QR cards.
 - Admins: businesses waiting for approval, people and access, all orders, totals.
 - For the pitch: number of businesses, saves, orders, repeat buyers, sales per month.

@@ -17,7 +17,7 @@ Tatweer Hackathon Edition 2 · Track 2: Community · Team Nakhla (Yasmin Budaham
 - Admins approve businesses after checking the licence, and manage people and access. English and Arabic on phone, tablet and laptop.
 
 ## Simulation note
-The businesses in the demo are made-up examples. Testers used fake names and details. Areas and the festival setting are real Al Dhafra places. Data is saved in the browser of each device; the shared database is the next step.
+The businesses in the demo are test examples. Testers used fake names and details. The festivals are real (real names and dates, with sources) but not registered with Zabayen; one made-up test event shows the organiser flow. Areas are real Al Dhafra places. Data is saved in the browser of each device; the shared database is the next step.
 
 ## Who tested it
 Real people outside the team used the working core themselves. Roles only, no names, shared with their consent. Full log: [docs/evidence-log.csv](docs/evidence-log.csv).

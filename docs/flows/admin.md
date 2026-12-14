@@ -16,7 +16,9 @@ flowchart LR
 
 ## What they can do
 - Approve a business after checking the licence
-- Approve, stop or turn on accounts; add managers and admins
+- Approve, stop or turn on accounts
+- Add access or a market: a business owner with a new shop, someone who manages a registered business (with the relationship), a market or festival (dates, place, who can join, who accepts), or a new admin (another admin approves)
+- Remove a market; confirm or cancel a business closing request
 
 **Limits:** Cannot change their own access.
 

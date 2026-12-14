@@ -11,13 +11,15 @@ flowchart LR
 ```
 
 ## What they can see
-- Approved shops, products that are in stock, prices, discounts
+- Approved shops, products with stock left, prices, discounts
+- All businesses page with search and filters
 - Festivals and markets: dates, hours, place, directions, add to calendar, and the businesses at each one
 - Stall events at each festival
 - Their own order, with its order number
 
 ## What they can do
-- Order with Delivery (emirate, area, address) or Pickup
+- Add to cart, check out in the side panel (discount pop-up), then Delivery (emirate, area, address) or Pickup
+- Scan a Zabayen card with the camera from Home
 - Track the order: sent, confirmed, ready or on the way, delivered
 - Open the shop's social media and WhatsApp
 
