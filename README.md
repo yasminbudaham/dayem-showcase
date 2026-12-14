@@ -46,13 +46,14 @@ At Check-in 2 the users were buyers (no account), producers and admins. **On 12 
 ![Zabayen flow](docs/zabayen-flow.png)
 
 ### Flows by type of user
-Each page shows what that user can see and do, with its own flow and screenshot:
+Each page has its own flow chart (in the same style as the main chart), what that user can see and do, and a screenshot:
 - [Guest buyer (no account)](docs/flows/guest-buyer.md)
 - [Registered buyer](docs/flows/registered-buyer.md)
 - [Business owner](docs/flows/business-owner.md)
 - [Business manager](docs/flows/business-manager.md)
 - [Festival organiser](docs/flows/festival-organiser.md)
 - [Admin](docs/flows/admin.md)
+- [Support](docs/flows/support.md)
 
 ![Home](docs/home.jpg)
 
@@ -76,10 +77,11 @@ Sources: [docs/SOURCES.md](docs/SOURCES.md)
 | **Update** | 12&nbsp;Dec | Business owners, registered buyers and business managers; product photos and discounts; delivery address and pickup location; customers, loyalty and birthdays; reports; automatic QR cards; events; several admins. See [docs/CHANGES.md](docs/CHANGES.md). |
 | **Update** | 13&nbsp;Dec | Renamed from Dayem to Zabayen with a new logo. Festivals and markets: festival organisers, join requests from business owners, "Find us at" on each shop, add to calendar and directions. In-app privacy page, single sign-in, phone/tablet/laptop fit. |
 | **Update** | 14&nbsp;Dec | Version 6: real festivals with real dates (not registered with Zabayen, test businesses), search and Join options; shop with cart, side checkout and discount pop-up; stock quantities; My favourites (products, businesses, festivals); cancelled orders and returns; gift tracker; reports with Excel and PDF; admin adds access or a market. See [docs/CHANGES.md](docs/CHANGES.md). |
+| **Update** | 14&nbsp;Dec (night) | Version 7: track pop-up with a fixed ZB- prefix; order details; most ordered businesses and products for visitors; Join menu by account (buyers can open a business on the same account); admin Site settings; gift tracker table; support and organiser pages cleaned up; shared database ready in `config.js`. See [docs/CHANGES.md](docs/CHANGES.md). |
 | **Next** | 14&#8209;19&nbsp;Dec | Souq surveys, shared online database, pilot with 2 or 3 real business owners, first real orders. |
 
-**Working now:** QR card to shop, order with pickup or delivery, tracking, saved businesses and repeat order for registered buyers, business owner dashboard with customers and reports, product photos and discounts, festivals and markets with join requests, stall events, admin approval with several admins, English and Arabic on all devices, souq survey app.
-**Planned:** shared online database (orders reach business owners' phones), order alerts, sign in with Google, pilot with real business owners. The database plan: [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md). Details: [proposal](docs/Zabayen_Proposal_Updated.pdf).
+**Working now:** QR card to shop, cart and checkout with pickup or delivery, Track pop-up (type only the number), order details, My favourites and order again for registered buyers, business owner dashboard (orders, products with stock, customers and gift tracker, reports with Excel and PDF), festivals and markets with join requests and organiser preview, admin approval, Site settings and support accounts, English and Arabic on all devices, shared database ready to switch on, souq survey app.
+**Planned:** shared online database (orders reach business owners' phones), order alerts, sign in with Google, pilot with real business owners. The database plan: [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md). Details: [proposal](docs/Zabayen_Proposal_Updated.pdf). Switch on the shared database: [docs/DATABASE_SETUP.md](docs/DATABASE_SETUP.md). Messages after an order (phase 2, after the milestones): [docs/PHASE2_MESSAGES.md](docs/PHASE2_MESSAGES.md).
 
 ## Status and evidence (updated 14 Dec 2026)
 - [x] Working prototype, live link, demo video, how-to videos, QR cards
@@ -101,8 +103,9 @@ Every real contact is logged with its date in [docs/evidence-log.csv](docs/evide
 | Pitch deck | Coming with the final submission on 19 Dec |
 | Demo accounts and walkthrough | [docs/TRY_THE_DEMO.md](docs/TRY_THE_DEMO.md) |
 | Guide for the judges | [docs/Zabayen_Guide_for_Judges.docx](docs/Zabayen_Guide_for_Judges.docx) |
-| What changed (12 and 13 Dec) | [docs/CHANGES.md](docs/CHANGES.md) |
-| Database plan | [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md) |
+| What changed (each version) | [docs/CHANGES.md](docs/CHANGES.md) |
+| Database plan | [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md) · how to switch it on: [docs/DATABASE_SETUP.md](docs/DATABASE_SETUP.md) |
+| Messages idea (phase 2) | [docs/PHASE2_MESSAGES.md](docs/PHASE2_MESSAGES.md) |
 | QR cards for the example businesses | [docs/QR_Cards_Zabayen.pdf](docs/QR_Cards_Zabayen.pdf) · [images](docs/qr/) |
 | Souq survey app | [survey/](https://yasminbudaham.github.io/zabayen-showcase/survey/) |
 | Evidence log | [docs/evidence-log.csv](docs/evidence-log.csv) |

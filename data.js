@@ -116,8 +116,8 @@ const ZABAYEN = {
       site: "", source: "", organiser: "organiser", joined: ["luqaimat"], waiting: ["oudmirfa", "nahal"] }
   ],
   demoAccounts: [
-    { name: "Yasmin Budaham",   username: "admin",    password: "Admin@2026", kind: "admin", roles: ["admin"], position: "Zabayen founder" },
-    { name: "Aisha (Zabayen support)", username: "support", password: "Support@2026", kind: "admin", roles: ["admin"], position: "Business support" },
+    { name: "Yasmin Budaham",   username: "admin",    password: "Admin@2026", kind: "admin", roles: ["admin"], position: "Zabayen founder", biz: ["nahal"] },
+    { name: "Aisha (Zabayen support)", username: "support", password: "Support@2026", kind: "support", roles: ["support"], position: "Business support" },
     { name: "Um Saeed",         username: "umsaeed",  password: "Dates@2026", kind: "owner", roles: ["owner"], biz: ["umsaeed"] },
     { name: "Bint Al Sadu",     username: "sadu",     password: "Sadu@2026",  kind: "owner", roles: ["owner"], biz: ["bintsadu"] },
     { name: "Saeed (manages Um Saeed Dates)", username: "saeed", password: "Manage@2026", kind: "manager", roles: ["manager"], biz: ["umsaeed"], position: "Son of the owner" },

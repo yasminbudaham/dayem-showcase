@@ -83,7 +83,7 @@ function seed() {
     ["confirmed", "ready", "done"].forEach((s, k) => { o.status = s; o.history.push({ status: s, at: iso(new Date(o.createdAt).getTime() + (k + 1) * 4 * 3600e3) }); }); });
   DB.events = ZABAYEN.events.map((e, i) => { const n = new Date(), s = e.day != null ? new Date(n.getFullYear(), n.getMonth(), n.getDate() + e.day + (e.day === 0 && n.getHours() >= e.hour ? 1 : 0), e.hour).getTime() : NOW() + e.start * 3600e3;
     return { id: "ev" + i, biz: e.biz, fest: e.fest || "", en: e.en, ar: e.ar, where: e.where, whereAr: e.whereAr, start: iso(s), end: iso(s + e.hours * 3600e3) }; });
-  seedV6(); save();
+  seedV6(); upgradeV7(); save();
 }
 /* Version 6 examples: product stock, favourites, a cart, cancelled / returned / on-the-way orders, and gifts.
    Runs once on a new database, and once on data saved by an older version. */
@@ -187,6 +187,28 @@ function toggleFav(type, id, ev) {
   if (i >= 0) DB.favs.splice(i, 1); else DB.favs.push({ user: u, type, id, at: iso(NOW()) });
   save(); toast("❤️", i >= 0 ? t("Removed from My favourites", "أزيل من مفضلتي") : t("Saved in My favourites", "حُفظ في مفضلتي")); refreshKeep();
 }
+function codeBox(id, prefix, val, go) {
+  const num = (val || "").toUpperCase().replace(prefix, "").replace(/\D/g, "");
+  return `<div class="codebox"><span class="cpre" aria-hidden="true">${prefix}</span><input id="${id}" inputmode="numeric" autocomplete="off" maxlength="6" value="${num}" placeholder="1009" aria-label="${t("Number", "الرقم")} (${prefix}...)" oninput="this.value=this.value.replace(/\\D/g,'')" onkeydown="if(event.key==='Enter'){${go}}"></div>`;
+}
+const codeVal = (id, prefix) => prefix + (($(id) || {}).value || "").replace(/\D/g, "");
+/* Track: a pop-up window instead of an almost empty page */
+function trackModal(code) {
+  if (code && /^\d+$/.test(code)) code = "ZB-" + code; // a number alone also works
+  const o = code && DB.orders.find(x => x.code === code), go = "trackFind()";
+  const res = !code ? "" : !o ? `<p class="trkerr">${ic("search")} ${t("No order with this number. Check the number on your receipt.", "لا يوجد طلب بهذا الرقم. تأكد من الرقم في إيصالك.")}</p>` : trackCard(o);
+  modal(`<div class="trk"><span class="hic">${ic("search", "big")}</span><h2>${t("Track your order", "تتبع طلبك")}</h2><p class="note">${t("Type only the number of your order.", "اكتب رقم طلبك فقط.")}</p>
+    <div class="trkrow">${codeBox("trk", "ZB-", code, go)}<button class="btn" onclick="${go}">${t("Track", "تتبع")}</button></div>${res}
+    ${isBuyer() ? `<a class="linkbtn" href="#/myorders" onclick="closeModal()">${ic("receipt")} ${t("All my orders", "كل طلباتي")}</a>` : ""}</div>`);
+  setTimeout(() => { const i = $("trk"); if (i && !code) i.focus(); }, 60);
+}
+function trackFind() { const c = codeVal("trk", "ZB-"); if (c === "ZB-") return toast("🔎", t("Type the order number.", "اكتب رقم الطلب.")); trackModal(c); }
+function trackCard(o) {
+  const p = biz(o.biz) || { cat: "food", en: "-", ar: "-" }, idx = ZABAYEN.status.findIndex(s => s.id === o.status);
+  const steps = idx < 0 ? endNote(o) : `<ol class="tsteps">${ZABAYEN.status.map((s, i) => `<li class="${i < idx || (i === idx && s.id === "done") ? "done" : i === idx ? "now" : ""}"><i></i><span>${esc(L(s))}</span></li>`).join("")}</ol>`;
+  return `<div class="tcard"><div class="tchead">${bizLogo(p, "sm")}<div><b>${esc(bname(p))}</b><small>${esc(o.code)} · ${when(o.createdAt)}</small></div>${badge(o.status)}</div>${steps}
+    <div class="note">${o.items.map(x => `${x.icon} ${esc(L(x))} × ${x.q}`).join(" · ")} · <b>${aed(o.total)}</b></div><a class="btn sm ghost" href="#/order/${o.code}" onclick="closeModal()">${t("Full details", "التفاصيل الكاملة")} ${ic("arrow")}</a></div>`;
+}
 function refreshKeep() { const y = scrollY; render(); scrollTo(0, y); if (S.drawer) drawCart(); }
 /* a person's picture, or a business logo, or their first letter */
 function avatar(src, name, cls) { return src ? `<img class="av ${cls || ""}" src="${src}" alt="">` : `<span class="av ${cls || ""}">${esc((name || "?").trim().charAt(0).toUpperCase())}</span>`; }
@@ -208,7 +230,7 @@ const fdate = d => new Date(d).toLocaleDateString(S.lang === "ar" ? "ar-AE" : "e
 const ftime = d => new Date(d).toLocaleString(S.lang === "ar" ? "ar-AE" : "en-GB", { weekday: "short", hour: "2-digit", minute: "2-digit" });
 function toast(title, body) {
   const d = document.createElement("div"); d.className = "toast";
-  d.innerHTML = `<img src="assets/app-icon-64.png" alt=""><div><b>${esc(title)}</b><span>${esc(body || "")}</span></div>`;
+  d.innerHTML = `<img src="assets/tab-v7-64.png" alt=""><div><b>${esc(title)}</b><span>${esc(body || "")}</span></div>`;
   $("toasts").prepend(d); setTimeout(() => d.remove(), 5000);
 }
 function modal(html) { $("layer").innerHTML = `<div class="modal" onclick="if(event.target===this)closeModal()"><div class="box">${html}</div></div>`; }
@@ -242,16 +264,18 @@ const ROLES = {
   owner:   { ic: "🧺", i: "store", en: "Business owner", ar: "صاحب مشروع", d: ["Your shop, orders, customers, reports and QR cards in one place.", "متجرك وطلباتك وزبائنك وتقاريرك وبطاقات QR في مكان واحد."] },
   manager: { ic: "🤝", i: "users", en: "Business manager", ar: "مدير حساب مشروع", d: ["Runs the account for a business owner (family member, staff or team). The owner or an admin approves you.", "يدير الحساب نيابة عن صاحب المشروع (فرد من العائلة أو موظف أو فريق). يوافق عليك صاحب المشروع أو المشرف."] },
   organiser: { ic: "🎪", i: "calendar", en: "Festival organiser", ar: "منظم مهرجان", d: ["Add your festival or market with dates, place and map, and accept home businesses that ask to join. An admin approves organisers.", "أضف مهرجانك أو سوقك بالتواريخ والمكان والخريطة، واقبل المشاريع المنزلية التي تطلب الانضمام. المشرف يوافق على المنظمين."] },
+  support: { ic: "🧭", i: "users", en: "Zabayen support", ar: "دعم زباين", d: ["Zabayen team: adds home businesses and markets, and other support members.", "فريق زباين: يضيف المشاريع المنزلية والأسواق وأعضاء الدعم."] },
   admin:   { ic: "🎛️", i: "control", en: "Admin", ar: "مشرف", d: ["Zabayen team: approves businesses and gives access. Another admin approves new admins.", "فريق زباين: يوافق على المشاريع ويعطي الصلاحيات. مشرف آخر يوافق على المشرفين الجدد."] }
 };
 function nav(active) {
   const r = role();
   const items = !r ? [["home", "home", "Home", "الرئيسية"], ["businesses", "store", "Businesses", "المشاريع"], ["festivals", "calendar", "Festivals", "المهرجانات"], ["order", "search", "Track order", "تتبع الطلب"], ["login", "login", "Sign in", "الدخول"]]
     : r === "buyer" ? [["home", "home", "Home", "الرئيسية"], ["festivals", "calendar", "Festivals", "المهرجانات"], ["saved", "heart", "My favourites", "مفضلتي"], ["myorders", "receipt", "My orders", "طلباتي"], ["profile", "user", "Profile", "حسابي"]]
-    : r === "admin" ? [["admin", "control", "Control room", "غرفة التحكم"], ["festivals", "calendar", "Festivals", "المهرجانات"], ["home", "home", "Site", "الموقع"], ["profile", "user", "Profile", "حسابي"]]
-    : r === "organiser" ? [["fest", "calendar", "My festivals", "مهرجاناتي"], ["festivals", "map", "All festivals", "كل المهرجانات"], ["home", "home", "Site", "الموقع"], ["profile", "user", "Profile", "حسابي"]]
+    : r === "admin" ? [["admin", "control", "Control room", "غرفة التحكم"], ["festivals", "calendar", "Festivals", "المهرجانات"], ["site", "home", "Site", "الموقع"], ["profile", "user", "Profile", "حسابي"]]
+    : r === "support" ? [["admin", "control", "Control room", "غرفة التحكم"], ["festivals", "calendar", "Festivals", "المهرجانات"], ["profile", "user", "Profile", "حسابي"]]
+    : r === "organiser" ? [["fest", "calendar", "My festivals", "مهرجاناتي"], ["festivals", "map", "All festivals", "كل المهرجانات"], ["profile", "user", "Profile", "حسابي"]]
     : [["biz", "store", "My business", "مشروعي"], ["customers", "users", "Customers", "الزبائن"], ["reports", "chart", "Reports", "التقارير"], ["festivals", "calendar", "Festivals", "المهرجانات"], ["profile", "user", "Profile", "حسابي"]];
-  const link = ([k, i, en, ar]) => `<a href="#/${k === "home" ? "" : k}" class="${active === k ? "on" : ""}" ${active === k ? 'aria-current="page"' : ""}>${ic(i)}<span>${t(en, ar)}</span></a>`;
+  const link = ([k, i, en, ar]) => `<a href="#/${k === "home" ? "" : k}" ${k === "order" ? `onclick="event.preventDefault();trackModal()"` : ""} class="${active === k ? "on" : ""}" ${active === k ? 'aria-current="page"' : ""}>${ic(i)}<span>${t(en, ar)}</span></a>`;
   $("navlinks").innerHTML = items.map(link).join("");
   $("tools").innerHTML = `<button class="langbtn" onclick="setLang('${S.lang === "ar" ? "en" : "ar"}')" aria-label="${S.lang === "ar" ? "English" : "العربية"}">${ic("globe")}<span lang="${S.lang === "ar" ? "en" : "ar"}">${S.lang === "ar" ? "English" : "عربي"}</span></button>` +
     (r ? `<button class="iconbtn" onclick="logout()" title="${t("Log out", "خروج")}" aria-label="${t("Log out", "خروج")}">${ic("logout")}</button>` : "");
@@ -330,26 +354,29 @@ const VIEWS = {
     const repeat = DB.businesses.reduce((a, b) => a + customers(b.id).filter(c => c.orders > 1).length, 0);
     const step = (i, en, ar, den, dar, go) => `<button class="step" onclick="${go}"><span class="sic">${ic(i)}</span><b>${t(en, ar)}</b><span class="sd">${t(den, dar)}</span><span class="sgo">${ic("arrow")}</span></button>`;
     const kpi = (n, i, en, ar, go) => `<button class="kpi click" onclick="${go}"><span class="kic">${ic(i)}</span><b data-count="${n}">${n}</b><span>${t(en, ar)}</span><small>${t("View", "عرض")} ${ic("arrow")}</small></button>`;
-    return `<section class="hero"><div class="herotxt"><h1>${t("Met them at the festival? Keep them all year.", "عرفتهم في المهرجان؟ خلّهم معك طول السنة.")}</h1>
+    const SI = DB.site || { hide: {}, banner: {}, featured: {} }, H = k => SI.hide && SI.hide[k], fb = SI.featured && biz(SI.featured.biz), ff = SI.featured && fest(SI.featured.fest);
+    const banner = SI.banner && SI.banner.on && (SI.banner.en || SI.banner.ar) ? `<div class="sitebanner ${SI.banner.tone || "sand"}">${ic("bell")}<span>${esc(t(SI.banner.en || SI.banner.ar, SI.banner.ar || SI.banner.en))}</span>${SI.banner.link ? `<a href="${esc(SI.banner.link)}">${t("See more", "المزيد")} ${ic("arrow")}</a>` : ""}</div>` : "";
+    const feat = (live(fb) || ff) ? `<section class="featured"><span class="fhkick">${ic("star")} ${t("Featured", "مميز")}</span><div class="featgrid">${live(fb) ? bizCard(fb) : ""}${ff ? festCard(ff) : ""}</div></section>` : "";
+    return `${banner}<section class="hero"><div class="herotxt"><h1>${t("Met them at the festival? Keep them all year.", "عرفتهم في المهرجان؟ خلّهم معك طول السنة.")}</h1>
       <p>${t("Scan the Zabayen QR card at a home-business stall, open the shop, and order again any time after the festival ends. No app needed. Save your favourites with a free account.", "امسح بطاقة زباين في بسطة المشروع المنزلي، افتح المتجر، واطلب مرة ثانية متى ما تبي بعد نهاية المهرجان. بدون تطبيق. واحفظ مفضلتك بحساب مجاني.")}</p>
       <div class="herobtns"><a class="btn green" href="#/businesses">${ic("store")} ${t("Browse businesses", "تصفح المشاريع")}</a> <a class="btn ghost" href="#/festivals">${ic("calendar")} ${t("Festivals and markets", "المهرجانات والأسواق")}</a></div></div>
       <img src="assets/logo-full.png" alt="Zabayen - Min Al Dhafra | زباين - من الظفرة">
       <button class="scrollhint" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})" aria-label="${t("See how it works", "شاهد كيف يعمل")}"><span>${t("How it works", "كيف يعمل")}</span>${ic("down")}</button></section>
-    <h2 class="sect" id="how">${t("How it works", "كيف يعمل")}</h2>
+    ${feat}${H("how") ? "" : `<h2 class="sect" id="how">${t("How it works", "كيف يعمل")}</h2>
     <p class="note center">${t("Start with any of them, in any order.", "ابدأ بأي واحدة، وبأي ترتيب.")}</p>
     <div class="steps three">
       ${step("scan", "Scan", "امسح", "open the camera and scan the card at the stall", "افتح الكاميرا وامسح بطاقة البسطة", "howScan()")}
       ${step("heart", "Save", "احفظ", "businesses, products and festivals you like", "المشاريع والمنتجات والمهرجانات اللي تعجبك", "howSave()")}
-      ${step("bag", "Order", "اطلب", "any time, then track it to your door", "أي وقت، وتابعه لين يوصلك", "howOrder()")}</div>
-    <div class="kpis home">${kpi(all.length, "store", "home businesses", "مشاريع منزلية", "location.hash='#/businesses'")}${kpi(DB.saves.length, "heart", "times saved by buyers", "مرة حفظها المشترون", "topList('saves')")}${kpi(DB.orders.length, "bag", "orders", "طلبات", "topList('orders')")}${kpi(repeat, "repeat", "buyers who came back", "مشترين رجعوا يطلبون", "comeBack()")}</div>
-    ${festHome()}
-    ${role() ? "" : `<div class="joincard"><span class="jic">${ic("heart")}</span><div><b>${t("Keep your favourite home businesses in one place", "خلّ مشاريعك المنزلية المفضلة في مكان واحد")}</b><p>${t("Join Zabayen for free to save businesses, products and festivals, order again in one tap and get loyalty and birthday gifts. You can still order without an account.", "سجّل في زباين مجاناً لتحفظ المشاريع والمنتجات والمهرجانات وتطلب مرة ثانية بضغطة وتحصل على هدايا الولاء وعيد الميلاد. ويمكنك الطلب بدون حساب.")}</p>
+      ${step("bag", "Order", "اطلب", "any time, then track it to your door", "أي وقت، وتابعه لين يوصلك", "howOrder()")}</div>`}
+    ${H("numbers") ? "" : `<div class="kpis home">${kpi(all.length, "store", "home businesses", "مشاريع منزلية", "location.hash='#/businesses'")}${kpi(DB.saves.length, "heart", "times saved by buyers", "مرة حفظها المشترون", "topList('saves')")}${kpi(DB.orders.length, "bag", "orders", "طلبات", "topList('orders')")}${kpi(repeat, "repeat", "buyers who came back", "مشترين رجعوا يطلبون", "comeBack()")}</div>`}
+    ${H("festivals") ? "" : festHome()}
+    ${role() || H("join") ? "" : `<div class="joincard"><span class="jic">${ic("heart")}</span><div><b>${t("Keep your favourite home businesses in one place", "خلّ مشاريعك المنزلية المفضلة في مكان واحد")}</b><p>${t("Join Zabayen for free to save businesses, products and festivals, order again in one tap and get loyalty and birthday gifts. You can still order without an account.", "سجّل في زباين مجاناً لتحفظ المشاريع والمنتجات والمهرجانات وتطلب مرة ثانية بضغطة وتحصل على هدايا الولاء وعيد الميلاد. ويمكنك الطلب بدون حساب.")}</p>
       <div class="jbtns"><a class="btn green sm" href="#/login" onclick="S.staffReq=false;S.loginKind='buyer';S.showRegister=true">${t("Join free", "سجّل مجاناً")}</a><a class="btn ghost sm" href="#/login" onclick="S.staffReq=false;S.showRegister=false">${t("Sign in", "الدخول")}</a></div></div></div>`}
-    <section class="bsection" id="shops"><div class="bshead"><div><span class="fhkick">${ic("store")} ${t("Home businesses", "المشاريع المنزلية")}</span><h2>${t("Fresh from Al Dhafra homes", "من بيوت الظفرة")}</h2></div><a class="btn ghost sm" href="#/businesses">${t("See all", "عرض الكل")} (${all.length}) ${ic("arrow")}</a></div>
+    ${H("businesses") ? "" : `<section class="bsection" id="shops"><div class="bshead"><div><span class="fhkick">${ic("store")} ${t("Home businesses", "المشاريع المنزلية")}</span><h2>${t("Fresh from Al Dhafra homes", "من بيوت الظفرة")}</h2></div><a class="btn ghost sm" href="#/businesses">${t("See all", "عرض الكل")} (${all.length}) ${ic("arrow")}</a></div>
       ${exampleNote()}
       <div class="chips">${[["all", "", "All", "الكل"]].concat(Object.entries(ZABAYEN.categories).map(([k, v]) => [k, v.icon, v.en, v.ar])).map(([k, i, en, ar]) => `<button class="chip ${S.cat === k ? "on" : ""}" onclick="S.cat='${k}';refreshKeep()">${i ? `<span>${i}</span>` : ""}${t(en, ar)}</button>`).join("")}</div>
       <div class="bgrid">${list.slice(0, 6).map(bizCard).join("") || `<p class="note">${t("No businesses in this group yet.", "لا توجد مشاريع في هذه الفئة بعد.")}</p>`}</div>
-      ${role() ? "" : `<p class="note" style="text-align:center">${t("Have a home business?", "عندك مشروع منزلي؟")} <a href="#/login" onclick="S.staffReq=false;S.loginKind='owner';S.showRegister=true">${t("Register it for free", "سجّله مجاناً")}</a></p>`}</section>`;
+      ${role() ? "" : `<p class="note" style="text-align:center">${t("Have a home business?", "عندك مشروع منزلي؟")} <a href="#/login" onclick="S.staffReq=false;S.loginKind='owner';S.showRegister=true">${t("Register it for free", "سجّله مجاناً")}</a></p>`}</section>`}`;
   },
 
   p(r) {
@@ -361,8 +388,8 @@ const VIEWS = {
 
   order(r) {
     const code = (r.arg || "").toUpperCase(); const o = code && DB.orders.find(x => x.code === code);
-    const form = `<div class="card" style="max-width:560px;margin:0 auto"><h2>${ic("search")} ${t("Track an order", "تتبع طلب")}</h2><div style="display:flex;gap:8px"><input id="code" placeholder="ZB-1009" value="${esc(code)}" onkeydown="if(event.key==='Enter')location.hash='#/order/'+this.value.trim().toUpperCase()"><button class="btn" onclick="location.hash='#/order/'+document.getElementById('code').value.trim().toUpperCase()">${t("Track", "تتبع")}</button></div>
-      ${code && !o ? `<p class="note" style="color:#c0392b">${t("No order with this number.", "لا يوجد طلب بهذا الرقم.")}</p>` : ""}</div>`;
+    if (!o) { setTimeout(() => trackModal(code || ""), 30); return VIEWS.home(); }
+    const form = "";
     if (!o) return form;
     const idx = ZABAYEN.status.findIndex(s => s.id === o.status), p = biz(o.biz), fresh = S.justOrdered === o.code, ended = idx < 0; S.justOrdered = null;
     return (fresh ? "" : form) + `<div class="card" style="max-width:560px;margin:14px auto 0">${fresh ? `<div class="tick">${ic("check", "big")}</div><p style="text-align:center;margin:0"><b>${t("Thank you! Your order was sent to the business.", "شكراً! تم إرسال طلبك لصاحب المشروع.")}</b></p><div class="ref">${esc(o.code)}</div><p class="note" style="text-align:center">${isBuyer() ? t("It is saved in My orders.", "محفوظ في طلباتي.") : t("Keep this number to track your order.", "احتفظ بهذا الرقم لتتبع طلبك.")}</p>` : ""}
@@ -396,7 +423,7 @@ const VIEWS = {
     const un = me().username, mine = DB.orders.filter(o => o.username === un).slice().reverse();
     const carts = Object.entries(DB.carts[un] || {}).map(([bid, items]) => ({ b: biz(bid), items })).filter(c => c.b && live(c.b) && Object.values(c.items).some(q => q > 0));
     const onway = mine.filter(o => o.status === "ready"), active = mine.filter(o => ["sent", "confirmed"].includes(o.status)), ends = mine.filter(o => ["cancelled", "return_req", "returned"].includes(o.status)), past = mine.filter(o => o.status === "done");
-    const btns = o => `<div class="row" style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm ghost" href="#/order/${o.code}">${ic("search")} ${t("Track", "تتبع")}</a>
+    const btns = o => `<div class="row" style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" onclick="orderDetails('${o.code}')">${ic("receipt")} ${t("Details", "التفاصيل")}</button><a class="btn sm ghost" href="#/order/${o.code}">${ic("search")} ${t("Track", "تتبع")}</a>
       ${o.status === "sent" ? `<button class="btn sm ghost" onclick="cancelAsk('${o.code}')">${ic("ban")} ${t("Cancel", "إلغاء")}</button>` : ""}
       ${o.status === "done" && NOW() - new Date(o.history[o.history.length - 1].at) < 14 * DAY ? `<button class="btn sm ghost" onclick="returnAsk('${o.code}')">${ic("undo")} ${t("Return", "إرجاع")}</button>` : ""}
       ${["done", "cancelled", "returned"].includes(o.status) ? `<button class="btn sm" onclick="orderAgain('${o.code}')">${ic("repeat")} ${t("Order again", "اطلب مرة ثانية")}</button>` : ""}</div>`;
@@ -431,6 +458,7 @@ const VIEWS = {
       ${r === "buyer" ? `<label class="check"><input type="checkbox" id="pfDobOk" ${u.dobOk ? "checked" : ""}> ${t("Businesses I order from may see my birthday to send me a greeting or gift.", "يمكن للمشاريع التي أطلب منها رؤية تاريخ ميلادي لإرسال تهنئة أو هدية.")}</label>` : ""}</div>
       ${addrBox}${bizBox}
       <button class="btn w green big" onclick="saveProfile()">${ic("check")} ${S.returnTo ? t("Save and go back", "احفظ وارجع") : t("Save", "حفظ")}</button>
+      ${(u.roles || []).length > 1 ? `<div class="card sub switchbox">${ic("repeat")} <span>${t("This account is also:", "هذا الحساب أيضاً:")}</span>${u.roles.filter(x => x !== r && ROLES[x]).map(x => `<button class="btn sm" onclick="startAs('${u.username}','${x}')">${ic(ROLES[x].i)} ${t(ROLES[x].en, ROLES[x].ar)}</button>`).join("")}</div>` : ""}
       <div class="pflinks"><a href="#/privacy">${t("Privacy", "الخصوصية")}</a><span aria-hidden="true">·</span>${close}</div></div>`;
   }
 };
@@ -470,25 +498,48 @@ function howSave() {
     <p>${t("Tap the heart on a business, a product or a festival. They all stay in My favourites, in three groups, so you never have to search social media for them again.", "اضغط القلب على أي مشروع أو منتج أو مهرجان. كلها تبقى في مفضلتي، في ثلاث مجموعات، فلا تحتاج تدور عليها في مواقع التواصل مرة ثانية.")}</p>
     <div class="row"><a class="btn green" href="#/login" onclick="S.staffReq=false;S.loginKind='buyer';S.showRegister=true;closeModal()">${t("Create my free account", "أنشئ حسابي المجاني")}</a><button class="btn ghost" onclick="closeModal()">${t("Close", "إغلاق")}</button></div></div>`);
 }
-/* Order: the most-ordered businesses, then tracking. How to receive it (delivery or pickup) is chosen at checkout. */
+/* Order step: how ordering works, then tracking. (The rankings are behind the "orders" number.) */
 function howOrder() {
-  const rows = DB.businesses.filter(live).map(b => [b, DB.orders.filter(o => o.biz === b.id).length]).sort((a, b) => b[1] - a[1]).slice(0, 4), max = Math.max(1, ...rows.map(r => r[1]));
-  modal(`<div class="how"><span class="hic">${ic("bag", "big")}</span><h2>${t("Order", "اطلب")}</h2>
-    <h3 class="mh">${ic("star")} ${t("Most ordered home businesses", "أكثر المشاريع المنزلية طلباً")}</h3>
-    ${rows.map(([b, v]) => `<a class="lrow" href="#/p/${b.id}" onclick="closeModal()">${bizLogo(b, "sm")}<div><b>${esc(bname(b))}</b><span class="bar"><i style="width:${v / max * 100}%"></i></span></div><span class="pill">${v}</span></a>`).join("")}
-    <h3 class="mh">${ic("search")} ${t("Track your order", "تتبع طلبك")}</h3>
-    <div style="display:flex;gap:8px"><input id="trk" placeholder="ZB-1009" onkeydown="if(event.key==='Enter'){closeModal();location.hash='#/order/'+this.value.trim().toUpperCase()}"><button class="btn" onclick="const v=$('trk').value.trim().toUpperCase();closeModal();location.hash='#/order/'+v">${t("Track", "تتبع")}</button></div>
-    <p class="note">${ic("truck")} ${t("Delivery or pickup? You choose it at checkout, with your address or the business location.", "توصيل أو استلام؟ تختاره عند إتمام الطلب، مع عنوانك أو موقع المشروع.")}</p>
-    ${isBuyer() ? `<div class="row"><a class="btn ghost" href="#/myorders" onclick="closeModal()">${ic("receipt")} ${t("My orders", "طلباتي")}</a></div>` : ""}</div>`);
+  const st = (i, en, ar, den, dar) => `<li><span>${ic(i)}</span><div><b>${t(en, ar)}</b><small>${t(den, dar)}</small></div></li>`;
+  modal(`<div class="how"><span class="hic">${ic("bag", "big")}</span><h2>${t("How to order", "كيف تطلب")}</h2>
+    <ol class="ordsteps">${st("store", "Open a shop", "افتح المتجر", "Scan the card at the stall, or choose from Businesses", "امسح بطاقة البسطة، أو اختر من المشاريع")}${st("cart", "Add to cart", "أضف للسلة", "Discounts show on the product and at checkout", "الخصومات تظهر على المنتج وعند إتمام الطلب")}
+      ${st("truck", "Delivery or pickup", "توصيل أو استلام", "Your address, or the shop's location", "عنوانك، أو موقع المتجر")}${st("check", "Send and track", "أرسل وتابع", "You get an order number to follow it", "تحصل على رقم الطلب لتتابعه")}</ol>
+    <div class="row"><a class="btn green" href="#/businesses" onclick="closeModal()">${ic("store")} ${t("Browse businesses", "تصفح المشاريع")}</a><button class="btn ghost" onclick="trackModal()">${ic("search")} ${t("Track an order", "تتبع طلب")}</button></div></div>`);
 }
 function topList(kind) {
-  const B = DB.businesses.filter(live);
+  const r = role(), B = DB.businesses.filter(live);
+  if (kind === "orders" && r === "buyer") return myOrdersSummary();
+  if (kind === "orders" && ["owner", "manager"].includes(r)) { location.hash = "#/reports"; S.rtab = "orders"; return; }
   const val = b => kind === "saves" ? DB.saves.filter(s => s.biz === b.id).length : DB.orders.filter(o => o.biz === b.id).length;
   const rows = B.map(b => [b, val(b)]).sort((a, b) => b[1] - a[1]), max = Math.max(1, ...rows.map(r => r[1]));
-  const title = kind === "saves" ? t("Most saved businesses", "أكثر المشاريع حفظاً") : t("Most ordered businesses", "أكثر المشاريع طلباً");
-  modal(`<div class="how"><h2>${title}</h2><p class="note">${t("Test businesses for the prototype.", "مشاريع تجريبية للنموذج الأولي.")}</p>
-    ${rows.map(([b, v]) => `<a class="lrow" href="#/p/${b.id}" onclick="closeModal()">${bizLogo(b, "sm")}<div><b>${esc(bname(b))}</b><span class="bar"><i style="width:${v / max * 100}%"></i></span></div><span class="pill">${v}</span></a>`).join("")}
+  let prods = "";
+  if (kind === "orders") { const pc = {}; DB.orders.filter(o => o.status !== "cancelled").forEach(o => o.items.forEach(x => { pc[x.id] = (pc[x.id] || 0) + x.q; }));
+    const top = Object.entries(pc).map(([id, q]) => [prodOf(id), q]).filter(x => x[0] && live(x[0].b)).sort((a, b) => b[1] - a[1]).slice(0, 6), pm = Math.max(1, ...top.map(x => x[1]));
+    prods = `<h3 class="mh">${ic("bag")} ${t("Most ordered products", "أكثر المنتجات طلباً")}</h3><div class="topprods">${top.map(([x, q], i) => `<a class="tprod" href="#/p/${x.b.id}" onclick="closeModal()"><span class="trank">${i + 1}</span><span class="tpic">${x.p.photos && x.p.photos[0] ? `<img src="${x.p.photos[0]}" alt="">` : x.p.icon}</span><b>${esc(L(x.p))}</b><small>${esc(bname(x.b))}</small><span class="bar"><i style="width:${q / pm * 100}%"></i></span><span class="pill">${q} ${t("sold", "مباع")}</span></a>`).join("")}</div>`; }
+  const title = kind === "saves" ? t("Most saved businesses", "أكثر المشاريع حفظاً") : t("What buyers order most", "أكثر ما يطلبه المشترون");
+  modal(`<div class="how wide"><h2>${title}</h2><p class="note">${t("Test businesses for the prototype.", "مشاريع تجريبية للنموذج الأولي.")}</p>
+    ${kind === "orders" ? `<h3 class="mh">${ic("store")} ${t("Most ordered businesses", "أكثر المشاريع طلباً")}</h3>` : ""}
+    ${rows.slice(0, kind === "orders" ? 4 : 10).map(([b, v]) => `<a class="lrow" href="#/p/${b.id}" onclick="closeModal()">${bizLogo(b, "sm")}<div><b>${esc(bname(b))}</b><span class="bar"><i style="width:${v / max * 100}%"></i></span></div><span class="pill">${v}</span></a>`).join("")}${prods}
     <div class="row"><button class="btn ghost" onclick="closeModal()">${t("Close", "إغلاق")}</button></div></div>`);
+}
+/* the full order: what was bought, prices, how it is received, and each step with its time */
+function orderDetails(code) {
+  const o = DB.orders.find(x => x.code === code), p = biz(o.biz) || { cat: "food", en: "-", ar: "-" };
+  const all = ZABAYEN.status.concat(ZABAYEN.endings), hist = o.history.map(h => `<li><b>${esc(L(all.find(s => s.id === h.status) || { en: h.status, ar: h.status }))}</b><small>${fdate(h.at)} · ${ftime(h.at)}</small></li>`).join("");
+  modal(`<div class="odet"><div class="tchead">${bizLogo(p, "sm")}<div><b>${esc(bname(p))}</b><small>${esc(o.code)} · ${fdate(o.createdAt)} ${ftime(o.createdAt)}</small></div>${badge(o.status)}</div>
+    <table class="t odt"><tr><th>${t("Item", "المنتج")}</th><th>${t("Qty", "الكمية")}</th><th>${t("Price", "السعر")}</th><th>${t("Total", "المجموع")}</th></tr>
+    ${o.items.map(x => `<tr><td>${x.icon} ${esc(L(x))}</td><td>${x.q}</td><td>${x.off ? `<s>${aed(x.price)}</s> ${aed(x.price - x.off)}` : aed(x.price)}</td><td>${aed((x.price - x.off) * x.q)}</td></tr>`).join("")}
+    ${o.discount ? `<tr><td colspan="3">${t("Discount", "الخصم")}</td><td class="sale">-${aed(o.discount)}</td></tr>` : ""}<tr class="tot"><td colspan="3"><b>${t("Total", "المجموع")}</b></td><td><b>${aed(o.total)}</b></td></tr></table>
+    <div class="odgrid"><div><small>${t("How you receive it", "طريقة الاستلام")}</small><b>${o.method === "delivery" ? "🚚 " + t("Delivery", "توصيل") : "🙋 " + t("Pickup", "استلام")}</b><span class="note">${o.method === "delivery" ? esc([o.area, o.address].filter(Boolean).join(", ")) : esc(S.lang === "ar" ? p.addressAr || "" : p.address || "")}</span></div>
+      <div><small>${t("Contact", "التواصل")}</small><b>${esc({ whatsapp: "WhatsApp", call: t("Phone call", "اتصال"), sms: "SMS" }[o.contactVia] || "-")}</b><span class="note">${esc(o.mobile || "")}</span></div></div>
+    ${o.note ? `<p class="note">📝 ${esc(o.note)}</p>` : ""}${endNote(o)}<h3 class="mh">${ic("clock")} ${t("Steps", "الخطوات")}</h3><ul class="odhist">${hist}</ul>
+    <div class="row">${["done", "cancelled", "returned"].includes(o.status) ? `<button class="btn" onclick="closeModal();orderAgain('${o.code}')">${ic("repeat")} ${t("Order again", "اطلب مرة ثانية")}</button>` : ""}${p.whatsapp ? `<a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/${esc(p.whatsapp)}?text=${encodeURIComponent(o.code)}">${ic("chat")} ${t("Message the shop", "راسل المتجر")}</a>` : ""}<button class="btn ghost" onclick="closeModal()">${t("Close", "إغلاق")}</button></div></div>`);
+}
+function myOrdersSummary() {
+  const mine = DB.orders.filter(o => o.username === me().username), spent = mine.filter(o => o.status === "done").reduce((a, o) => a + o.total, 0), shops = new Set(mine.map(o => o.biz)).size, last = mine[mine.length - 1];
+  modal(`<div class="how"><span class="hic">${ic("receipt", "big")}</span><h2>${t("Your orders", "طلباتك")}</h2>
+    <div class="mini3"><div><b>${mine.length}</b><span>${t("orders", "طلبات")}</span></div><div><b>${shops}</b><span>${t("shops", "متاجر")}</span></div><div><b>${aed(spent)}</b><span>${t("delivered", "مسلّم")}</span></div></div>
+    ${last ? `<h3 class="mh">${t("Last order", "آخر طلب")}</h3>${trackCard(last)}` : ""}<div class="row"><a class="btn" href="#/myorders" onclick="closeModal()">${ic("receipt")} ${t("My orders", "طلباتي")}</a></div></div>`);
 }
 /* "buyers who came back": which market or festival each business met them at */
 function cameBack() {
@@ -762,12 +813,13 @@ VIEWS.biz = function () {
       <button class="btn sm ghost w" onclick="toggleProduct('${x.id}')">${x.available ? "✅ " + t("Shown to buyers", "ظاهر للمشترين") : "⛔ " + t("Hidden", "مخفي")}</button></div></article>`).join("")}</div>` + productForm();
   if (tab === "qr") body = qrCards(p);
   if (tab === "shop") body = shopForm(p);
-  if (tab === "events") { const fs = DB.festivals.filter(f => f.apps.some(a => a.biz === p.id));
-    body = `<h3>${ic("calendar")} ${t("My festivals and markets", "مهرجاناتي وأسواقي")}</h3>${fs.map(f => { const a = f.apps.find(x => x.biz === p.id); return `<a class="lrow" href="#/f/${f.id}">${ic("calendar")}<div><b>${esc(t(f.en, f.ar))}</b><span class="note">${fRange(f)}</span></div><span class="pill">${a.status === "accepted" ? (festState(f) === "ended" ? t("You were here", "كنت هنا") : t("You're in", "مشارك")) : a.status === "pending" ? t("Request sent", "الطلب مرسل") : t("Declined", "معتذر")}</span></a>`; }).join("") || `<p class="note">-</p>`}
-      <a class="btn ghost sm" href="#/festivals">${ic("plus")} ${t("Find a festival to join", "دوّر مهرجاناً تنضم له")}</a>
-      <h3>${ic("sparkle")} ${t("Live events at my stall", "فعاليات مباشرة في بسطتي")}</h3>${DB.events.filter(e => e.biz === p.id).map(e => `<div class="item">🎪 <b>${esc(t(e.en, e.ar))}</b><div class="meta">${ftime(e.start)} · ${ic("pin")} ${esc(t(e.where, e.whereAr))}</div></div>`).join("")}
-      <div class="card sub"><h3>${ic("plus")} ${t("Add an event", "أضف فعالية")}</h3><div class="two"><div><label>${t("What is happening?", "ماذا يحدث؟")}</label><input id="evT" placeholder="${t("e.g. Fresh luqaimat made live", "مثال: لقيمات طازجة مباشرة")}"></div><div><label>${t("Festival", "المهرجان")}</label><select id="evF"><option value="">-</option>${fs.filter(f => festState(f) !== "ended").map(f => `<option value="${f.id}">${esc(t(f.en, f.ar))}</option>`).join("")}</select></div>
-      <div><label>${t("Starts", "يبدأ")}</label><input id="evS" type="datetime-local"></div><div><label>${t("Hours", "الساعات")}</label><input id="evH" type="number" value="2" min="1"></div><div><label>${t("Where exactly?", "وين بالضبط؟")}</label><input id="evW"></div></div><button class="btn" style="margin-top:10px" onclick="addEvent()">${t("Add event", "إضافة الفعالية")}</button></div>`; }
+  if (tab === "events") { const fs = DB.festivals.filter(f => f.apps.some(a => a.biz === p.id && a.status === "accepted")).sort((a, b) => b.start.localeCompare(a.start));
+    const row = f => { const a = f.apps.find(x => x.biz === p.id), st = festState(f), ev = DB.events.filter(e => e.biz === p.id && e.fest === f.id);
+      return `<a class="fevrow ${st}" href="#/f/${f.id}"><span class="fevdate"><b>${new Date(f.start).getDate()}</b><small>${new Date(f.start).toLocaleString(S.lang === "ar" ? "ar-AE" : "en-GB", { month: "short" })}</small></span><div style="flex:1"><b>${esc(t(f.en, f.ar))}</b><div class="note">${fRange(f)} · ${ic("pin")} ${esc(t(f.place, f.placeAr))}${a.where ? " · " + esc(a.where) : ""}</div>${ev.length ? `<div class="note">🎪 ${ev.map(e => esc(t(e.en, e.ar))).join(" · ")}</div>` : ""}</div><span class="pill">${st === "ended" ? t("You were here", "كنت هنا") : st === "on" ? t("You're there now", "أنت هناك الآن") : t("Coming up", "قادم")}</span></a>`; };
+    const now = fs.filter(f => festState(f) !== "ended"), past = fs.filter(f => festState(f) === "ended");
+    body = `<h3>${ic("calendar")} ${t("Where you are now and next", "وين أنت الآن والقادم")}</h3>${now.map(row).join("") || `<p class="note">-</p>`}
+      <h3>${ic("check")} ${t("Where you were", "وين كنت")}</h3>${past.map(row).join("") || `<p class="note">-</p>`}
+      <p class="note">${ic("calendar")} ${t("To join a festival or market, use the Festivals page.", "للانضمام لمهرجان أو سوق، استخدم صفحة المهرجانات.")}</p>`; }
   if (tab === "team") body = teamTab(p);
   return `${p.example ? exampleNote() : ""}${p.closing ? `<div class="warnbar">${ic("ban")} ${t("You asked to close this business. Your shop is hidden while the Zabayen team checks it.", "طلبت إغلاق هذا المشروع. متجرك مخفي بينما يراجعه فريق زباين.")} <button class="linkbtn" onclick="closeBizCancel()">${t("Keep it open", "أبقِه مفتوحاً")}</button></div>` : ""}
     <section class="bizhero" style="--c:${p.color || "#6B3E26"}"><span class="bpattern"></span><div class="shopid">${bizLogo(p, "xl")}<div><span class="hkick">${greet()}, ${esc(u.name.split(" ")[0])}</span><h1>${esc(bname(p))}</h1>
@@ -900,6 +952,15 @@ function giftCard(g, i) {
     <ol class="gflow">${flow.map((s, k) => `<li class="${k < at || (k === at && s === "received" && g.status === "received") ? "done" : k === at ? (g.status === "returned" ? "bad" : "now") : ""}">${esc(L(GIFT_ST[s]))}</li>`).join("")}</ol>
     ${g.note ? `<p class="note">${esc(LX(g.note))}</p>` : ""}${last ? `<small class="note">${t("Last update", "آخر تحديث")}: ${when(last.at)}</small>` : ""}<div class="row">${next}</div></div>`;
 }
+function giftOpen(i) {
+  const g = giftList(myBiz())[i], p = myBiz(), gift = g.kind === "birthday" ? t("Birthday gift", "هدية عيد ميلاد") : L(p.loyalty.gift);
+  const c = customers(p.id).find(x => x.mobile === g.mobile), addr = c && DB.orders.filter(o => o.biz === p.id && o.mobile === g.mobile && o.address).pop();
+  const hist = g.history.map(h => `<li><b>${esc(L(GIFT_ST[h.status]))}</b><small>${fdate(h.at)} · ${ftime(h.at)}</small></li>`).join("");
+  modal(`<div class="gdet"><div class="ghead"><span class="gic">${ic(g.kind === "birthday" ? "cake" : "gift")}</span><div style="flex:1"><b>${esc(g.name)}</b><div class="note">${esc(g.mobile || "")}</div></div><span class="gst ${g.status}">${esc(L(GIFT_ST[g.status]))}</span></div>
+    <div class="odgrid"><div><small>${t("What", "ماذا")}</small><b>${esc(gift)}</b><span class="note">${esc(LX(g.why))}</span></div><div><small>${t("How and where", "الطريقة والمكان")}</small><b>${g.how ? esc(L(GIFT_HOW[g.how])) : t("Not chosen yet", "لم تُحدد بعد")}</b><span class="note">${g.how === "pickup" ? esc(S.lang === "ar" ? p.addressAr || "" : p.address || "") : addr ? esc([addr.area, addr.address].filter(Boolean).join(", ")) : ""}</span></div></div>
+    ${g.history.length ? `<h3 class="mh">${ic("clock")} ${t("Steps so far", "الخطوات حتى الآن")}</h3><ul class="odhist">${hist}</ul>` : ""}
+    ${giftCard(g, i).replace(/^[\s\S]*?<div class="row">/, '<div class="row">').replace(/<\/div>$/, "")}</div>`);
+}
 function giftStart(i) {
   const g = giftList(myBiz())[i]; S.giftNew = g;
   modal(`<h2>${ic("gift")} ${t("How will", "كيف بيستلم")} ${esc(g.name)} ${t("get the gift?", "الهدية؟")}</h2><p class="note">${t("Ask them first (WhatsApp or a call), then choose:", "اسأله أولاً (واتساب أو اتصال)، ثم اختر:")}</p>
@@ -911,18 +972,23 @@ function giftCreate(how) {
   DB.gifts.push({ id: "g" + Date.now(), biz: g.biz, kind: g.kind, name: g.name, mobile: g.mobile, why: g.why, status: st, how, history: [{ status: st, at: iso(NOW()) }], note: ($("gNote") || {}).value || "" });
   save(); closeModal(); toast("🎁", t("Gift added to the tracker.", "أضيفت الهدية للمتابعة.")); render();
 }
-function giftMove(id, st) { const g = DB.gifts.find(x => x.id === id); g.status = st; g.history.push({ status: st, at: iso(NOW()) }); if (st === "returned") g.note = tx("Nobody was home. The gift came back.", "ما كان أحد في البيت، ورجعت الهدية."); else if (st === "received") g.note = ""; save(); toast("✔", L(GIFT_ST[st])); render(); }
-function giftHow(id, how) { const g = DB.gifts.find(x => x.id === id); g.how = how; g.status = "to_send"; g.history.push({ status: "to_send", at: iso(NOW()) }); g.note = tx("The customer will pick it up.", "الزبون بيستلمها بنفسه."); save(); render(); }
+function giftMove(id, st) { closeModal(); const g = DB.gifts.find(x => x.id === id); g.status = st; g.history.push({ status: st, at: iso(NOW()) }); if (st === "returned") g.note = tx("Nobody was home. The gift came back.", "ما كان أحد في البيت، ورجعت الهدية."); else if (st === "received") g.note = ""; save(); toast("✔", L(GIFT_ST[st])); render(); }
+function giftHow(id, how) { closeModal(); const g = DB.gifts.find(x => x.id === id); g.how = how; g.status = "to_send"; g.history.push({ status: "to_send", at: iso(NOW()) }); g.note = tx("The customer will pick it up.", "الزبون بيستلمها بنفسه."); save(); render(); }
 VIEWS.customers = function () {
   const u = me(); if (!u || !["owner", "manager"].includes(role())) return VIEWS.login();
   const p = myBiz(), cs = customers(p.id), f = S.ctab || "all", gift = L(p.loyalty.gift);
   const tabs = `<div class="tabs">${[["all", "users", "All", "الكل"], ["repeat", "repeat", "Came back", "رجعوا يطلبون"], ["loyal", "star", "Loyalty gift due", "يستحقون هدية الولاء"], ["birthday", "cake", "Birthday within 30 days", "عيد ميلاد خلال 30 يوم"], ["gifts", "gift", "Gift tracker", "متابعة الهدايا"]].map(([k, i, en, ar]) => `<button class="tab ${f === k ? "on" : ""}" onclick="S.ctab='${k}';render()">${ic(i)} ${t(en, ar)}</button>`).join("")}</div>`;
   const head = `<div class="card"><h1 class="ptitle">${ic("users")} ${t("Customers", "الزبائن")} · ${esc(bname(p))}</h1><p class="note">${t(`Loyalty: every ${p.loyalty.every} orders = ${gift}. Birthdays show only for registered buyers who agreed to share them.`, `الولاء: كل ${p.loyalty.every} طلبات = ${gift}. تظهر أعياد الميلاد فقط للمشترين المسجلين الذين وافقوا على مشاركتها.`)}</p>${tabs}`;
-  if (f === "gifts") { const G = giftList(p), grp = (k, ks) => G.map((g, i) => [g, i]).filter(([g]) => ks.includes(g.status) && (S.gkind || "all") !== (g.kind === "loyalty" ? "birthday" : "loyalty"));
-    const col = (i, en, ar, list) => `<div class="gcol"><h3>${ic(i)} ${t(en, ar)} <span class="pill">${list.length}</span></h3>${list.map(([g, k]) => giftCard(g, k)).join("") || `<p class="note">-</p>`}</div>`;
-    return head + `<div class="segbar">${[["all", "All gifts", "كل الهدايا"], ["loyalty", "Loyalty", "الولاء"], ["birthday", "Birthday", "عيد الميلاد"]].map(([k, en, ar]) => `<button class="${(S.gkind || "all") === k ? "on" : ""}" onclick="S.gkind='${k}';render()">${t(en, ar)}</button>`).join("")}</div>
-      <p class="note">${t("Steps: the customer is eligible, you contact them and choose how they get it, then follow it until it is received. If nobody was home, it shows as came back so you can try again.", "الخطوات: الزبون يستحق، تتواصل معه وتختار طريقة الاستلام، ثم تتابعها لين يستلمها. إذا ما كان أحد في البيت تظهر رجعت عشان تحاول مرة ثانية.")}</p>
-      <div class="gcols">${col("star", "Next steps", "الخطوات القادمة", grp("a", ["eligible", "to_send", "with_order", "returned"]))}${col("truck", "On the way", "في الطريق", grp("b", ["on_way"]))}${col("check", "Received", "تم الاستلام", grp("c", ["received"]))}</div></div>`; }
+  if (f === "gifts") { const G = giftList(p).map((g, i) => [g, i]), gk = S.gkind || "all", gs = S.gst || "all";
+    const grp = { todo: ["eligible", "to_send", "with_order", "returned"], way: ["on_way"], done: ["received"] };
+    const list = G.filter(([g]) => (gk === "all" || g.kind === gk) && (gs === "all" || grp[gs].includes(g.status)));
+    const cnt = k => G.filter(([g]) => grp[k].includes(g.status) && (gk === "all" || g.kind === gk)).length;
+    const last = g => g.history.length ? g.history[g.history.length - 1].at : null;
+    return head + `<div class="gtop"><div class="segbar sm">${[["all", "All gifts", "كل الهدايا"], ["loyalty", "Loyalty", "الولاء"], ["birthday", "Birthday", "عيد الميلاد"]].map(([k, en, ar]) => `<button class="${gk === k ? "on" : ""}" onclick="S.gkind='${k}';render()">${t(en, ar)}</button>`).join("")}</div>
+      <div class="gstats">${[["all", "gift", "All", "الكل", G.filter(([g]) => gk === "all" || g.kind === gk).length], ["todo", "star", "Next steps", "خطوات قادمة", cnt("todo")], ["way", "truck", "On the way", "في الطريق", cnt("way")], ["done", "check", "Received", "تم الاستلام", cnt("done")]].map(([k, i, en, ar, n]) => `<button class="gstat ${gs === k ? "on" : ""} ${k}" onclick="S.gst='${k}';render()">${ic(i)}<b>${n}</b><span>${t(en, ar)}</span></button>`).join("")}</div></div>
+      <div class="scroll"><table class="t gtable"><tr><th>${t("Customer", "الزبون")}</th><th>${t("Gift", "الهدية")}</th><th>${t("Why", "السبب")}</th><th>${t("How", "الطريقة")}</th><th>${t("Status", "الحالة")}</th><th>${t("Last update", "آخر تحديث")}</th></tr>
+      ${list.map(([g, i]) => `<tr class="grow" tabindex="0" onclick="giftOpen(${i})" onkeydown="if(event.key==='Enter')giftOpen(${i})"><td><b>${esc(g.name)}</b></td><td>${ic(g.kind === "birthday" ? "cake" : "gift")} ${g.kind === "birthday" ? t("Birthday", "عيد ميلاد") : t("Loyalty", "ولاء")}</td><td>${esc(LX(g.why))}</td><td>${g.how ? esc(L(GIFT_HOW[g.how])) : "-"}</td><td><span class="gst ${g.status}">${esc(L(GIFT_ST[g.status]))}</span></td><td>${last(g) ? fdate(last(g)) : `<span class="note">${t("not started", "لم تبدأ")}</span>`}</td></tr>`).join("") || `<tr><td colspan="6" class="note">-</td></tr>`}</table></div>
+      <p class="note">${t("Tap a row to see when it was, what was sent, where, and the next step.", "اضغط على أي صف لترى متى كانت، وماذا أُرسل، وإلى أين، والخطوة القادمة.")}</p></div>`; }
   const list = f === "repeat" ? cs.filter(c => c.orders > 1) : f === "birthday" ? cs.filter(c => daysToBirthday(c.dob) <= 30) : f === "loyal" ? cs.filter(c => c.orders >= p.loyalty.every) : cs;
   return head + `<div class="scroll"><table class="t"><tr><th>${t("Customer", "الزبون")}</th><th>${t("Orders", "الطلبات")}</th><th>${t("Spent", "المبلغ")}</th><th>${t("Last order", "آخر طلب")}</th><th>🎂</th><th>${t("Loyalty", "الولاء")}</th></tr>
     ${list.map(c => { const bd = daysToBirthday(c.dob), lp = c.orders % p.loyalty.every, due = c.orders >= p.loyalty.every && lp === 0;
@@ -1042,7 +1108,7 @@ const tmpPw = () => "Zabayen@" + Math.floor(1000 + Math.random() * 9000);
 function adminAdd(defKind) {
   const pick = S.addPick || defKind || "", k = S.addKind, opt = (v, i, en, ar, den, dar) => `<button type="button" class="addopt ${pick === v ? "on" : ""}" onclick="S.addPick='${v}';S.addKind='';refreshKeep()" aria-pressed="${pick === v}"><span class="aoic">${ic(i)}</span><b>${t(en, ar)}</b><small>${t(den, dar)}</small><span class="aotick">${ic("check")}</span></button>`;
   const step1 = `<div class="card addbox"><h2>${ic("plus")} ${t("Add access or a market", "إضافة صلاحية أو سوق")}</h2><p class="note">${t("1. Choose who or what you are adding. 2. Press Add access. 3. Fill in the form that opens below.", "١. اختر من أو ماذا تضيف. ٢. اضغط إضافة صلاحية. ٣. عبّئ النموذج الذي يظهر بالأسفل.")}</p>
-    <div class="addopts">${opt("business", "store", "Home business", "مشروع منزلي", "An owner with a new shop, or someone who manages a registered business", "صاحب مشروع بمتجر جديد، أو شخص يدير مشروعاً مسجلاً")}${opt("market", "calendar", "Market or festival", "سوق أو مهرجان", "Dates, place and who can join. Added for an organiser who asked us", "التواريخ والمكان ومن يقدر ينضم. يُضاف لمنظم طلب منا")}${opt("admin", "control", "Zabayen admin", "مشرف في زباين", "A new team member. Another admin approves them", "عضو جديد في الفريق، ويوافق عليه مشرف آخر")}</div>
+    <div class="addopts">${opt("business", "store", "Home business", "مشروع منزلي", "An owner with a new shop, or someone who manages a registered business", "صاحب مشروع بمتجر جديد، أو شخص يدير مشروعاً مسجلاً")}${opt("market", "calendar", "Market or festival", "سوق أو مهرجان", "Dates, place and who can join. Added for an organiser who asked us", "التواريخ والمكان ومن يقدر ينضم. يُضاف لمنظم طلب منا")}${opt("support", "users", "Support member", "عضو دعم", role() === "admin" ? "Adds businesses and markets. Active straight away" : "Adds businesses and markets. An admin approves them", role() === "admin" ? "يضيف المشاريع والأسواق. يعمل مباشرة" : "يضيف المشاريع والأسواق. يوافق عليه مشرف")}${role() === "admin" ? opt("admin", "control", "Zabayen admin", "مشرف في زباين", "Full control. Another admin approves them", "تحكم كامل. يوافق عليه مشرف آخر") : ""}</div>
     <div class="row"><button class="btn" ${pick ? "" : "disabled"} onclick="S.addKind=S.addPick;refreshKeep();setTimeout(()=>{const f=$('addform');if(f)f.scrollIntoView({behavior:'smooth',block:'start'})},60)">${ic("plus")} ${pick === "market" ? t("Add market", "إضافة السوق") : t("Add access", "إضافة صلاحية")}</button>${k ? `<button class="btn ghost" onclick="S.addKind='';S.addPick='';refreshKeep()">${t("Cancel", "إلغاء")}</button>` : ""}</div></div>`;
   if (!k) return step1;
   const acct = (pw) => `<div class="two"><div><label>${t("Username", "اسم المستخدم")} <span class="req">*</span></label><input id="adU" autocapitalize="none" spellcheck="false" placeholder="${t("3 to 20 English letters or numbers", "من 3 إلى 20 حرفاً إنجليزياً أو رقماً")}"></div><div><label>${t("Temporary password", "كلمة مرور مؤقتة")} <span class="req">*</span></label><input id="adP" value="${pw}"></div></div><p class="note">${ic("lock")} ${t("Share the login privately. They should change the password after the first sign in.", "شارك بيانات الدخول بشكل خاص، وليغيّر كلمة المرور بعد أول دخول.")}</p>`;
@@ -1078,6 +1144,9 @@ function adminAdd(defKind) {
       <label>${t("About the event (optional)", "عن الفعالية (اختياري)")}</label><textarea id="mkAb" rows="2"></textarea>
       <label class="check"><input type="checkbox" id="mkOk"> ${t("The organiser asked us to add it, and gave these dates and details", "طلب المنظم إضافتها، وأعطانا هذه التواريخ والتفاصيل")}</label>
       <button class="btn green w" onclick="adminSaveMarket()">${ic("check")} ${t("Add to the Festivals page", "أضف إلى صفحة المهرجانات")}</button>`; }
+  if (k === "support") form = `<h2>${ic("users")} ${t("New support member", "عضو دعم جديد")}</h2><div class="two"><div><label>${t("Full name", "الاسم الكامل")} <span class="req">*</span></label><input id="adN"></div><div><label>${t("Position", "المنصب")}</label><input id="adR" placeholder="${t("e.g. Business support", "مثال: دعم المشاريع")}"></div></div>
+      ${acct(tmpPw())}<p class="note">${ic("shield")} ${t("Support members add home businesses and markets, and can add other support members. They can't see people's details, orders or the site settings.", "أعضاء الدعم يضيفون المشاريع المنزلية والأسواق، ويقدرون يضيفون أعضاء دعم آخرين. ولا يرون بيانات الأشخاص أو الطلبات أو إعدادات الموقع.")}${role() === "support" ? " " + t("An admin approves them first.", "يوافق عليهم مشرف أولاً.") : ""}</p>
+      <button class="btn green w" onclick="adminSaveSupport()">${ic("check")} ${role() === "admin" ? t("Create the support login", "أنشئ دخول عضو الدعم") : t("Send for approval", "إرسال للموافقة")}</button>`;
   if (k === "admin") form = `<h2>${ic("control")} ${t("New Zabayen admin", "مشرف جديد في زباين")}</h2><div class="two"><div><label>${t("Full name", "الاسم الكامل")} <span class="req">*</span></label><input id="adN"></div><div><label>${t("Position", "المنصب")}</label><input id="adR" placeholder="${t("e.g. Business support", "مثال: دعم المشاريع")}"></div></div>
       ${acct(tmpPw())}<p class="note">${ic("shield")} ${t("For safety, another admin (not you) must approve a new admin before they can sign in.", "للأمان، يجب أن يوافق مشرف آخر (غيرك) على المشرف الجديد قبل أن يقدر يدخل.")}</p>
       <button class="btn green w" onclick="adminSaveAdmin()">${ic("check")} ${t("Send for approval", "إرسال للموافقة")}</button>`;
@@ -1130,6 +1199,10 @@ function adminSaveMarket() {
   DB.festivals.push(f);
   doneModal(t("Market added", "تمت إضافة السوق"), `<p>${esc(f.en)} · ${fRange(f)}<br>${by === "zabayen" ? t("The Zabayen team accepts the businesses.", "فريق زباين يقبل المشاريع.") : t("The organiser accepts the businesses from their account.", "المنظم يقبل المشاريع من حسابه.")}</p><p><a href="#/f/${f.id}" onclick="closeModal()">${t("Open its page", "افتح صفحته")}</a></p>`, login);
 }
+function adminSaveSupport() {
+  const v = id => (($(id) || {}).value || "").trim(), byAdmin = role() === "admin", login = newLogin("support", { position: v("adR"), status: byAdmin ? "active" : "pending" }); if (!login) return;
+  doneModal(byAdmin ? t("Support member added", "تمت إضافة عضو الدعم") : t("Support request created", "تم إنشاء طلب عضو الدعم"), `<p>${byAdmin ? t("They can sign in now.", "يقدر يدخل الآن.") : t("An admin must approve it before this login works.", "يجب أن يوافق مشرف عليه قبل أن يعمل هذا الدخول.")}</p>`, login);
+}
 function adminSaveAdmin() {
   const v = id => (($(id) || {}).value || "").trim(), login = newLogin("admin", { position: v("adR"), status: "pending" }); if (!login) return;
   doneModal(t("Admin request created", "تم إنشاء طلب المشرف"), `<p>${t("Another admin must approve it in People and access before this login works.", "يجب أن يوافق مشرف آخر عليه في الأشخاص والصلاحيات قبل أن يعمل هذا الدخول.")}</p>`, login);
@@ -1160,12 +1233,13 @@ function canJoin(f, p) {
 
 /* ---------- admin control room ---------- */
 VIEWS.admin = function () {
-  const u = me(); if (!u || role() !== "admin") return VIEWS.login();
+  const u = me(), R = role(); if (!u || !["admin", "support"].includes(R)) return VIEWS.login();
+  if (R === "support" && !["add", "biz", "fests"].includes(S.atab)) S.atab = "add";
   const admins = DB.users.filter(x => x.kind === "admin" && x.status === "active"), tab = S.atab, pend = DB.users.filter(x => x.status === "pending").length + DB.businesses.filter(b => !b.approved).length;
   const typeName = x => t(ROLES[x.kind].en, ROLES[x.kind].ar);
   let body = "";
   if (tab === "users") { const f = S.ufilter || "all", list = DB.users.filter(x => f === "all" || x.kind === f || (f === "pending" && x.status === "pending"));
-    body = `<div class="tabs">${[["all", "All", "الكل"], ["pending", "Waiting", "بانتظار"], ["buyer", "Buyers", "المشترون"], ["owner", "Owners", "أصحاب المشاريع"], ["manager", "Managers", "المدراء"], ["organiser", "Organisers", "المنظمون"], ["admin", "Admins", "المشرفون"]].map(([k, en, ar]) => `<button class="tab ${f === k ? "on" : ""}" onclick="S.ufilter='${k}';render()">${t(en, ar)}</button>`).join("")}</div>
+    body = `<div class="tabs">${[["all", "All", "الكل"], ["pending", "Waiting", "بانتظار"], ["buyer", "Buyers", "المشترون"], ["owner", "Owners", "أصحاب المشاريع"], ["manager", "Managers", "المدراء"], ["organiser", "Organisers", "المنظمون"], ["support", "Support", "الدعم"], ["admin", "Admins", "المشرفون"]].map(([k, en, ar]) => `<button class="tab ${f === k ? "on" : ""}" onclick="S.ufilter='${k}';render()">${t(en, ar)}</button>`).join("")}</div>
     <div class="scroll"><table class="t"><tr><th>${t("Name", "الاسم")}</th><th>${t("Type", "النوع")}</th><th>${t("Business / position", "المشروع / المنصب")}</th><th>${t("Status", "الحالة")}</th><th></th></tr>
     ${list.map(x => `<tr><td><b>${esc(x.name)}</b><br><small class="note">@${esc(x.username)}${x.mobile ? " · " + esc(x.mobile) : ""}</small></td><td>${typeName(x)}</td><td>${(x.biz || []).map(id => esc(bname(biz(id)))).join(", ")}${x.position ? `<br><small class="note">${esc(x.position)}</small>` : ""}</td><td>${{ active: "✅ " + t("Active", "فعّال"), pending: "⏳ " + t("Waiting", "بانتظار"), disabled: "⛔ " + t("Stopped", "موقوف") }[x.status]}</td>
       <td>${x.username === u.username ? `<span class="note">${t("you", "أنت")}</span>` : x.status === "active" ? `<button class="btn sm ghost" onclick="setStatus('${x.username}','disabled')">${t("Stop access", "إيقاف")}</button>` : `<button class="btn sm green" onclick="setStatus('${x.username}','active')">${ic("check")} ${x.status === "pending" ? t("Approve", "موافقة") : t("Turn on", "تفعيل")}</button>`}${x.username !== u.username && !x.demo ? ` <button class="btn sm ghost" onclick="removeUser('${x.username}')">🗑️</button>` : ""}</td></tr>`).join("")}</table></div>
@@ -1173,14 +1247,37 @@ VIEWS.admin = function () {
   if (tab === "biz") body = DB.businesses.slice().sort((a, b) => (b.closing ? 1 : 0) - (a.closing ? 1 : 0)).map(b => { const o = DB.users.find(x => x.username === b.owner), mg = DB.users.filter(x => x.kind === "manager" && (x.biz || []).includes(b.id)), open = DB.orders.filter(x => x.biz === b.id && ["sent", "confirmed", "ready", "return_req"].includes(x.status)).length;
     return `<div class="item ${b.closing ? "closingreq" : ""}" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${bizLogo(b, "sm")}<div style="flex:1;min-width:200px"><b>${esc(bname(b))}</b>${b.example ? ` <span class="extag">${t("test", "تجريبي")}</span>` : ""}<div class="meta">${ic("store")} ${esc(o ? o.name : b.owner)}${mg.length ? " · 🤝 " + mg.map(m => esc(m.name)).join(", ") : ""} · ${b.products.length} ${t("products", "منتجات")} · ${DB.orders.filter(x => x.biz === b.id).length} ${t("orders", "طلبات")}</div>
       ${b.closing ? `<div class="meta warnline">${ic("ban")} ${t("Asked to close", "طلب الإغلاق")} ${when(b.closing.at)} · ${esc(b.closing.reason || "")} · ${open ? t(`${open} open orders`, `${open} طلبات مفتوحة`) : t("no open orders", "لا طلبات مفتوحة")}</div>` : ""}</div>
-      ${b.closed ? `<span class="badge" style="background:#7a7a7a">${t("Closed", "مغلق")}</span>` : b.closing ? `<button class="btn sm" style="background:#b23b2e" onclick="closeBizConfirm('${b.id}')" ${open ? "disabled" : ""}>${t("Confirm closing", "تأكيد الإغلاق")}</button><button class="btn sm ghost" onclick="closeBizKeep('${b.id}')">${t("Keep open", "إبقاؤه مفتوحاً")}</button>`
+      ${R === "support" ? `<span class="badge" style="background:${b.closed ? "#7a7a7a" : b.approved ? "#3d8b3d" : "#d68910"}">${b.closed ? t("Closed", "مغلق") : b.approved ? t("Live", "ظاهر") : t("Waiting for an admin", "بانتظار مشرف")}</span>` : b.closed ? `<span class="badge" style="background:#7a7a7a">${t("Closed", "مغلق")}</span>` : b.closing ? `<button class="btn sm" style="background:#b23b2e" onclick="closeBizConfirm('${b.id}')" ${open ? "disabled" : ""}>${t("Confirm closing", "تأكيد الإغلاق")}</button><button class="btn sm ghost" onclick="closeBizKeep('${b.id}')">${t("Keep open", "إبقاؤه مفتوحاً")}</button>`
         : b.approved ? `<span class="badge" style="background:#3d8b3d">${t("Live", "ظاهر")}</span>` : `<button class="btn sm green" onclick="approve('${b.id}')">${ic("check")} ${t("Approve (licence checked)", "موافقة (تم التحقق من الرخصة)")}</button>`}<a class="btn sm ghost" href="#/p/${b.id}" aria-label="${t("View shop", "عرض المتجر")}">${ic("eye")}</a></div>`; }).join("");
-  if (tab === "fests") body = `<div class="ptools"><h2>${ic("calendar")} ${t("Markets and festivals", "الأسواق والمهرجانات")}</h2><button class="btn sm green" onclick="S.addPick='market';S.addKind='market';S.atab='users';render();setTimeout(()=>{const f=$('addform');if(f)f.scrollIntoView({behavior:'smooth'})},80)">${ic("plus")} ${t("Add a market", "إضافة سوق")}</button></div>` + festSorted().map(f => festRow(f, true)).join("");
-  if (tab === "orders") body = DB.orders.slice(-25).reverse().map(o => orderItem(o, "", true)).join("");
-  return `<div class="adminbar">${ic("control")} ${t("Logged in as", "مسجّل باسم")} <b>${esc(u.name)}</b>${u.position ? " · " + esc(u.position) : ""}<span class="others">${t("Admins", "المشرفون")}: ${admins.map(a => `<span class="achip ${a.username === u.username ? "me" : ""}">${esc(a.name.split(" ")[0])}</span>`).join("")}</span> <button class="btn ghost sm" onclick="if(confirm(t('Reset demo data?','إعادة ضبط البيانات التجريبية؟'))){Promise.resolve(seed()).then(()=>{logout();});}">${ic("repeat")} ${t("Reset demo data", "إعادة ضبط البيانات")}</button></div>
+  if (tab === "fests") body = `<div class="ptools"><h2>${ic("calendar")} ${t("Markets and festivals", "الأسواق والمهرجانات")}</h2><button class="btn sm green" onclick="S.addPick='market';S.addKind='market';S.atab='users';render();setTimeout(()=>{const f=$('addform');if(f)f.scrollIntoView({behavior:'smooth'})},80)">${ic("plus")} ${t("Add a market", "إضافة سوق")}</button></div>` + festSorted().map(f => festRow(f, R === "admin" ? true : "support")).join("");
+  if (tab === "orders") { const team = teamBiz(), rows = DB.businesses.filter(b => !b.closed).map(b => { const O = DB.orders.filter(o => o.biz === b.id); return [b, O.length, O.filter(o => ["sent", "confirmed", "ready", "return_req"].includes(o.status)).length, O.filter(o => o.status === "done").length]; });
+    body = `<div class="realnote">${ic("shield")}<p>${t("For privacy, the Zabayen team sees only the number of orders for each business. Full order details (names, mobiles, addresses) show only for businesses the team manages with the owner's agreement.", "للخصوصية، يرى فريق زباين عدد الطلبات فقط لكل مشروع. وتظهر تفاصيل الطلبات الكاملة (الأسماء والأرقام والعناوين) فقط للمشاريع التي يديرها الفريق بموافقة صاحبها.")}</p></div>
+      <div class="scroll"><table class="t"><tr><th>${t("Business", "المشروع")}</th><th>${t("Orders", "الطلبات")}</th><th>${t("Open", "مفتوحة")}</th><th>${t("Delivered", "مسلّمة")}</th><th></th></tr>${rows.map(([b, n, o, d]) => `<tr><td>${bizLogo(b, "xs")} ${esc(bname(b))}</td><td>${n}</td><td>${o}</td><td>${d}</td><td>${team.includes(b.id) ? `<span class="pill">🤝 ${t("managed by the team", "يديره الفريق")}</span>` : ""}</td></tr>`).join("")}</table></div>
+      ${team.map(id => `<h3 class="mh">${ic("receipt")} ${esc(bname(biz(id)))} · ${t("managed by the Zabayen team", "يديره فريق زباين")}</h3>` + DB.orders.filter(o => o.biz === id).slice(-10).reverse().map(o => orderItem(o, "", true)).join("")).join("")}`; }
+  return `<div class="adminbar">${ic("control")} ${t("Logged in as", "مسجّل باسم")} <b>${esc(u.name)}</b>${u.position ? " · " + esc(u.position) : ""}<span class="others">${t("Admins", "المشرفون")}: ${admins.map(a => `<span class="achip ${a.username === u.username ? "me" : ""}">${esc(a.name.split(" ")[0])}</span>`).join("")}</span> ${R === "admin" ? "" : "<!--"}<button class="btn ghost sm" onclick="if(confirm(t('Reset demo data?','إعادة ضبط البيانات التجريبية؟'))){Promise.resolve(seed()).then(()=>{logout();});}">${ic("repeat")} ${t("Reset demo data", "إعادة ضبط البيانات")}</button>${R === "admin" ? "" : "-->"}</div>
     <div class="kpis"><div class="kpi"><b>${DB.businesses.length}</b>${t("businesses", "مشاريع")}</div><div class="kpi"><b>${DB.users.length}</b>${t("accounts", "حسابات")}</div><div class="kpi bad"><b>${pend}</b>${t("waiting for approval", "بانتظار الموافقة")}</div><div class="kpi"><b>${DB.orders.length}</b>${t("orders", "طلبات")}</div></div>
-    <div class="tabs">${[["users", "users", "People and access", "الأشخاص والصلاحيات"], ["biz", "store", "Businesses", "المشاريع"], ["fests", "calendar", "Festivals", "المهرجانات"], ["orders", "receipt", "Orders", "الطلبات"]].map(([k, i, en, ar]) => `<button class="tab ${tab === k ? "on" : ""}" onclick="S.atab='${k}';render()">${ic(i)} ${t(en, ar)}</button>`).join("")}</div>${tab === "users" ? adminAdd() : ""}<div class="card">${body}</div>`;
+    <div class="tabs">${(R === "support" ? [["add", "plus", "Add", "إضافة"], ["biz", "store", "Businesses", "المشاريع"], ["fests", "calendar", "Markets and festivals", "الأسواق والمهرجانات"]] : [["users", "users", "People and access", "الأشخاص والصلاحيات"], ["biz", "store", "Businesses", "المشاريع"], ["fests", "calendar", "Festivals", "المهرجانات"], ["orders", "receipt", "Orders", "الطلبات"]]).map(([k, i, en, ar]) => `<button class="tab ${tab === k ? "on" : ""}" onclick="S.atab='${k}';render()">${ic(i)} ${t(en, ar)}</button>`).join("")}</div>${tab === "users" || tab === "add" ? adminAdd() : ""}${tab === "add" ? "" : `<div class="card">${body}</div>`}`;
 };
+VIEWS.site = function () {
+  if (role() !== "admin") return VIEWS.login();
+  const SI = DB.site = DB.site || { hide: {}, banner: {}, featured: {} }, sec = [["how", "list", "How it works", "كيف يعمل"], ["numbers", "chart", "Numbers (businesses, saves, orders, came back)", "الأرقام (المشاريع، الحفظ، الطلبات، العائدون)"], ["festivals", "calendar", "Festivals and markets", "المهرجانات والأسواق"], ["join", "heart", "Join free card", "بطاقة التسجيل المجاني"], ["businesses", "store", "Home businesses", "المشاريع المنزلية"]];
+  const B = SI.banner || {}, F = SI.featured || {};
+  return `<div class="adminbar">${ic("home")} ${t("Site settings", "إعدادات الموقع")} <span class="note">${t("Changes show on the home page straight away.", "التغييرات تظهر في الرئيسية مباشرة.")}</span><a class="btn sm ghost" style="margin-inline-start:auto" href="#/" onclick="S.sitePrev=1">${ic("eye")} ${t("See the home page", "شوف الرئيسية")}</a></div>
+    <div class="sitegrid"><div class="card"><h2>${ic("eye")} ${t("Show or hide sections", "إظهار أو إخفاء الأقسام")}</h2><p class="note">${t("The top of the home page (title and logo) always shows.", "أعلى الرئيسية (العنوان والشعار) يظهر دائماً.")}</p>
+      ${sec.map(([k, i, en, ar]) => `<label class="switchrow"><span>${ic(i)} ${t(en, ar)}</span><input type="checkbox" class="sw" ${SI.hide && SI.hide[k] ? "" : "checked"} onchange="siteSet('hide','${k}',!this.checked)"><i></i></label>`).join("")}</div>
+    <div class="card"><h2>${ic("bell")} ${t("Announcement bar", "شريط الإعلان")}</h2><p class="note">${t("A line at the very top of the home page, e.g. a new market or a holiday break.", "سطر أعلى الرئيسية، مثل سوق جديد أو إجازة.")}</p>
+      <label class="switchrow"><span>${t("Show the announcement", "أظهر الإعلان")}</span><input type="checkbox" class="sw" id="bnOn" ${B.on ? "checked" : ""}><i></i></label>
+      <label>${t("Text in English", "النص بالإنجليزي")}</label><input id="bnEn" value="${esc(B.en || "")}" maxlength="120" placeholder="Meet 4 home businesses at Liwa Village this weekend">
+      <label>${t("Text in Arabic", "النص بالعربي")}</label><input id="bnAr" dir="rtl" value="${esc(B.ar || "")}" maxlength="120" placeholder="قابل ٤ مشاريع منزلية في قرية ليوا هالويكند">
+      <div class="two"><div><label>${t("Link (optional)", "الرابط (اختياري)")}</label><input id="bnLink" value="${esc(B.link || "")}" placeholder="#/f/liwa2027"></div><div><label>${t("Colour", "اللون")}</label><select id="bnTone">${[["sand", "Sand", "رملي"], ["green", "Green", "أخضر"], ["brown", "Brown", "بني"]].map(([v, en, ar]) => `<option value="${v}" ${B.tone === v ? "selected" : ""}>${t(en, ar)}</option>`).join("")}</select></div></div>
+      <button class="btn" style="margin-top:10px" onclick="siteBanner()">${ic("check")} ${t("Save announcement", "حفظ الإعلان")}</button></div>
+    <div class="card"><h2>${ic("star")} ${t("Featured on the home page", "مميز في الرئيسية")}</h2><p class="note">${t("Add a highlight under the top of the home page.", "أضف تمييزاً تحت أعلى الرئيسية.")}</p>
+      <label>${t("Featured business", "مشروع مميز")}</label><select onchange="siteSet('featured','biz',this.value)"><option value="">${t("None", "بدون")}</option>${DB.businesses.filter(live).map(b => `<option value="${b.id}" ${F.biz === b.id ? "selected" : ""}>${esc(bname(b))}</option>`).join("")}</select>
+      <label>${t("Featured festival or market", "مهرجان أو سوق مميز")}</label><select onchange="siteSet('featured','fest',this.value)"><option value="">${t("None", "بدون")}</option>${festSorted().filter(f => festState(f) !== "ended").map(f => `<option value="${f.id}" ${F.fest === f.id ? "selected" : ""}>${esc(t(f.en, f.ar))}</option>`).join("")}</select></div></div>`;
+};
+function siteSet(group, key, val) { DB.site[group] = DB.site[group] || {}; DB.site[group][key] = val; DB.site.at = iso(NOW()); DB.site.by = me().username; save(); toast("✔", t("Saved. The home page is updated.", "تم الحفظ وتحدّثت الرئيسية.")); }
+function siteBanner() { DB.site.banner = { on: $("bnOn").checked, en: $("bnEn").value.trim(), ar: $("bnAr").value.trim(), link: $("bnLink").value.trim(), tone: $("bnTone").value }; save(); toast("✔", t("Announcement saved.", "تم حفظ الإعلان.")); }
+function teamBiz() { const ids = new Set(); DB.users.filter(x => ["admin", "support"].includes(x.kind) || x.rel === "zteam").forEach(x => (x.biz || []).forEach(id => ids.add(id))); return [...ids].filter(id => biz(id)); }
 function closeBizConfirm(id) {
   const b = biz(id); if (!confirm(t(`Close ${bname(b)} for good? Its products, photos and customer list are deleted. Past orders keep only items and totals for the buyers.`, `إغلاق ${bname(b)} نهائياً؟ تُحذف منتجاته وصوره وقائمة زبائنه، وتبقى الطلبات السابقة بالمنتجات والمبالغ فقط للمشترين.`))) return;
   Object.assign(b, { closed: true, paused: true, closing: null, products: b.products.map(x => Object.assign(x, { photos: [], available: false })), socials: [], whatsapp: "", email: "", logo: "", bank: null });
@@ -1232,7 +1329,7 @@ VIEWS.login = function () {
 };
 VIEWS.joinbiz = function () {
   return `<div class="auth wide"><div class="authcard"><div class="authhead"><span class="bigic">${ic("store", "big")}</span><h2>${t("Register your home business", "سجّل مشروعك المنزلي")}</h2><p>${t("Your QR card is made straight away. We check your licence, then your shop goes live. Free during the pilot.", "بطاقة QR تجهز فوراً. نتحقق من رخصتك ثم يظهر متجرك. مجاني خلال التجربة.")}</p></div>
-    <button class="linkbtn" onclick="S.showRegister=false;S.loginKind='buyer';render()">${ic("arrow", "flip")} ${t("Back to sign in", "رجوع للدخول")}</button>
+    ${isBuyer() ? `<a class="linkbtn" href="#/festivals">${ic("arrow", "flip")} ${t("Back", "رجوع")}</a>` : `<button class="linkbtn" onclick="S.showRegister=false;S.loginKind='buyer';render()">${ic("arrow", "flip")} ${t("Back to sign in", "رجوع للدخول")}</button>`}
     <div class="authform"><h3 class="fsec">${ic("store")} ${t("Your business", "مشروعك")}</h3>
     <div class="two"><div><label>${t("Business name", "اسم المشروع")} <span class="req">*</span></label><input id="bName" required></div><div><label>${t("Category", "الفئة")}</label><select id="bCat">${Object.entries(ZABAYEN.categories).map(([k, v]) => `<option value="${k}">${v.icon} ${t(v.en, v.ar)}</option>`).join("")}</select></div>
     <div><label>${t("Area", "المنطقة")}</label><select id="bArea">${Object.entries(ZABAYEN.areas).map(([k, v]) => `<option value="${k}">${t(v.en, v.ar)}</option>`).join("")}</select></div><div><label>${t("Shop address or pickup point", "عنوان المتجر أو نقطة الاستلام")}</label><input id="bAddr"></div>
@@ -1240,8 +1337,9 @@ VIEWS.joinbiz = function () {
     <label>${t("Logo (optional)", "الشعار (اختياري)")}</label><div class="logopick"><span id="bLogoPrev" class="blogo big" style="--c:#6B3E26">${ic("image")}</span><input id="bLogo" type="file" accept="image/*" onchange="pickLogo(this)"></div>
     <label>${t("One line about your business", "سطر عن مشروعك")}</label><input id="bStory" placeholder="${t("e.g. Fresh luqaimat made at home for gatherings", "مثال: لقيمات طازجة من البيت للعزايم")}">
     ${socEditor(S.socDraft || [{ type: "instagram", url: "" }])}
+    ${isBuyer() ? `<h3 class="fsec">${ic("user")} ${t("Your account", "حسابك")}</h3><p class="note">${avatar(me().photo, me().name, "sm")} ${t(`Signed in as ${esc(me().name)}. Your business is added to this account, and you can still shop as a buyer. Switch any time from Profile.`, `مسجّل باسم ${esc(me().name)}. يُضاف مشروعك لهذا الحساب، وتقدر تتسوق كمشتري. بدّل في أي وقت من حسابي.`)}</p>` : `
     <h3 class="fsec">${ic("user")} ${t("Your account", "حسابك")}</h3><div class="two"><div><label>${t("Your name", "اسمك")} <span class="req">*</span></label><input id="rName"></div><div><label>${t("Username", "اسم المستخدم")} <span class="req">*</span></label><input id="lUser" autocapitalize="none"></div></div>
-    <label>${t("Password", "كلمة المرور")} <span class="req">*</span></label><div class="pw"><input id="lPass" type="password" autocomplete="new-password"><button type="button" class="pweye" onclick="const i=$('lPass');i.type=i.type==='password'?'text':'password'" aria-label="${t("Show password", "إظهار كلمة المرور")}">${ic("eye")}</button></div>
+    <label>${t("Password", "كلمة المرور")} <span class="req">*</span></label><div class="pw"><input id="lPass" type="password" autocomplete="new-password"><button type="button" class="pweye" onclick="const i=$('lPass');i.type=i.type==='password'?'text':'password'" aria-label="${t("Show password", "إظهار كلمة المرور")}">${ic("eye")}</button></div>`}
     <p class="note">${t("Selling online in Abu Dhabi needs a Tajer licence. We will ask for it before your shop goes live.", "البيع عبر الإنترنت في أبوظبي يحتاج رخصة تاجر، وبنطلبها قبل تفعيل متجرك.")}</p>
     <button class="btn w green" style="margin-top:12px" onclick="doRegisterBiz()">${ic("store")} ${t("Register my business", "سجّل مشروعي")}</button></div></div></div>`;
 };
@@ -1275,12 +1373,13 @@ function doRegisterBiz() {
   const v = id => (($(id) || {}).value || "").trim();
   if (!v("bName")) { $("bName").focus(); return toast("🧺", t("Write the business name.", "اكتب اسم المشروع.")); }
   if (v("bEmail") && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("bEmail"))) return toast("✉️", t("Check the email address.", "تأكد من البريد الإلكتروني."));
-  const b = regBase(); if (!b) return;
+  const me0 = isBuyer() ? me() : null, b = me0 || regBase(); if (!b) return;
   const id = (v("bName").toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 14) || "biz") + Math.floor(Math.random() * 90 + 10), wa = v("bWa");
   DB.businesses.push({ id, owner: b.username, en: v("bName"), ar: v("bName"), cat: v("bCat"), area: v("bArea"), whatsapp: wa ? "971" + wa.replace(/\D/g, "").replace(/^0/, "") : "", email: v("bEmail"), logo: NEWLOGO, color: CATC[v("bCat")] || "#6B3E26", paused: false, socials: readSoc(),
     address: v("bAddr"), addressAr: v("bAddr"), map: "https://maps.google.com/?q=" + encodeURIComponent(v("bAddr") || L(area(v("bArea")))),
     storyEn: v("bStory"), storyAr: v("bStory"), approved: false, example: false, createdAt: iso(NOW()), bank: null, loyalty: { every: 5, gift: { en: "a free gift", ar: "هدية مجانية" } }, products: [] });
   NEWLOGO = "";
+  if (me0) { me0.roles = [...new Set((me0.roles || ["buyer"]).concat("owner"))]; me0.biz = [...new Set((me0.biz || []).concat(id))]; save(); S.tab = "qr"; startAs(me0.username, "owner"); return; }
   DB.users.push(Object.assign(b, { kind: "owner", roles: ["owner"], biz: [id], mobile: wa, status: "active" })); save(); S.showRegister = false; S.tab = "qr";
   startAs(b.username, "owner");
 }
@@ -1291,7 +1390,7 @@ function chooseRole(u, rs) {
 function greet() { const h = new Date().getHours(); return h < 12 ? t("Good morning", "صباح الخير") : t("Good evening", "مساء الخير"); }
 function startAs(un, r) {
   S.session = { username: un, role: r }; store.set("dy_session", S.session); closeModal(); S.view = "owner"; S.tab = r === "owner" && S.tab === "qr" ? "qr" : "orders"; S.atab = "users"; S.cartFor = null;
-  location.hash = { admin: "#/admin", owner: "#/biz", manager: "#/biz", buyer: "#/saved", organiser: "#/fest" }[r]; render();
+  location.hash = { admin: "#/admin", support: "#/admin", owner: "#/biz", manager: "#/biz", buyer: "#/saved", organiser: "#/fest" }[r]; render();
   welcome(r);
 }
 /* welcome: the person's photo, or the business logo; if there is none, they can add it here */
@@ -1301,11 +1400,12 @@ function welcome(r) {
   const face = pic ? `<img class="wav" src="${pic}" alt="">` : `<label class="wav add">${ic("image")}<span>${p ? t("Add your logo", "أضف شعارك") : t("Add your photo", "أضف صورتك")}</span><input type="file" accept="image/*" hidden onchange="setPic(this,'${kind}',true)"></label>`;
   const favN = savedBy(u.username).length + DB.favs.filter(f => f.user === u.username).length, cartN = Object.keys(DB.carts[u.username] || {}).length, onway = DB.orders.filter(o => o.username === u.username && o.status === "ready").length;
   const body = {
-    buyer: () => [t(`${greet()}, ${first}!`, `${greet()} يا ${first}!`), t(`You have ${favN} favourites${onway ? `, ${onway} order on the way` : ""}${cartN ? ` and items waiting in your cart` : ""}.`, `عندك ${favN} في المفضلة${onway ? `، و${onway} طلب في الطريق` : ""}${cartN ? `، ومنتجات تنتظرك في السلة` : ""}.`), `<button class="btn green" onclick="closeModal()">${ic("heart")} ${t("My favourites", "مفضلتي")}</button>${onway || cartN ? `<a class="btn ghost" href="#/myorders" onclick="closeModal()">${ic("receipt")} ${t("My orders", "طلباتي")}</a>` : ""}`],
+    buyer: () => [t(`${greet()}, ${first}!`, `${greet()} يا ${first}!`), t("Good to see you again. Your favourite home businesses are waiting.", "حيّاك الله من جديد. مشاريعك المنزلية المفضلة بانتظارك."), `<button class="btn green" onclick="closeModal()">${ic("heart")} ${t("My favourites", "مفضلتي")}</button><a class="btn ghost" href="#/businesses" onclick="closeModal()">${ic("store")} ${t("Browse businesses", "تصفح المشاريع")}</a>`],
     owner: () => { const o = DB.orders.filter(x => x.biz === p.id && ["sent", "confirmed", "ready", "return_req"].includes(x.status)).length; return [t(`${greet()}, ${first}`, `${greet()} يا ${first}`), p.approved ? t(`${o} open orders and ${DB.saves.filter(s => s.biz === p.id && NOW() - new Date(s.at) < 7 * DAY).length} new saves this week for ${bname(p)}.`, `${o} طلبات مفتوحة و${DB.saves.filter(s => s.biz === p.id && NOW() - new Date(s.at) < 7 * DAY).length} حفظ جديد هذا الأسبوع لـ${bname(p)}.`) : t("Your QR card is ready. We will check your licence and turn your shop on soon.", "بطاقة QR جاهزة. سنتحقق من رخصتك ونفعّل متجرك قريباً."), `<button class="btn" onclick="closeModal()">${ic("store")} ${t("Open my business", "افتح مشروعي")}</button>`]; },
     manager: () => [t(`${greet()}, ${first}`, `${greet()} يا ${first}`), t(`You are managing ${bname(p)}.`, `أنت تدير ${bname(p)}.`), `<button class="btn" onclick="closeModal()">${ic("users")} ${t("Start", "ابدأ")}</button>`],
     organiser: () => { const mine = DB.festivals.filter(f => f.organiser === u.username), w = mine.reduce((a, f) => a + f.apps.filter(x => x.status === "pending").length, 0);
       return [t(`${greet()}, ${first}`, `${greet()} يا ${first}`), t(`You have ${mine.length} festivals and ${w} businesses waiting for your answer.`, `عندك ${mine.length} مهرجانات و${w} مشاريع بانتظار ردك.`), `<button class="btn" onclick="closeModal()">${ic("calendar")} ${t("My festivals", "مهرجاناتي")}</button>`]; },
+    support: () => [t(`${greet()}, ${first}`, `${greet()} يا ${first}`), t("Add home businesses and markets, and follow the festivals.", "أضف المشاريع المنزلية والأسواق، وتابع المهرجانات."), `<button class="btn" onclick="closeModal()">${ic("plus")} ${t("Start adding", "ابدأ الإضافة")}</button>`],
     admin: () => [t(`${greet()}, ${first}`, `${greet()} يا ${first}`), t(`${DB.users.filter(x => x.status === "pending").length} people and ${DB.businesses.filter(b => !b.approved).length} businesses wait for approval. ${DB.businesses.filter(b => b.closing).length} closing requests.`, `${DB.users.filter(x => x.status === "pending").length} أشخاص و${DB.businesses.filter(b => !b.approved).length} مشاريع بانتظار الموافقة. ${DB.businesses.filter(b => b.closing).length} طلبات إغلاق.`), `<button class="btn" onclick="closeModal()">${ic("control")} ${t("Open the control room", "افتح غرفة التحكم")}</button>`]
   }[r]();
   modal(`<div class="welcome">${face}<div class="note">${t(ROLES[r].en, ROLES[r].ar)}${p ? " · " + esc(bname(p)) : ""}</div><h2>${body[0]}</h2><p>${body[1]}</p><div class="row" style="justify-content:center">${body[2]}</div>${pic ? "" : `<p class="note small">${t("Optional. You can add or change it later in Profile.", "اختياري. تقدر تضيفه أو تغيّره لاحقاً من حسابي.")}</p>`}</div>`);
@@ -1327,12 +1427,22 @@ function seedFestivals() {
 /* data saved by an older version: real festivals replace the made-up ones, and the Version 6 examples are added */
 function upgradeData() {
   let ch = false;
-  if (!DB.festivals || DB.ver !== 6) { const own = (DB.festivals || []).filter(f => !f.example && !f.real); DB.festivals = seedFestivals().concat(own); ch = true; }
+  if (!DB.festivals || (DB.ver || 0) < 6) { const own = (DB.festivals || []).filter(f => !f.example && !f.real); DB.festivals = seedFestivals().concat(own); ch = true; }
   const n0 = DB.users.length; DB.users = DB.users.filter(u => !(u.demo && u.username === "judge")); if (DB.users.length !== n0) ch = true;
   ZABAYEN.demoAccounts.filter(a => !DB.users.some(u => u.username === a.username)).forEach(a => { DB.users.push(mkUser(a)); ch = true; });
   (DB.events || []).forEach(e => { if (e.fest === undefined || ["wintersouq", "heritagenights", "mirfasea", "ruwaisfair"].includes(e.fest)) { e.fest = /Liwa Village/.test(e.where || "") ? "liwa2027" : ""; ch = true; } });
-  if (DB.ver !== 6) { seedV6(); ch = true; }
+  if ((DB.ver || 0) < 6) { seedV6(); ch = true; }
+  if ((DB.ver || 0) < 7) { upgradeV7(); ch = true; }
   if (ch) save();
+}
+/* Version 7: support accounts, the team manages one business (with the owner's agreement), site settings, and old names in saved data */
+function upgradeV7() {
+  DB.users.forEach(u => { if (u.demo && u.username === "support") { u.kind = "support"; u.roles = ["support"]; }
+    if (u.demo && u.username === "admin" && !(u.biz || []).length) u.biz = ["nahal"]; });
+  DB.site = DB.site || { hide: {}, banner: { on: false, en: "", ar: "", link: "", tone: "sand" }, featured: { biz: "", fest: "" } };
+  const fix = x => typeof x === "string" ? x.replace(/Dayem/g, "Zabayen").replace(/دايم/g, "زباين") : Array.isArray(x) ? x.map(fix) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, k === "hash" || /^data:/.test(v) ? v : fix(v)])) : x;
+  ["users", "businesses", "festivals", "events"].forEach(k => { if (DB[k]) DB[k] = fix(DB[k]); });
+  DB.ver = 7;
 }
 const fest = id => DB.festivals.find(f => f.id === id);
 const festState = f => { const n = NOW(); return n < new Date(f.start).getTime() ? "soon" : n > new Date(f.end).getTime() + DAY - 1 ? "ended" : "on"; };
@@ -1379,19 +1489,41 @@ function findUsAt(p) {
   return fs.length ? `<div class="findus">${ic("pin")} <b>${t("Find us at", "تلقانا في")}:</b> ${fs.map(f => `<a href="#/f/${f.id}">${esc(t(f.en, f.ar))} <small>(${festState(f) === "on" ? t("on now", "قائم الآن") : fdate(f.start)})</small></a>`).join(" ")}</div>` : "";
 }
 function joinMenu() {
-  return `<div class="joinwrap"><button class="btn green" onclick="const m=$('jmenu');m.hidden=!m.hidden;event.stopPropagation()" aria-haspopup="true">${ic("plus")} ${t("Join", "انضم")} ${ic("down")}</button>
-    <div class="jmenu" id="jmenu" hidden><button onclick="joinAs('fest')"><span>${ic("calendar")}</span><div><b>${t("As a festival or market", "كمهرجان أو سوق")}</b><small>${t("Add your event and accept home businesses", "أضف فعاليتك واقبل المشاريع المنزلية")}</small></div></button>
-    <button onclick="joinAs('biz')"><span>${ic("store")}</span><div><b>${t("As a home business", "كمشروع منزلي")}</b><small>${t("Tell buyers which festivals you are at", "عرّف المشترين بالمهرجانات اللي أنت فيها")}</small></div></button></div></div>`;
+  const r = role(), o = (k, i, en, ar, den, dar) => `<button onclick="joinAs('${k}')"><span>${ic(i)}</span><div><b>${t(en, ar)}</b><small>${t(den, dar)}</small></div></button>`;
+  const opts = !r ? o("fest", "calendar", "As a festival or market", "كمهرجان أو سوق", "Add your event and accept home businesses", "أضف فعاليتك واقبل المشاريع المنزلية") + o("biz", "store", "As a home business", "كمشروع منزلي", "Tell buyers which festivals you are at", "عرّف المشترين بالمهرجانات اللي أنت فيها")
+    : r === "buyer" ? o("newbiz", "store", "Register my home business", "سجّل مشروعي المنزلي", "Keep this account for shopping too", "وتبقى تتسوق بنفس الحساب")
+    : ["owner", "manager"].includes(r) ? o("biz", "store", "Join a market as my business", "انضم لسوق بمشروعي", "Choose a festival or market", "اختر مهرجاناً أو سوقاً")
+    : r === "organiser" ? o("fest", "calendar", "Add a festival or market", "أضف مهرجاناً أو سوقاً", "From My festivals", "من مهرجاناتي")
+    : o("market", "calendar", "Add a new market", "إضافة سوق جديد", "For an organiser who asked us", "لمنظم طلب منا") + o("teambiz", "users", "Add a business to a market", "إضافة مشروع إلى سوق", "Only businesses the team manages, with the owner's agreement", "فقط المشاريع التي يديرها الفريق، بموافقة صاحبها");
+  if (r === "organiser") return `<a class="btn green" href="#/fest">${ic("plus")} ${t("Add a festival or market", "أضف مهرجاناً أو سوقاً")}</a>`;
+  return `<div class="joinwrap"><button class="btn green" onclick="const m=$('jmenu');m.hidden=!m.hidden;event.stopPropagation()" aria-haspopup="true">${ic("plus")} ${["admin", "support"].includes(r) ? t("Add", "إضافة") : t("Join", "انضم")} ${ic("down")}</button><div class="jmenu" id="jmenu" hidden>${opts}</div></div>`;
 }
 document.addEventListener("click", () => { const m = $("jmenu"); if (m) m.hidden = true; });
 function joinAs(kind) {
   const r = role();
-  if (kind === "fest") { if (r === "organiser") { location.hash = "#/fest"; return; } if (!r) { S.staffReq = true; S.showRegister = false; S.loginKind = "organiser"; location.hash = "#/login"; return; }
-    return toast("🎪", t("Festivals are added from a festival organiser account. Sign out, then request organiser access.", "المهرجانات تُضاف من حساب منظم مهرجان. اخرج ثم اطلب صلاحية منظم.")); }
+  if (kind === "fest") { if (r === "organiser") { location.hash = "#/fest"; return; } S.staffReq = true; S.showRegister = false; S.loginKind = "organiser"; location.hash = "#/login"; return; }
+  if (kind === "newbiz") { location.hash = "#/joinbiz"; return; }
+  if (kind === "market") { S.addPick = "market"; S.addKind = "market"; S.atab = role() === "support" ? "add" : "users"; location.hash = "#/admin"; setTimeout(() => { const f = $("addform"); if (f) f.scrollIntoView({ behavior: "smooth" }); }, 120); return; }
+  if (kind === "teambiz") return teamBizToMarket();
   if (["owner", "manager"].includes(r)) { const p = myBiz(), open = festSorted().filter(f => festState(f) !== "ended" && !f.apps.some(a => a.biz === p.id));
     return modal(`<h2>${ic("store")} ${t("Which festival?", "أي مهرجان؟")}</h2>${open.map(f => `<button class="lrow w" onclick="closeModal();joinFest('${f.id}')">${ic("calendar")}<div><b>${esc(t(f.en, f.ar))}</b><span class="note">${fRange(f)}</span></div>${ic("arrow")}</button>`).join("") || `<p class="note">${t("You are already in all the open festivals.", "أنت مشارك في كل المهرجانات المفتوحة.")}</p>`}`); }
-  if (!r) { S.staffReq = false; S.loginKind = "owner"; S.showRegister = true; location.hash = "#/login"; return; }
-  toast("🧺", t("Use a business owner account to join festivals.", "استخدم حساب صاحب مشروع للانضمام للمهرجانات."));
+  S.staffReq = false; S.loginKind = "owner"; S.showRegister = true; location.hash = "#/login";
+}
+/* admin or support: put a business the team manages (owner agreed) into a market */
+function teamBizToMarket() {
+  const bs = teamBiz().map(biz).filter(live), fs = festSorted().filter(f => festState(f) !== "ended");
+  if (!bs.length) return modal(`<h2>${ic("users")} ${t("Add a business to a market", "إضافة مشروع إلى سوق")}</h2><p>${t("The Zabayen team doesn't manage any business yet. An owner first gives the team access (Who can manage), then the team can add the business to markets.", "فريق زباين لا يدير أي مشروع بعد. يعطي صاحب المشروع الفريق صلاحية (من يدير الحساب) أولاً، ثم يقدر الفريق يضيف المشروع للأسواق.")}</p>`);
+  modal(`<h2>${ic("users")} ${t("Add a business to a market", "إضافة مشروع إلى سوق")}</h2><p class="note">${t("Only businesses the Zabayen team manages, after the owner agreed.", "فقط المشاريع التي يديرها فريق زباين، بعد موافقة صاحبها.")}</p>
+    <label>${t("Business", "المشروع")}</label><select id="tbB">${bs.map(b => `<option value="${b.id}">${cat(b.cat).icon} ${esc(bname(b))}</option>`).join("")}</select>
+    <label>${t("Market or festival", "السوق أو المهرجان")}</label><select id="tbF">${fs.map(f => `<option value="${f.id}">${esc(t(f.en, f.ar))} (${fdate(f.start)})</option>`).join("")}</select>
+    <label>${t("Where is the stall? (optional)", "وين البسطة؟ (اختياري)")}</label><input id="tbW">
+    <label class="check"><input type="checkbox" id="tbOk"> ${t("The owner agreed, and the stall is booked with the organiser", "وافق صاحب المشروع، والبسطة محجوزة مع المنظم")}</label>
+    <button class="btn green w" style="margin-top:10px" onclick="teamBizSave()">${ic("check")} ${t("Add to the market", "أضف إلى السوق")}</button>`);
+}
+function teamBizSave() {
+  if (!$("tbOk").checked) return toast("⚠️", t("Please confirm the owner agreed.", "يرجى تأكيد موافقة صاحب المشروع."));
+  const f = fest($("tbF").value), id = $("tbB").value; if (f.apps.some(a => a.biz === id)) return toast("ℹ️", t("This business is already in that market.", "هذا المشروع موجود في السوق مسبقاً."));
+  f.apps.push({ biz: id, status: "accepted", byTeam: me().username, at: iso(NOW()), where: $("tbW").value.trim().slice(0, 120) }); save(); closeModal(); toast("✅", t("Added. Buyers see it on the festival page and the shop.", "تمت الإضافة. يراه المشترون في صفحة المهرجان والمتجر.")); render();
 }
 VIEWS.festivals = function () {
   const r = role(), extra = r === "buyer" ? [["mine", "My festivals", "مهرجاناتي"]] : ["owner", "manager"].includes(r) ? [["mine", "My business is in", "مشروعي مشارك فيها"]] : [];
@@ -1427,12 +1559,13 @@ VIEWS.f = function (r) {
       : `<button class="btn green w" onclick="joinFest('${f.id}')">${ic("plus")} ${f.real ? t("I have a stall here", "عندي بسطة هنا") : t("Join this festival", "انضم للمهرجان")}</button>`; }
   else if (!r0 && st !== "ended") join = `<p class="note">${ic("store")} ${t("Have a home business?", "عندك مشروع منزلي؟")} <a href="#/login" onclick="S.staffReq=false;S.loginKind='owner';S.showRegister=true">${t("Register it, then show buyers you are here", "سجّله، ثم عرّف المشترين إنك هنا")}</a></p>`;
   const mine = r0 === "organiser" && u && f.organiser === u.username;
-  return `<div class="fhero"><div class="fhtop">${festChip(f)}${f.test ? `<span class="extag">${t("test event", "فعالية تجريبية")}</span>` : f.onZabayen ? `<span class="realtag z">${ic("store")} ${t("added on Zabayen", "مضاف في زباين")}</span>` : `<span class="realtag">${ic("check")} ${t("real festival, not on Zabayen", "مهرجان حقيقي، غير مسجل في زباين")}</span>`}${festMark(f)}</div><h1>${esc(t(f.en, f.ar))}</h1>
+  const prev = /preview=1/.test(location.hash) && r0 === "organiser";
+  return `${prev ? `<div class="prevbar">${ic("eye")} <span>${t("Preview: this is what visitors see.", "معاينة: هذا ما يراه الزوار.")}</span><a class="btn sm" href="#/fest">${ic("arrow", "flip")} ${t("Back to My festivals", "رجوع لمهرجاناتي")}</a></div>` : ""}<div class="fhero"><div class="fhtop">${festChip(f)}${f.test ? `<span class="extag">${t("test event", "فعالية تجريبية")}</span>` : f.onZabayen ? `<span class="realtag z">${ic("store")} ${t("added on Zabayen", "مضاف في زباين")}</span>` : `<span class="realtag">${ic("check")} ${t("real festival, not on Zabayen", "مهرجان حقيقي، غير مسجل في زباين")}</span>`}${festMark(f)}</div><h1>${esc(t(f.en, f.ar))}</h1>
     <div class="ffacts"><div>${ic("calendar")}<span><b>${fdate(f.start)} - ${fdate(f.end)}</b><small>${festDays(f)} ${t("days", "أيام")}</small></span></div>
     <div>${ic("bell")}<span><b>${esc(t(f.hours, f.hoursAr))}</b><small>${t("Opening hours", "أوقات الدوام")}</small></span></div>
     <div>${ic("pin")}<span><b>${esc(t(f.place, f.placeAr))}</b><small>${esc(t(...ZABAYEN.emirates[f.emirate || 0]))}</small></span></div>
     <div>${ic("store")}<span><b>${bs.length}${f.stalls ? " / " + f.stalls : ""}</b><small>${f.stalls ? t("test businesses / stalls", "مشاريع تجريبية / بسطات") : t("test businesses", "مشاريع تجريبية")}</small></span></div></div>
-    <div class="row fbtns"><a class="btn" target="_blank" rel="noopener" href="${esc(f.map)}">${ic("directions")} ${t("Directions", "الاتجاهات")}</a>${st !== "ended" ? `<button class="btn ghost" onclick="icsFest('${f.id}')">${ic("calendar")} ${t("Add to calendar", "أضف للتقويم")}</button>` : ""}${isBuyer() ? `<button class="btn ghost ${fav ? "on" : ""}" onclick="toggleFav('festival','${f.id}')">${ic("heart", fav ? "fill" : "")} ${fav ? t("Saved", "محفوظ") : t("Save", "احفظ")}</button>` : ""}<a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t(f.en, f.ar) + " · " + fdate(f.start) + " - " + fdate(f.end) + " · " + siteBase().replace(/#.*$/, "") + "#/f/" + f.id)}">${ic("chat")} ${t("Share", "مشاركة")}</a>${mine ? `<a class="btn ghost" href="#/fest" onclick="S.fsel='${f.id}'">${ic("edit")} ${t("Manage", "إدارة")}</a>` : ""}</div></div>
+    <div class="row fbtns"><a class="btn" target="_blank" rel="noopener" href="${esc(f.map)}">${ic("directions")} ${t("Directions", "الاتجاهات")}</a>${st !== "ended" ? `<button class="btn ghost" onclick="icsFest('${f.id}')">${ic("calendar")} ${t("Add to calendar", "أضف للتقويم")}</button>` : ""}${isBuyer() ? `<button class="btn ghost ${fav ? "on" : ""}" onclick="toggleFav('festival','${f.id}')">${ic("heart", fav ? "fill" : "")} ${fav ? t("Saved", "محفوظ") : t("Save", "احفظ")}</button>` : ""}<a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t(f.en, f.ar) + " · " + fdate(f.start) + " - " + fdate(f.end) + " · " + siteBase().replace(/#.*$/, "") + "#/f/" + f.id)}">${ic("chat")} ${t("Share", "مشاركة")}</a>${mine && !prev ? `<a class="btn ghost" href="#/fest" onclick="S.fsel='${f.id}'">${ic("edit")} ${t("Manage", "إدارة")}</a>` : ""}</div></div>
     <div class="shopgrid"><div><div class="card"><h2>${ic("sparkle")} ${t("About", "عن المهرجان")}</h2><p>${esc(t(f.about, f.aboutAr))}</p>${f.by ? `<p class="note">${ic("users")} ${esc(t(f.by, f.byAr))}</p>` : ""}${f.fee ? `<p class="note">${esc(t(f.fee, f.feeAr))}</p>` : ""}${joinRulesText(f)}
       ${f.site || f.source ? `<p class="srcs">${f.site ? `<a target="_blank" rel="noopener" href="${esc(f.site)}">${ic("globe")} ${t("Official website", "الموقع الرسمي")}</a>` : ""}${f.source ? `<a target="_blank" rel="noopener" href="${esc(f.source)}">${ic("link")} ${t("Source for the dates", "مصدر التواريخ")}</a>` : ""}</p>` : ""}${join}</div>
       ${ev.length ? `<div class="card"><h2>${ic("bell")} ${t("Happening at the stalls", "يحدث في البسطات")}</h2>${ev.map(evItem).join("")}</div>` : ""}</div>
@@ -1476,7 +1609,7 @@ function festRow(f, admin) {
   const c = k => f.apps.filter(a => a.status === k).length, o = DB.users.find(x => x.username === f.organiser);
   return `<div class="item" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:200px"><b>${esc(t(f.en, f.ar))}</b> ${festChip(f)}<div class="meta">${fRange(f)} · ${ic("pin")} ${esc(t(f.place, f.placeAr))}${admin ? " · " + (o ? "🎪 " + esc(o.name) : f.managedBy === "zabayen" ? "🎛️ " + t("Zabayen team", "فريق زباين") : f.real ? t("not on Zabayen", "غير مسجل في زباين") : "") : ""}</div>
     <div class="meta">✅ ${c("accepted")} ${t("joined", "مشارك")} · ⏳ ${c("pending")} ${t("waiting", "بانتظار")} · ${f.regOpen ? t("Registration open", "التسجيل مفتوح") : t("Registration closed", "التسجيل مغلق")}</div></div>
-    <a class="btn sm ghost" href="#/f/${f.id}" aria-label="${t("View", "عرض")}">${ic("eye")}</a>${admin ? `${f.managedBy === "zabayen" ? `<button class="btn sm" onclick="festReqs('${f.id}')">${ic("users")} ${t("Requests", "الطلبات")} (${c("pending")})</button>` : ""}<button class="btn sm ghost danger" onclick="removeFest('${f.id}')">${ic("trash")} ${t("Remove", "حذف")}</button>` : `<button class="btn sm" onclick="S.fsel='${f.id}';render()">${ic("users")} ${t("Requests", "الطلبات")}</button>`}</div>`;
+    <a class="btn sm ghost" href="#/f/${f.id}${admin ? "" : "?preview=1"}" aria-label="${t("View", "عرض")}">${ic("eye")}${admin ? "" : " " + t("How visitors see it", "كيف يراه الزوار")}</a>${admin ? `${f.managedBy === "zabayen" ? `<button class="btn sm" onclick="festReqs('${f.id}')">${ic("users")} ${t("Requests", "الطلبات")} (${c("pending")})</button>` : ""}${admin === true ? "" : "<!--"}<button class="btn sm ghost danger" onclick="removeFest('${f.id}')">${ic("trash")} ${t("Remove", "حذف")}</button>${admin === true ? "" : "-->"}` : `<button class="btn sm" onclick="S.fsel='${f.id}';render()">${ic("users")} ${t("Requests", "الطلبات")}</button>`}</div>`;
 }
 VIEWS.fest = function () {
   const u = me(); if (!u || role() !== "organiser") return VIEWS.login();
