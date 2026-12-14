@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="752" viewBox="0 0 900 752" font-family="Times New Roman">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3e3e3"/></linearGradient>
+<filter id="sh" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="2" dy="2" stdDeviation="1.5" flood-color="#000" flood-opacity="0.22"/></filter>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,1 L10,5 L0,9 Z" fill="#3a3a3a"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="450.0" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#1a1a1a">Zabayen - Min Al Dhafra | زباين - من الظفرة · Business manager</text>
+<text x="450.0" y="56" text-anchor="middle" font-size="14" fill="#555">Track 2 Community - run the shop for the owner · Version 7</text>
+<polyline points="400.0,118.0 400.0,150.0" fill="none" stroke="#3a3a3a" stroke-width="1.3"  marker-end="url(#ah)"/>
+<polyline points="400.0,208.0 400.0,246.0" fill="none" stroke="#3a3a3a" stroke-width="1.3"  marker-end="url(#ah)"/>
+<polyline points="400.0,304.0 400.0,342.0" fill="none" stroke="#3a3a3a" stroke-width="1.3"  marker-end="url(#ah)"/>
+<polyline points="400.0,400.0 400.0,438.0" fill="none" stroke="#3a3a3a" stroke-width="1.3"  marker-end="url(#ah)"/>
+<polyline points="400.0,496.0 400.0,534.0" fill="none" stroke="#3a3a3a" stroke-width="1.3"  marker-end="url(#ah)"/>
+<polyline points="400.0,620.0 400.0,658.0" fill="none" stroke="#3a3a3a" stroke-width="1.3"  marker-end="url(#ah)"/>
+<polyline points="500.0,577.0 630.0,577.0" fill="none" stroke="#3a3a3a" stroke-width="1.3"  marker-end="url(#ah)"/>
+<rect x="410.75" y="625" width="38.5" height="22" fill="#f4f4f4" stroke="#bdbdbd" stroke-width="0.8"/><text x="430" y="640.5" text-anchor="middle" font-size="12.5" fill="#222">YES</text>
+<rect x="549.5" y="550.0" width="31.0" height="22" fill="#f4f4f4" stroke="#bdbdbd" stroke-width="0.8"/><text x="565.0" y="565.5" text-anchor="middle" font-size="12.5" fill="#222">NO</text>
+<rect x="270.0" y="78" width="260" height="40" fill="url(#g)" stroke="#7a7a7a" filter="url(#sh)"/>
+<rect x="270.0" y="78" width="260" height="40" fill="none" stroke="#5a5a5a" stroke-width="1.6"/>
+<text x="400" y="103.6" text-anchor="middle" font-size="16" fill="#1a1a1a" font-weight="bold">Business manager</text>
+<rect x="270.0" y="150" width="260" height="58" fill="url(#g)" stroke="#7a7a7a" filter="url(#sh)"/>
+<text x="400" y="175.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">The owner gives access in Who can</text>
+<text x="400" y="192.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">manage (relation, temporary password)</text>
+<rect x="270.0" y="246" width="260" height="58" fill="url(#g)" stroke="#7a7a7a" filter="url(#sh)"/>
+<text x="400" y="271.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">Sign in with the username</text>
+<text x="400" y="288.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">and temporary password</text>
+<rect x="270.0" y="342" width="260" height="58" fill="url(#g)" stroke="#7a7a7a" filter="url(#sh)"/>
+<text x="400" y="367.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">My business of the owner: orders,</text>
+<text x="400" y="384.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">products, customers, reports</text>
+<rect x="270.0" y="438" width="260" height="58" fill="url(#g)" stroke="#7a7a7a" filter="url(#sh)"/>
+<text x="400" y="463.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">Confirm, Ready, Delivered;</text>
+<text x="400" y="480.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">update stock</text>
+<polygon points="400,534 500.0,577.0 400,620 300.0,577.0" fill="url(#g)" stroke="#7a7a7a" filter="url(#sh)"/>
+<text x="400" y="581.4" text-anchor="middle" font-size="12.5" fill="#1a1a1a">Still managing?</text>
+<rect x="270.0" y="658" width="260" height="46" fill="url(#g)" stroke="#7a7a7a" filter="url(#sh)"/>
+<line x1="279.0" y1="658" x2="279.0" y2="704" stroke="#7a7a7a"/><line x1="521.0" y1="658" x2="521.0" y2="704" stroke="#7a7a7a"/>
+<text x="400" y="686.2" text-anchor="middle" font-size="15" fill="#00a651">End transaction</text>
+<rect x="630.0" y="548.0" width="200" height="58" fill="url(#g)" stroke="#7a7a7a" filter="url(#sh)"/>
+<text x="730" y="573.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">Stop managing, or the</text>
+<text x="730" y="590.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">owner removes access</text>
+</svg>

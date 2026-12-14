@@ -5,10 +5,11 @@
 **Account:** Given by the owner (Who can manage) or an admin. Demo: saeed / Manage@2026.
 
 ## Flow
-```mermaid
-flowchart LR
-  A[Owner gives access] --> B[Sign in] --> C[Run orders and products]
-```
+![Business manager flow](business-manager-flow.png)
+
+[Open the flow as SVG](business-manager-flow.svg)
+
+**Menu:** the same as the owner's (My business, Customers, Reports, Festivals, Profile).
 
 ## What they can see
 - The business they manage: orders, products, customers, reports

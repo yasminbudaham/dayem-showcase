@@ -1,3 +1,47 @@
+# What changed, version by version | ما الذي تغيّر، نسخة بنسخة
+
+Newest first. Every version stays below, so the whole journey can be checked.
+
+| Version | Date | In short |
+|---|---|---|
+| [Version 7](#version-7-14-dec-night--النسخة-7) | 14 Dec, night | Track pop-up (ZB- fixed), order details, join by account, admin Site settings, support role, gift table, shared database ready, new videos and flow charts |
+| [Version 6](#version-6-14-dec--النسخة-6) | 14 Dec | Real festivals and dates, cart and side checkout, stock, My favourites, cancels and returns, gift tracker, Excel and PDF reports, admin adds access or a market |
+| [Version 5](#version-5-13-dec--النسخة-5) | 13 Dec | Dayem renamed to Zabayen, festivals and markets, festival organisers, join requests |
+| [Version 4](#version-4-12-dec-afternoon--النسخة-4) | 12 Dec, afternoon | YBME removed from the demo, many social media links, judge accounts tidied |
+| [12 Dec](#what-changed-on-12-dec--ما-الذي-تغيّر-في-12-ديسمبر) | 12 Dec | Business owners, registered buyers, managers, photos and discounts, customers, reports, QR cards, several admins |
+| [11 Dec](#11-dec-update--تحديث-11-ديسمبر) | 11 Dec | Showcase README, souq survey app, gifts category and guest sellers, proposal, flowchart |
+| [Check-in 2](#check-in-2-10-dec--المرحلة-الثانية) | 10 Dec | First working prototype in English and Arabic |
+| [Check-in 1](#check-in-1-5-dec--المرحلة-الأولى) | 5 Dec | The idea, the place and the people |
+
+# Version 7 (14 Dec, night) | النسخة 7
+
+| Area | Change |
+|---|---|
+| Shared database | **Ready to switch on.** Paste the Supabase Project URL and publishable key in `config.js` and every phone and laptop shares the same businesses, orders, accounts and festivals. Empty `config.js` = this device only, as before. Steps: [DATABASE_SETUP.md](DATABASE_SETUP.md) |
+| Track order | Now a **pop-up**, not an empty page. **ZB-** is fixed, you type only the number (like a code box). Shows the order, its steps and a Full details button |
+| Order step and numbers | No more two rankings. Visitors: **most ordered businesses and products**. Buyers: their own orders. Business owners: their own orders and reports |
+| Join menu by account | Guest: festival or business. Buyer: **register my home business** on the same account (keep shopping too; switch in Profile). Business: **join a market as my business**. Organiser: add a festival. Admin: **add a new market** and **add a business to a market** (only businesses the Zabayen team manages, after the owner agreed) |
+| My orders | **Details** for each order: items, prices, discount, how you receive it, contact and every step with its time |
+| Welcome | Registered buyers get a simple greeting (no counts) |
+| Gift tracker | Now a **table**. Tap a row for when, what was sent, where, and the next step. On phones it shows customer, gift and status |
+| My business: festivals | Lists only the festivals the business is in now, next and was in. No add-event form |
+| Admin orders | Order counts for every business; **full order details only for businesses the Zabayen team manages** |
+| Site settings (admin) | New **Site** page: show or hide home sections, an **announcement bar** (English and Arabic, link, colour) and a **featured** business and festival |
+| Support account | Support adds home businesses, markets and other support members (an admin approves them). No Site page, no admins |
+| Organiser | No Site page. **How visitors see it** preview on My festivals |
+| Look | No sideways scrolling: filter chips and tabs wrap onto lines and get smaller on phones. New tab icon files (transparent) and a brown app icon, so old white icons are not reused from the browser's memory |
+| Videos | Demo video and the 4 how-to videos remade for Version 7 (track pop-up, order details, gift table, join by account, Site settings, organiser preview) |
+| Phones | The Join menu opens as a panel at the bottom of the screen, so nothing is cut off |
+| Videos | Demo video and the 4 how-to videos remade for Version 7 |
+| Flows | Each user page in [flows/](flows/README.md) now has its own flow chart (PNG and SVG) in the same style as the main chart, and a new Support page. The main chart says My favourites and the Track pop-up |
+| Documents | Test message, register-a-business guide, test data guide and social media notes updated for Zabayen (kept outside the repository) |
+| QR | One print file with every QR card and sign for testing |
+| Docs | [PHASE2_MESSAGES.md](PHASE2_MESSAGES.md) (order messages, phase 2 only, after the milestones), tools and services in [SOURCES.md](SOURCES.md), [DATABASE_SETUP.md](DATABASE_SETUP.md) |
+
+![Track pop-up](track.jpg)
+![Site settings](site-settings.jpg)
+![Gift tracker table](gifts.jpg)
+
 # Version 6 (14 Dec) | النسخة 6
 
 | Area | Change |
@@ -117,3 +161,20 @@ Check-in 2 was submitted on 10 Dec. These changes were made after it, on GitHub 
 - **الاستبيان:** من يمكنه التعبئة، التعبئة نيابة عن شخص، وسؤال فتح الحساب مع السبب.
 
 </div>
+
+# 11 Dec update | تحديث 11 ديسمبر
+
+| Area | Change |
+|---|---|
+| README | Rebuilt as a showcase page: pitch line, quick links (live site, video, proposal, demo accounts, Arabic), problem, solution, who uses it, how it works with a flowchart and screenshots, how it fits with what already exists (festival souqs, Instagram and WhatsApp, Tajer licence), project journey, working now and planned, status and evidence, project files, next steps. Arabic README with the same structure |
+| App | New category: Handmade gifts and stationery. New area: Other UAE (guest seller) |
+| Survey | New field survey app for the souq (`survey/`): business owner, visitor, staff and souq office surveys, photos, test entries, results charts, Excel and zip export |
+| Docs | New proposal (4 pages, Word and PDF), TRY_THE_DEMO, TECHNICAL, SOURCES, an empty evidence log, and the flowchart (PNG and SVG) |
+
+# Check-in 2 (10 Dec) | المرحلة الثانية
+
+Working prototype in English and Arabic: shops, QR cards, saved businesses, orders with tracking, one-tap repeat order, WhatsApp, admin approval and a demo video. (The project was called Dayem then.)
+
+# Check-in 1 (5 Dec) | المرحلة الأولى
+
+The idea: a QR card at festival stalls so buyers save home and family businesses and order again all year, with no app. Public showcase repository created.

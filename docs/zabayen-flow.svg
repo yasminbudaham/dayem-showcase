@@ -87,7 +87,7 @@
 <text x="300" y="1021.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">Send order and show</text>
 <text x="300" y="1038.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">reference number ZB-xxxx</text>
 <rect x="185.0" y="1088" width="230" height="76" fill="url(#g)" stroke="#7a7a7a" filter="url(#sh)"/>
-<text x="300" y="1113.7" text-anchor="middle" font-size="13.5" fill="#1a1a1a">Track my order:</text>
+<text x="300" y="1113.7" text-anchor="middle" font-size="13.5" fill="#1a1a1a">Track pop-up (number only):</text>
 <text x="300" y="1130.7" text-anchor="middle" font-size="13.5" fill="#1a1a1a">Sent, Confirmed,</text>
 <text x="300" y="1147.7" text-anchor="middle" font-size="13.5" fill="#1a1a1a">Ready, Delivered</text>
 <polygon points="300,1198 400.0,1241.0 300,1284 200.0,1241.0" fill="url(#g)" stroke="#7a7a7a" filter="url(#sh)"/>
@@ -141,7 +141,7 @@
 <text x="1000" y="496.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">hidden from buyers</text>
 <rect x="470.0" y="559.0" width="130" height="76" fill="url(#g)" stroke="#7a7a7a" filter="url(#sh)"/>
 <text x="535" y="584.7" text-anchor="middle" font-size="13.5" fill="#1a1a1a">Save to My</text>
-<text x="535" y="601.7" text-anchor="middle" font-size="13.5" fill="#1a1a1a">businesses, profile</text>
+<text x="535" y="601.7" text-anchor="middle" font-size="13.5" fill="#1a1a1a">favourites, profile</text>
 <text x="535" y="618.7" text-anchor="middle" font-size="13.5" fill="#1a1a1a">(birthday optional)</text>
 <rect x="930.0" y="250.0" width="140" height="76" fill="url(#g)" stroke="#7a7a7a" filter="url(#sh)"/>
 <text x="1000" y="275.7" text-anchor="middle" font-size="13.5" fill="#1a1a1a">Admins (1 or more):</text>

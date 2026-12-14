@@ -34,7 +34,7 @@ Zabayen does not use cookies for ads, and does not sell or share data.
 - **Order without an account, business or team accounts:** email Yasmin Budaham, the team lead (the address will be added here before any real data is collected) with your order number or username. Please don't put personal details in a public GitHub issue.
 
 ## When the shared database is switched on
-Zabayen will use Supabase, in the region closest to the UAE, with rules so each person sees only what is listed above (see [DATABASE_PLAN.md](DATABASE_PLAN.md)). This page will be updated before any real data is collected.
+From Version 7 the app is ready for it ([DATABASE_SETUP.md](DATABASE_SETUP.md)). While it is a prototype the test table can be read by anyone who has the app link, so **testers use fake names and mobiles only** and no real personal data is entered. Before any real data, Zabayen will use Supabase sign-in, in the region closest to the UAE, with rules so each person sees only what is listed above (see [DATABASE_PLAN.md](DATABASE_PLAN.md)). This page will be updated before any real data is collected.
 
 ## Contact
 - Questions about the project: open an issue on this GitHub repository.

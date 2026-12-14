@@ -16,7 +16,7 @@ Press **Sign in** and type the username and password. Zabayen opens the right pa
 | 🧺 Business owner | sadu | Sadu@2026 | Bint Al Sadu |
 | 🤝 Business manager | saeed | Manage@2026 | Manages Um Saeed Dates for the owner |
 | 🎛️ Admin | admin | Admin@2026 | Control room (Yasmin, Zabayen founder) |
-| 🎛️ Admin | support | Support@2026 | Control room (Aisha, business support) |
+| 🧰 Support | support | Support@2026 | Control room (Aisha, business support): adds home businesses, markets and support members |
 | 🎪 Festival organiser | organiser | Fest@2026 | My festivals: add festivals, accept or decline businesses that ask to join |
 
 ## Try it in 4 minutes
@@ -27,13 +27,16 @@ Press **Sign in** and type the username and password. Zabayen opens the right pa
 5. **Customers:** see Fatima: 5 orders (🎁 loyalty gift due) and 🎂 birthday soon, with ready WhatsApp messages.
 6. **Products:** add a product with up to 5 photos and a discount for the first 10 buyers.
 7. **QR cards:** made automatically for each business; print or show on the phone.
-8. **Admin:** sign in as support / Support@2026 → People and access → approve, stop, add a manager or admin.
+8. **Admin:** sign in as admin / Admin@2026 → People and access → approve, stop, add a manager or admin. **Site** → hide a home section, add an announcement, feature a business. **Festivals → Add → Add a business to a market** (Nahal Al Dhafra is managed by the Zabayen team).
 9. **Festivals:** Home → **Festivals and markets** → open a festival: dates, hours, place, directions, add to calendar, and the home businesses there. Choose a business in "Looking for a business?" to see which festivals it joins.
 10. **Join a festival:** sign in as umsaeed → Festivals → **Zabayen Home Business Market (test event)** → **Join this festival** → send. Then sign in as organiser / Fest@2026 → Requests → **Accept**. The business now shows on the festival page and "Find us at" shows on its shop.
 11. **Add a festival:** as the organiser, fill in **Add a festival or market** (name, place, dates, hours, map link).
 12. **Gifts:** as umsaeed → Customers → **Gift tracker**: start Fatima's gift, then follow it to Received.
 13. **Reports:** as umsaeed → Reports → **Download Excel** and **Download PDF**.
-14. **Admin adds access or a market:** as support → People and access → choose Home business, Market or festival, or Zabayen admin → **Add access**.
+14. **Support adds a business or a market:** as support / Support@2026 → Add → choose Home business, Market or festival, or Support member → **Add access**.
+15. **Track pop-up:** Home → **Track order** → type only **1001** (ZB- is already there).
+16. **Buyer opens a business:** as fatima → Festivals → **Join** → Register my home business. Fatima keeps shopping; switch between buyer and business in Profile.
+17. **Organiser preview:** as organiser → My festivals → **How visitors see it**.
 
 ## Accounts
 - **Buyer (free):** Sign in → Join → I am a: Buyer → name, username, password, mobile, optional birthday (shared only if you tick yes).
@@ -60,7 +63,7 @@ Today the demo saves data in the browser of each device, so an order sent on one
 | 🧺 صاحب مشروع (تمور أم سعيد) | umsaeed | Dates@2026 |
 | 🤝 مدير حساب مشروع | saeed | Manage@2026 |
 | 🎛️ مشرف | admin | Admin@2026 |
-| 🎛️ مشرف (دعم المشاريع) | support | Support@2026 |
+| 🧰 الدعم | support | Support@2026 |
 | 🎪 منظم مهرجان | organiser | Fest@2026 |
 
 1. **مشتري ضيف:** افتح تمور أم سعيد ← أضف بزر + ← توصيل ← طريقة التواصل والعنوان ← إرسال الطلب.
