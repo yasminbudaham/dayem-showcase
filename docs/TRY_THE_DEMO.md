@@ -14,6 +14,9 @@ Press **Sign in** and type the username and password. Zabayen opens the right pa
 | 🛍️ Buyer | fatima | Buyer@2026 | My favourites (products, businesses, festivals), My orders (cart, on the way, cancelled, return), Profile |
 | 🧺 Business owner | umsaeed | Dates@2026 | Um Saeed Dates (the most orders, loyalty and birthdays) |
 | 🧺 Business owner | sadu | Sadu@2026 | Bint Al Sadu |
+| 🧺 Business owner | luqaimat | Luqaimat@2026 | Bait Al Luqaimat |
+| 🧺 Business owner | oud | Oud@2026 | Oud Al Mirfa |
+| 🧺 Business owner | honey | Honey@2026 | Nahal Al Dhafra |
 | 🤝 Business manager | saeed | Manage@2026 | Manages Um Saeed Dates for the owner |
 | 🎛️ Admin | admin | Admin@2026 | Control room (Yasmin, Zabayen founder) |
 | 🧰 Support | support | Support@2026 | Control room (Aisha, business support): adds home businesses, markets and support members |

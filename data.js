@@ -120,6 +120,9 @@ const ZABAYEN = {
     { name: "Aisha (Zabayen support)", username: "support", password: "Support@2026", kind: "support", roles: ["support"], position: "Business support" },
     { name: "Um Saeed",         username: "umsaeed",  password: "Dates@2026", kind: "owner", roles: ["owner"], biz: ["umsaeed"] },
     { name: "Bint Al Sadu",     username: "sadu",     password: "Sadu@2026",  kind: "owner", roles: ["owner"], biz: ["bintsadu"] },
+    { name: "Bait Al Luqaimat owner", username: "luqaimat", password: "Luqaimat@2026", kind: "owner", roles: ["owner"], biz: ["luqaimat"] },
+    { name: "Oud Al Mirfa owner",     username: "oud",      password: "Oud@2026",      kind: "owner", roles: ["owner"], biz: ["oudmirfa"] },
+    { name: "Nahal Al Dhafra owner",  username: "honey",    password: "Honey@2026",    kind: "owner", roles: ["owner"], biz: ["nahal"] },
     { name: "Saeed (manages Um Saeed Dates)", username: "saeed", password: "Manage@2026", kind: "manager", roles: ["manager"], biz: ["umsaeed"], position: "Son of the owner" },
     { name: "Al Dhafra Events Team (example)", username: "organiser", password: "Fest@2026", kind: "organiser", roles: ["organiser"], position: "Festival organiser" },
     { name: "Fatima Al Mansoori", username: "fatima", password: "Buyer@2026", kind: "buyer", roles: ["buyer"], mobile: "0501111111", dob: "1994-12-20", contact: "whatsapp" }

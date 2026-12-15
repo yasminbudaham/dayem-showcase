@@ -13,6 +13,16 @@ Newest first. Every version stays below, so the whole journey can be checked.
 | [Check-in 2](#check-in-2-10-dec--المرحلة-الثانية) | 10 Dec | First working prototype in English and Arabic |
 | [Check-in 1](#check-in-1-5-dec--المرحلة-الأولى) | 5 Dec | The idea, the place and the people |
 
+# Version 9 (15 Dec, afternoon) | النسخة 9
+
+| What changed | Why |
+|---|---|
+| **Product photos and details for the 5 example businesses**: 24 products (16 updated, 8 new) from the example catalogue, with photos, Arabic names, prices, descriptions and a few discounts. Added on their own the first time the new version opens; products an owner already changed are left alone | So every example shop looks complete for testers and judges |
+| **AI photos**: these product photos (assets/products) are AI concept pictures, and each description ends with "(AI photo)" | So no one takes them for real products |
+| **Owner sign-ins for 3 example businesses**: luqaimat / Luqaimat@2026 (Bait Al Luqaimat), oud / Oud@2026 (Oud Al Mirfa), honey / Honey@2026 (Nahal Al Dhafra) | These businesses had no owner account |
+
+صور وتفاصيل 24 منتجاً للمشاريع التجريبية الخمسة (صور توضيحية بالذكاء الاصطناعي)، وحسابات أصحاب لبيت اللقيمات وعود المرفأ ونحّال الظفرة.
+
 # Version 8 (15 Dec, midday) | النسخة 8
 
 | What changed | Why |

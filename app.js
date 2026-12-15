@@ -83,7 +83,7 @@ function seed() {
     ["confirmed", "ready", "done"].forEach((s, k) => { o.status = s; o.history.push({ status: s, at: iso(new Date(o.createdAt).getTime() + (k + 1) * 4 * 3600e3) }); }); });
   DB.events = ZABAYEN.events.map((e, i) => { const n = new Date(), s = e.day != null ? new Date(n.getFullYear(), n.getMonth(), n.getDate() + e.day + (e.day === 0 && n.getHours() >= e.hour ? 1 : 0), e.hour).getTime() : NOW() + e.start * 3600e3;
     return { id: "ev" + i, biz: e.biz, fest: e.fest || "", en: e.en, ar: e.ar, where: e.where, whereAr: e.whereAr, start: iso(s), end: iso(s + e.hours * 3600e3) }; });
-  seedV6(); upgradeV7(); save();
+  seedV6(); upgradeV7(); upgradeV9(); save();
 }
 /* Version 6 examples: product stock, favourites, a cart, cancelled / returned / on-the-way orders, and gifts.
    Runs once on a new database, and once on data saved by an older version. */
@@ -1487,6 +1487,7 @@ function upgradeData() {
   (DB.events || []).forEach(e => { if (e.fest === undefined || ["wintersouq", "heritagenights", "mirfasea", "ruwaisfair"].includes(e.fest)) { e.fest = /Liwa Village/.test(e.where || "") ? "liwa2027" : ""; ch = true; } });
   if ((DB.ver || 0) < 6) { seedV6(); ch = true; }
   if ((DB.ver || 0) < 7) { upgradeV7(); ch = true; }
+  if ((DB.ver || 0) < 9) { upgradeV9(); ch = true; }
   if (ch) save();
 }
 /* Version 7: support accounts, the team manages one business (with the owner's agreement), site settings, and old names in saved data */
@@ -1497,6 +1498,45 @@ function upgradeV7() {
   const fix = x => typeof x === "string" ? x.replace(/Dayem/g, "Zabayen").replace(/دايم/g, "زباين") : Array.isArray(x) ? x.map(fix) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, k === "hash" || /^data:/.test(v) ? v : fix(v)])) : x;
   ["users", "businesses", "festivals", "events"].forEach(k => { if (DB[k]) DB[k] = fix(DB[k]); });
   DB.ver = 7;
+}
+
+/* Version 9: product photos and details from the Zabayen example catalogue for the 5 example businesses.
+   Photos are AI concept pictures (assets/products). Products the owner changed are left alone; nothing is added twice. */
+const CATALOGUE_V9 = [
+  ["umsaeed", "Khalas dates 1 kg", "002", "Khalas dates 1 kg", "تمر الخلاص 1 كجم", 45, null, "first10:10", "Amber dates with caramel notes, 1 kg"],
+  ["umsaeed", "Khenaizi dates 1 kg", "005", "Khenaizi dates 500 g", "تمر الخنيزي 500 جم", 30, null, "", "Rich, naturally sweet reddish-brown dates, 500 g"],
+  ["umsaeed", "Date paste 500 g", "043", "Date paste 500 g", "معجون التمر 500 جم", 20, null, "", "Smooth date paste for pastries and traditional desserts"],
+  ["umsaeed", "Dates with tahini box", "045", "Dates with tahini box 400 g", "علبة تمر بالطحينة 400 جم", 45, null, "", "Gift box of dates filled with creamy sesame tahini"],
+  ["umsaeed", "", "001", "Dabbas dates 1 kg", "تمر الدباس 1 كجم", 40, 20, "", "Small golden-brown dates, 1 kg"],
+  ["umsaeed", "", "012", "Medjool dates 1 kg", "تمر المجهول 1 كجم", 45, 15, "", "Large soft dates, 1 kg"],
+  ["umsaeed", "", "032", "Medjool gift box", "علبة تمر مجهول", 45, 10, "all:10", "Gift box of large dates"],
+  ["umsaeed", "", "037", "Date syrup", "دبس التمر", 35, 15, "", "Sweet date syrup"],
+  ["luqaimat", "Luqaimat tray (40 pcs)", "142", "Luqaimat tray (40 pcs)", "صينية لقيمات (40 حبة)", 35, null, "all:10", "Golden dumplings with date syrup"],
+  ["luqaimat", "Balaleet tray", "143", "Balaleet tray", "صينية بلاليط", 40, null, "", "Sweet vermicelli with egg"],
+  ["luqaimat", "Chebab (20 pcs)", "144", "Chebab (20 pcs)", "جباب (20 حبة)", 45, null, "", "Traditional pancakes"],
+  ["luqaimat", "", "038", "Date maamoul", "معمول التمر", 40, 12, "", "Date-filled pastries, box"],
+  ["oudmirfa", "Bukhoor 100 g", "066", "Oud muattar (bukhoor) 100 g", "عود معطر (بخور) 100 جم", 90, null, "", "Perfumed wood chips"],
+  ["oudmirfa", "Oud oil 6 ml", "094", "Oud oil 6 ml", "دهن العود 6 مل", 105, null, "", "Concentrated fragrance oil"],
+  ["oudmirfa", "Gift box", "241", "Bukhoor and oud oil gift box", "صندوق هدايا البخور ودهن العود", 185, 5, "first10:15", "Bukhoor 50 g, oud oil 6 ml and a traditional mabkhara in a beige and gold gift box. For Eid, weddings and Ramadan"],
+  ["oudmirfa", "", "097", "Traditional mabkhara", "مبخرة تراثية", 95, 5, "", "Traditional incense burner"],
+  ["nahal", "Sidr honey 500 g", "171", "Sidr honey 500 g", "عسل السدر 500 جم", 100, null, "", "Honey from Sidr blossoms"],
+  ["nahal", "Samar honey 500 g", "172", "Samar honey 500 g", "عسل السمر 500 جم", 105, null, "", "Honey from Samar blossoms"],
+  ["nahal", "Camel milk 1 L", "187", "Camel milk 1 L", "حليب الإبل 1 لتر", 30, null, "", "Fresh camel milk, pickup only"],
+  ["nahal", "", "240", "Taste of Liwa box", "مذاق ليوا", 150, 5, "first10:15", "Dates, honey, syrup and coffee gift box"],
+  ["bintsadu", "Sadu cushion cover", "107", "Sadu cushion cover", "غطاء وسادة سدو", 75, null, "", "Cushion cover with Sadu-style weave"],
+  ["bintsadu", "Sadu tote bag", "108", "Sadu tote bag", "حقيبة سدو", 80, null, "", "Tote bag with Sadu-style weave"],
+  ["bintsadu", "Sadu bookmark set", "109", "Sadu bookmark set", "فواصل كتب سدو", 85, null, "all:10", "Bookmark set with Sadu-style weave"],
+  ["bintsadu", "", "127", "Makhrafah basket", "مخرافة", 55, 8, "", "Woven palm-leaf date basket"]
+];
+function upgradeV9() {
+  const disc = d => { if (!d) return null; const [k, n] = d.split(":"); return k === "all" ? { pct: +n, firstN: 0, used: 0 } : { pct: +n, firstN: +k.replace("first", ""), used: 0 }; };
+  CATALOGUE_V9.forEach(([bid, was, code, en, ar, price, qty, d, desc]) => {
+    const p = biz(bid); if (!p) return;
+    const f = { en, ar, price, desc: desc + " (AI photo)", discount: disc(d), photos: ["assets/products/DAY-" + code + ".jpg"] };
+    if (was) { const x = p.products.find(y => (y.en === was || y.en === en) && !(y.photos || []).length); if (x) { Object.assign(x, f); if (qty && !x.stock) x.stock = qty; } }
+    else if (!p.products.some(y => y.id === bid + "-day" + code || y.en === en)) p.products.push(Object.assign({ id: bid + "-day" + code, icon: cat(p.cat).icon, available: true, stock: qty }, f));
+  });
+  DB.ver = 9;
 }
 const fest = id => DB.festivals.find(f => f.id === id);
 const festState = f => { const n = NOW(); return n < new Date(f.start).getTime() ? "soon" : n > new Date(f.end).getTime() + DAY - 1 ? "ended" : "on"; };

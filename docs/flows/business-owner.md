@@ -2,7 +2,7 @@
 
 [All flows](README.md) · [Main README](../../README.md)
 
-**Account:** Join as Business owner (Register your home business). The shop shows to buyers after an admin approves it. Demo: umsaeed / Dates@2026, sadu / Sadu@2026.
+**Account:** Join as Business owner (Register your home business). The shop shows to buyers after an admin approves it. Demo: umsaeed / Dates@2026, sadu / Sadu@2026, luqaimat / Luqaimat@2026, oud / Oud@2026, honey / Honey@2026.
 
 ## Flow
 ![Business owner flow](business-owner-flow.png)
