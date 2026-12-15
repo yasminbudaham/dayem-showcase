@@ -1,5 +1,5 @@
 // Keeps Zabayen working offline after the first visit.
-const CACHE = "zabayen-v9";
+const CACHE = "zabayen-v10";
 const FILES = ["./", "index.html", "styles.css", "app.js", "config.js", "cloud.js", "icons.js", "data.js", "vendor/qrcode.js", "manifest.json", "assets/tab-v8-64.png", "assets/logo-full.png", "assets/logo-loader.webp", "assets/logo-header.webp", "assets/app-v8-192.png", "assets/tab-v8-192.png",
   "fonts/el-messiri-arabic-400-normal.woff2", "fonts/el-messiri-arabic-700-normal.woff2", "fonts/tajawal-arabic-400-normal.woff2", "fonts/tajawal-arabic-500-normal.woff2", "fonts/tajawal-arabic-700-normal.woff2"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });

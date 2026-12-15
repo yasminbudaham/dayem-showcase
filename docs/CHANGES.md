@@ -13,6 +13,14 @@ Newest first. Every version stays below, so the whole journey can be checked.
 | [Check-in 2](#check-in-2-10-dec--المرحلة-الثانية) | 10 Dec | First working prototype in English and Arabic |
 | [Check-in 1](#check-in-1-5-dec--المرحلة-الأولى) | 5 Dec | The idea, the place and the people |
 
+# Version 10 (15 Dec, evening) | النسخة 10
+
+| What changed | Why |
+|---|---|
+| **How it works page**: a new page in the menu with the main steps, a card for each type of user with their steps and the demo sign-in to try, and notes on free use, privacy and test data | So judges and new users understand Zabayen in one look |
+
+صفحة "كيف يعمل" جديدة في القائمة.
+
 # Version 9.3 (15 Dec, evening) | النسخة 9.3
 
 | What changed | Why |

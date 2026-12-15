@@ -724,3 +724,20 @@ html,body{overflow-x:clip}
 .thumbs .thumbx button{position:absolute;top:-6px;inset-inline-end:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#9a3b2e;color:#fff;font-size:12px;line-height:22px;padding:0;cursor:pointer}
 .confbox{display:grid;gap:8px;margin:12px 0 4px}
 .confbox .note{text-align:center;margin:0}
+
+.howhero{background:var(--c);color:#fff;border-radius:22px;padding:26px 22px;margin:14px 0;text-align:center}
+.howhero h1{margin:0 0 6px;font-size:30px}.howhero p{margin:0;opacity:.92;font-size:17px}
+.howflow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0 18px}
+.howbig{flex:1 1 150px;max-width:220px;background:#fff;border:1px solid #e6dccb;border-radius:18px;padding:16px 12px;text-align:center;position:relative}
+.hownum{position:absolute;top:-10px;inset-inline-start:-6px;width:28px;height:28px;border-radius:50%;background:#2e7d32;color:#fff;font-weight:bold;display:grid;place-items:center}
+.howemo{font-size:38px}.howbig b{display:block;margin:6px 0 4px;font-size:17px}.howbig p{margin:0;font-size:14px;color:#6b5d50}
+.howarrow{align-self:center;font-size:24px;color:#b29a78}
+.howh2{margin:22px 0 10px}
+.howroles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.howrole{background:#fff;border:1px solid #e6dccb;border-top:6px solid var(--c);border-radius:18px;padding:14px}
+.howrole header{display:flex;gap:10px;align-items:center}.howrole header span{font-size:32px}.howrole header small{display:block;color:#6b5d50}
+.howrole ol{margin:10px 0;padding-inline-start:22px}.howrole li{margin:7px 0}.howrole li b{display:block}.howrole li span{font-size:14px;color:#6b5d50}
+.howtry{background:#faf6ef;border-radius:10px;padding:7px 10px;font-size:14px}.howtry code{font-weight:bold}
+.howfoot{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+.howfoot div{background:#fff;border:1px dashed #d8c8ad;border-radius:16px;padding:12px}.howfoot span{font-size:24px}.howfoot b{display:block}.howfoot p{margin:4px 0 0;font-size:14px;color:#6b5d50}
+@media (max-width:640px){.howarrow{display:none}.howbig{flex-basis:44%}}

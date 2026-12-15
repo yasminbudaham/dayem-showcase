@@ -269,7 +269,7 @@ const ROLES = {
 };
 function nav(active) {
   const r = role();
-  const items = !r ? [["home", "home", "Home", "الرئيسية"], ["businesses", "store", "Businesses", "المشاريع"], ["festivals", "calendar", "Festivals", "المهرجانات"], ["order", "search", "Track order", "تتبع الطلب"], ["login", "login", "Sign in", "الدخول"]]
+  const items = !r ? [["home", "home", "Home", "الرئيسية"], ["how", "info", "How it works", "كيف يعمل"], ["businesses", "store", "Businesses", "المشاريع"], ["festivals", "calendar", "Festivals", "المهرجانات"], ["order", "search", "Track order", "تتبع الطلب"], ["login", "login", "Sign in", "الدخول"]]
     : r === "buyer" ? [["home", "home", "Home", "الرئيسية"], ["festivals", "calendar", "Festivals", "المهرجانات"], ["saved", "heart", "My favourites", "مفضلتي"], ["myorders", "receipt", "My orders", "طلباتي"], ["profile", "user", "Profile", "حسابي"]]
     : r === "admin" ? [["admin", "control", "Control room", "غرفة التحكم"], ["festivals", "calendar", "Festivals", "المهرجانات"], ["site", "home", "Site", "الموقع"], ["profile", "user", "Profile", "حسابي"]]
     : r === "support" ? [["admin", "control", "Control room", "غرفة التحكم"], ["festivals", "calendar", "Festivals", "المهرجانات"], ["profile", "user", "Profile", "حسابي"]]
@@ -1764,3 +1764,23 @@ VIEWS.privacy = function () {
 };
 
 render();
+
+/* ---------- How it works page (Version 10) ---------- */
+function howPage(H) {
+  return `<section class="howhero" style="--c:${H.color}"><h1>${t(H.title[0], H.title[1])}</h1><p>${t(H.sub[0], H.sub[1])}</p></section>
+  <div class="howflow">${H.big.map((s, i) => `<div class="howbig"><span class="hownum">${i + 1}</span><div class="howemo">${s[0]}</div><b>${t(s[1], s[2])}</b><p>${t(s[3], s[4])}</p></div>${i < H.big.length - 1 ? `<span class="howarrow">${S.lang === "ar" ? "←" : "→"}</span>` : ""}`).join("")}</div>
+  <h2 class="howh2">${t("Step by step, for each person", "خطوة بخطوة، لكل شخص")}</h2>
+  <div class="howroles">${H.roles.map(r => `<article class="howrole" style="--c:${r.color}"><header><span>${r.emo}</span><div><b>${t(r.en, r.ar)}</b><small>${t(r.whoEn, r.whoAr)}</small></div></header>
+    <ol>${r.steps.map(s => `<li><b>${t(s[0], s[1])}</b><span>${t(s[2], s[3])}</span></li>`).join("")}</ol>
+    ${r.login ? `<div class="howtry">${t("Try it", "جرّبه")}: <code>${r.login}</code></div>` : `<div class="howtry">${t("No account needed", "بدون حساب")}</div>`}</article>`).join("")}</div>
+  <div class="howfoot">${H.foot.map(f => `<div><span>${f[0]}</span><b>${t(f[1], f[2])}</b><p>${t(f[3], f[4])}</p></div>`).join("")}</div>`;
+}
+
+VIEWS.how = function () { return howPage({ color: "#6B3E26",
+  title: ["How Zabayen works", "كيف يعمل زباين"], sub: ["Meet a home business at a festival, keep it all year.", "تعرّف على مشروع منزلي في المهرجان، وخلّه معك طول السنة."],
+  big: [["🎪", "Meet at the festival", "في المهرجان", "The stall has a Zabayen QR card.", "البسطة فيها بطاقة QR من زباين."], ["📱", "Scan the card", "امسح البطاقة", "The shop opens. No app needed.", "يفتح المتجر. بدون تطبيق."], ["❤️", "Save the business", "احفظ المشروع", "Find it again any time.", "تلقاه متى ما تبي."], ["🛍️", "Order all year", "اطلب طول السنة", "Pickup or delivery, track with ZB-.", "استلام أو توصيل، وتابع برقم ZB-."]],
+  roles: [
+   { emo: "🛍️", color: "#2e7d32", en: "Buyer", ar: "المشتري", whoEn: "Anyone, no account needed", whoAr: "أي أحد، بدون حساب", steps: [["Open a shop", "افتح متجر", "Scan the QR card or pick from Businesses.", "امسح البطاقة أو اختر من المشاريع."], ["Add to the cart", "أضف للسلة", "See the price before and after discount.", "شوف السعر قبل وبعد الخصم."], ["Order", "اطلب", "Pickup or delivery; send it on WhatsApp too.", "استلام أو توصيل، وأرسله على واتساب بعد."], ["Track", "تابع", "Type only the number after ZB-.", "اكتب الرقم بعد ZB- فقط."]] },
+   { emo: "🧺", color: "#6B3E26", en: "Home business owner", ar: "صاحب المشروع المنزلي", whoEn: "Registers free, shop shows after approval", whoAr: "يسجّل مجاناً، ويظهر المتجر بعد الموافقة", login: "umsaeed / Dates@2026", steps: [["Register", "سجّل", "Get your QR card straight away.", "تطلع لك بطاقة QR فوراً."], ["Add products", "أضف منتجاتك", "Photos, price, stock and discounts.", "صور وسعر وكمية وخصومات."], ["Confirm orders", "أكّد الطلبات", "Confirm, Ready, Delivered; tell the buyer.", "تأكيد، جاهز، تم التسليم، وبلّغ المشتري."], ["Keep customers", "حافظ على زبائنك", "Customers, gifts and reports.", "الزبائن والهدايا والتقارير."]] },
+   { emo: "🎪", color: "#b7791f", en: "Festival organiser", ar: "منظم المهرجان", whoEn: "Adds festivals and accepts stalls", whoAr: "يضيف المهرجانات ويقبل البسطات", login: "organiser / Fest@2026", steps: [["Add a festival", "أضف مهرجان", "Dates, place and rules.", "التواريخ والمكان والشروط."], ["Accept businesses", "اقبل المشاريع", "Home businesses ask to join.", "المشاريع المنزلية تطلب الانضمام."], ["Share the list", "شارك القائمة", "Visitors see who is there.", "الزوار يشوفون منو موجود."], ["After the festival", "بعد المهرجان", "Buyers keep ordering.", "المشترون يكملون الطلب."]] }],
+  foot: [["🆓", "Free for testing", "مجاني للتجربة", "The first businesses and buyers join free.", "أول المشاريع والمشترين ينضمون مجاناً."], ["🔒", "Private", "خصوصية", "Buyers share only what an order needs.", "المشتري يعطي فقط ما يحتاجه الطلب."], ["🧪", "Test data", "بيانات تجريبية", "Example businesses; product photos are AI concept pictures.", "مشاريع تجريبية، وصور المنتجات توضيحية بالذكاء الاصطناعي."]] }); };
