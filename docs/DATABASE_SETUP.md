@@ -1,6 +1,6 @@
 # Shared database setup | ربط قاعدة البيانات المشتركة
 
-From Version 7, Zabayen can share its data between phones and laptops through **Supabase** (a free online database). Until it is switched on, Zabayen works as before: everything is saved only in the browser of each device.
+**On since 15 Dec 2026 (Version 9):** Zabayen shares its data between phones and laptops through **Supabase** (a free online database). These are the steps that were followed, kept so anyone can set it up again. If the shared database is switched off, Zabayen still works, saving only in the browser of each device.
 
 > **Prototype limit (said openly):** in this first version anyone who has the app link can read and write the test data, because the table is open to the public key. Use **fake details only** while testing (fake names and mobiles). Phase 2 moves to Supabase sign-in, so each person sees only their own data.
 
@@ -11,13 +11,8 @@ From Version 7, Zabayen can share its data between phones and laptops through **
 
 How it works: each record (one order, one report, one account) is one row in a table called `items`. A small file, `cloud.js`, sends changes about one second after you save, and checks for changes from other devices every 20 seconds and whenever you come back to the tab. A small label at the bottom of the screen shows **Shared database on** when it works.
 
-## Step 1: rename the project in Supabase
-1. Open https://supabase.com/dashboard and sign in.
-2. Open the project that is still called **dayem**.
-3. Left menu: **Project Settings** (gear icon) > **General**.
-4. In **Project name** write **zabayen** and press **Save**.
-
-The Project URL does **not** change when you rename. Do the same for the other project (naqaa to dirtna) when you set up Dirtna.
+## Step 1: the Supabase project (done)
+Zabayen uses the Supabase project that was first made as **naqaa** on 5 Dec, before the rename. To give it the new name: open https://supabase.com/dashboard, open that project, then **Project Settings** (gear icon) > **General** > **Project name**, write **zabayen** and press **Save**. The Project URL does **not** change when you rename.
 
 ## Step 2: create the table (copy and paste once)
 1. In the **zabayen** project, left menu: **SQL Editor** > **New query**.
