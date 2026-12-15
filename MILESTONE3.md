@@ -17,19 +17,22 @@ Tatweer Hackathon Edition 2 · Track 2: Community · Team Nakhla (Yasmin Budaham
 - Admins approve businesses after checking the licence, and manage people and access. English and Arabic on phone, tablet and laptop.
 
 ## Simulation note
-The businesses in the demo are test examples. Testers used fake names and details. The festivals are real (real names and dates, with sources) but not registered with Zabayen; one made-up test event shows the organiser flow. Areas are real Al Dhafra places. Data is saved in the browser of each device; the shared database is the next step.
+The businesses in the demo are test examples. Testers used fake names and details. The festivals are real (real names and dates, with sources) but not registered with Zabayen; one made-up test event shows the organiser flow. Areas are real Al Dhafra places. Since 15 Dec all data is saved in a shared online database (Supabase), so an order placed on one phone reaches the owner on other devices. Product photos in the example shops are AI concept pictures.
 
 ## Who tested it
 Real people outside the team used the working core themselves. Roles only, no names, shared with their consent. Full log: [docs/evidence-log.csv](docs/evidence-log.csv).
 
-| Tester | Role | Date | How (in person, video call, live link) | What they did | What happened | What they said |
+| Tester | Role | Date | How | What they did | What happened | What they said |
 |---|---|---|---|---|---|---|
-| Tester A | *(e.g. university student)* | | | As a buyer: scanned a card, ordered, tracked the order | | |
-| Tester B | *(e.g. home business owner)* | | | As a business owner: added a product, confirmed and delivered an order | | |
-| Tester C *(optional)* | | | | | | |
+| A | Buyer, no account (friend) | 15 Dec | Remotely, live link | Opened a test shop as a visitor, ordered a product with fake contact details, got ZB-1061 | The order reached the shared database and the owner's side | Liked that ordering is fast: it asks only for contact details, not every detail of the address |
+| B | Home business owner (friend) | 15 Dec | Remotely, live link | Registered a test home business (Liwa Golden Dates) and added 1 product without photos; also tried the buyer side | The registration reached the admin and waits for approval | Liked the idea; the buyer side is perfect and quick. Noticed no visible rules for password strength or username length, and the business sign-up form feels a little long for the fast style. Signing in with an account that does not exist seemed to do nothing (the message is only a short pop-up at the top) |
+
+Both testers used fake details and agreed that their words can be used without their names or numbers.
 
 ## What we learned
-- *(one line per thing you learned from the testers)*
+- A short checkout that asks only for contact details is what a festival buyer wants, so we keep it.
+- Business owners want sign-up to be as quick as buying, and want to see the username and password rules before they type.
 
 ## What we changed because of testing
-- *(one line per change, with the date)*
+- No change needed: tester A confirmed the short checkout works as planned (contact details only, address only for delivery).
+- Planned from tester B: show the username and password rules on the sign-up form, require a stronger password, make the business sign-up shorter (only name, area and WhatsApp first; the rest later), and show sign-in errors on the form itself, not only as a short pop-up.
