@@ -107,7 +107,7 @@ Every real contact is logged with its date in [docs/evidence-log.csv](docs/evide
 | Demo video (1 minute) | [docs/Zabayen_Demo_Video.mp4](docs/Zabayen_Demo_Video.mp4) |
 | How-to videos: buyer, business owner, admin, festival organiser | [docs/videos/](docs/videos/) |
 | Proposal (updated 16 Dec) | [PDF](docs/Zabayen_Proposal_Updated.pdf) · [Word](docs/Zabayen_Proposal_Updated.docx) |
-| Pitch deck | Coming with the final submission on 19 Dec |
+| Pitch deck (8 slides) | [docs/Zabayen_Pitch_Deck.pdf](docs/Zabayen_Pitch_Deck.pdf) |
 | Demo accounts and walkthrough | [docs/TRY_THE_DEMO.md](docs/TRY_THE_DEMO.md) |
 | Guide for the judges | [docs/Zabayen_Guide_for_Judges.docx](docs/Zabayen_Guide_for_Judges.docx) |
 | What changed (each version) | [docs/CHANGES.md](docs/CHANGES.md) |

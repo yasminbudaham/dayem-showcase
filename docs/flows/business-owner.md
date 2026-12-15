@@ -18,6 +18,7 @@
 - QR cards, the festivals they are in now, next and were in (Festivals and events tab), who can manage
 
 ## What they can do
+- **Register in 2 short steps (Version 11):** step 1 the account (rules turn green), step 2 only the business name, category and WhatsApp; the rest is optional
 - Confirm an order, mark ready or on the way, mark delivered
 - Add products with up to 5 photos and discounts; switch a product out of stock and back
 - Edit shop details and social media links

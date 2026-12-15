@@ -1,10 +1,10 @@
 # Zabayen privacy | خصوصية زباين
 
-Last updated: 13 Dec 2026. Zabayen is a prototype for Tatweer Hackathon Edition 2.
+Last updated: 16 Dec 2026. Zabayen is a prototype for Tatweer Hackathon Edition 2.
 
 ## In short
 - Buyers can browse and order **without an account**.
-- Today everything is saved **only in the browser of the device you use**. Nothing is sent to a server yet.
+- Since 15 Dec 2026 the test data is saved in a **shared online database (Supabase)**, so it reaches other phones within seconds. While this is a prototype, the test data can be read by anyone with the app link, so **use fake names and mobiles only**.
 - Your details go **only to the business you order from**.
 - Buyers can **delete their account and details** any time (Profile, then Delete my account and data).
 
@@ -23,18 +23,20 @@ Last updated: 13 Dec 2026. Zabayen is a prototype for Tatweer Hackathon Edition 
 | Business details, licence number, bank details | Business owners | To show the shop, check the Tajer licence, and make the payment QR card | Licence and bank details: the owner and Zabayen admins only |
 | Festival details (organisers) and join requests (business owners) | When an organiser adds a festival, or a business asks to join one | So visitors know where and when, and the organiser can plan the stalls | Festival details: everyone. A join request (what the business sells, what it needs, note): that organiser, the business and Zabayen admins |
 
+The Dhafra Khatm book (Version 11) is made from your own saves and orders; only you see it.
+
 Zabayen does not use cookies for ads, and does not sell or share data.
 
 ## How long it is kept
 - Prototype: until you delete it, or the browser data is cleared.
-- With the shared database (planned): order details are kept as long as the business needs them for its records; buyers can delete their account any time, and old orders then keep only items and totals.
+- With the shared database (on since 15 Dec): order details are kept as long as the business needs them for its records; buyers can delete their account any time, and old orders then keep only items and totals.
 
 ## Delete your data
 - **Buyer account:** Profile, then **Delete my account and data**. Your account and saved businesses are deleted, and your past orders keep only the items and totals, without your name, mobile or address.
 - **Order without an account, business or team accounts:** email Yasmin Budaham, the team lead (the address will be added here before any real data is collected) with your order number or username. Please don't put personal details in a public GitHub issue.
 
-## When the shared database is switched on
-From Version 7 the app is ready for it ([DATABASE_SETUP.md](DATABASE_SETUP.md)). While it is a prototype the test table can be read by anyone who has the app link, so **testers use fake names and mobiles only** and no real personal data is entered. Before any real data, Zabayen will use Supabase sign-in, in the region closest to the UAE, with rules so each person sees only what is listed above (see [DATABASE_PLAN.md](DATABASE_PLAN.md)). This page will be updated before any real data is collected.
+## The shared database (on since 15 Dec 2026)
+The app uses it since Version 9 ([DATABASE_SETUP.md](DATABASE_SETUP.md)). While it is a prototype the test table can be read by anyone who has the app link, so **testers use fake names and mobiles only** and no real personal data is entered. Before any real data, Zabayen will use Supabase sign-in, in the region closest to the UAE, with rules so each person sees only what is listed above (see [DATABASE_PLAN.md](DATABASE_PLAN.md)). This page will be updated before any real data is collected.
 
 ## Contact
 - Questions about the project: open an issue on this GitHub repository.
@@ -47,10 +49,10 @@ This page is a plain-language summary for a prototype, not legal advice.
 <div dir="rtl">
 
 ## بالعربي
-آخر تحديث: 12 ديسمبر 2026. زباين نموذج أولي لهاكاثون تطوير، النسخة الثانية.
+آخر تحديث: 16 ديسمبر 2026. زباين نموذج أولي لهاكاثون تطوير، النسخة الثانية.
 
 - يمكن الطلب **بدون حساب**.
-- حالياً تُحفظ البيانات **في متصفح جهازك فقط** ولا تُرسل لأي خادم.
+- منذ 15 ديسمبر 2026 تُحفظ بيانات التجربة في **قاعدة بيانات مشتركة على الإنترنت (Supabase)** حتى تصل للأجهزة الأخرى خلال ثوانٍ. وبما أنه نموذج أولي، يمكن لأي شخص لديه رابط التطبيق قراءة بيانات التجربة، لذلك **استخدم أسماء وأرقام وهمية فقط**.
 - بياناتك تذهب **فقط للمشروع الذي تطلب منه**.
 - يمكن للمشتري **حذف حسابه وبياناته** في أي وقت (ملفي ثم حذف حسابي وبياناتي).
 

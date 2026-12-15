@@ -19,6 +19,8 @@
 - Profile with photo, saved delivery address and optional birthday
 
 ## What they can do
+- **Password rules (Version 11):** shown in green while typing; errors show on the form
+- **Dhafra Khatm book (Version 11):** a stamp for each business met at a stall or ordered from; goals at 3, 5 and 8 stamps; Order again in one tap
 - Save a shop, a product or a festival with the heart
 - Cancel before the business confirms; ask to return within 14 days
 - Order again in one tap

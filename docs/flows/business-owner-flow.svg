@@ -1,72 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1260" viewBox="0 0 900 1260" font-family="Times New Roman">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1050" viewBox="0 0 900 1050" font-family="Times New Roman">
 <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3e3e3"/></linearGradient>
 <filter id="sh" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="2" dy="2" stdDeviation="1.5" flood-color="#000" flood-opacity="0.22"/></filter>
 <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,1 L10,5 L0,9 Z" fill="#3a3a3a"/></marker></defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
-<text x="450.0" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#1a1a1a">Zabayen - Min Al Dhafra | زباين - من الظفرة · Business owner</text>
-<text x="450.0" y="56" text-anchor="middle" font-size="14" fill="#555">Track 2 Community - orders, products, festivals and customers · Version 7</text>
-<polyline points="400.0,118.0 400.0,150.0" fill="none" stroke="#3a3a3a" stroke-width="1.3"  marker-end="url(#ah)"/>
-<polyline points="400.0,208.0 400.0,246.0" fill="none" stroke="#3a3a3a" stroke-width="1.3"  marker-end="url(#ah)"/>
-<polyline points="400.0,332.0 400.0,370.0" fill="none" stroke="#3a3a3a" stroke-width="1.3"  marker-end="url(#ah)"/>
-<polyline points="500.0,289.0 630.0,289.0" fill="none" stroke="#3a3a3a" stroke-width="1.3"  marker-end="url(#ah)"/>
-<polyline points="400.0,428.0 400.0,466.0" fill="none" stroke="#3a3a3a" stroke-width="1.3"  marker-end="url(#ah)"/>
-<polyline points="400.0,524.0 400.0,562.0" fill="none" stroke="#3a3a3a" stroke-width="1.3"  marker-end="url(#ah)"/>
-<polyline points="400.0,620.0 400.0,658.0" fill="none" stroke="#3a3a3a" stroke-width="1.3"  marker-end="url(#ah)"/>
-<polyline points="530.0,591.0 630.0,591.0" fill="none" stroke="#3a3a3a" stroke-width="1.3"  marker-end="url(#ah)"/>
-<polyline points="400.0,716.0 400.0,754.0" fill="none" stroke="#3a3a3a" stroke-width="1.3"  marker-end="url(#ah)"/>
-<polyline points="400.0,840.0 400.0,878.0" fill="none" stroke="#3a3a3a" stroke-width="1.3"  marker-end="url(#ah)"/>
-<polyline points="500.0,797.0 630.0,797.0" fill="none" stroke="#3a3a3a" stroke-width="1.3"  marker-end="url(#ah)"/>
-<polyline points="400.0,936.0 400.0,974.0" fill="none" stroke="#3a3a3a" stroke-width="1.3"  marker-end="url(#ah)"/>
-<polyline points="400.0,1032.0 400.0,1070.0" fill="none" stroke="#3a3a3a" stroke-width="1.3"  marker-end="url(#ah)"/>
-<polyline points="400.0,1128.0 400.0,1166.0" fill="none" stroke="#3a3a3a" stroke-width="1.3"  marker-end="url(#ah)"/>
-<rect x="410.75" y="337" width="38.5" height="22" fill="#f4f4f4" stroke="#bdbdbd" stroke-width="0.8"/><text x="430" y="352.5" text-anchor="middle" font-size="12.5" fill="#222">YES</text>
-<rect x="549.5" y="262.0" width="31.0" height="22" fill="#f4f4f4" stroke="#bdbdbd" stroke-width="0.8"/><text x="565.0" y="277.5" text-anchor="middle" font-size="12.5" fill="#222">NO</text>
-<rect x="564.5" y="564.0" width="31.0" height="22" fill="#f4f4f4" stroke="#bdbdbd" stroke-width="0.8"/><text x="580.0" y="579.5" text-anchor="middle" font-size="12.5" fill="#222">or</text>
-<rect x="410.75" y="845" width="38.5" height="22" fill="#f4f4f4" stroke="#bdbdbd" stroke-width="0.8"/><text x="430" y="860.5" text-anchor="middle" font-size="12.5" fill="#222">YES</text>
-<rect x="549.5" y="770.0" width="31.0" height="22" fill="#f4f4f4" stroke="#bdbdbd" stroke-width="0.8"/><text x="565.0" y="785.5" text-anchor="middle" font-size="12.5" fill="#222">NO</text>
-<rect x="270.0" y="78" width="260" height="40" fill="url(#g)" stroke="#7a7a7a" filter="url(#sh)"/>
-<rect x="270.0" y="78" width="260" height="40" fill="none" stroke="#5a5a5a" stroke-width="1.6"/>
-<text x="400" y="103.6" text-anchor="middle" font-size="16" fill="#1a1a1a" font-weight="bold">Business owner</text>
-<rect x="270.0" y="150" width="260" height="58" fill="url(#g)" stroke="#7a7a7a" filter="url(#sh)"/>
-<text x="400" y="175.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">Register your home business:</text>
-<text x="400" y="192.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">QR cards made at once</text>
-<polygon points="400,246 500.0,289.0 400,332 300.0,289.0" fill="url(#g)" stroke="#7a7a7a" filter="url(#sh)"/>
-<text x="400" y="285.4" text-anchor="middle" font-size="12.5" fill="#1a1a1a">Shop approved</text>
-<text x="400" y="301.4" text-anchor="middle" font-size="12.5" fill="#1a1a1a">(licence checked)?</text>
-<rect x="270.0" y="370" width="260" height="58" fill="url(#g)" stroke="#7a7a7a" filter="url(#sh)"/>
-<text x="400" y="395.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">Products: photos, price, stock,</text>
-<text x="400" y="412.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">discount for the first buyers</text>
-<rect x="270.0" y="466" width="260" height="58" fill="url(#g)" stroke="#7a7a7a" filter="url(#sh)"/>
-<text x="400" y="491.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">QR cards: shop card, payment</text>
-<text x="400" y="508.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">card; print or QR codes only</text>
-<rect x="270.0" y="562" width="260" height="58" fill="url(#g)" stroke="#7a7a7a" filter="url(#sh)"/>
-<text x="400" y="587.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">New order: Confirm, Ready /</text>
-<text x="400" y="604.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">on the way, Delivered</text>
-<rect x="270.0" y="658" width="260" height="58" fill="url(#g)" stroke="#7a7a7a" filter="url(#sh)"/>
-<text x="400" y="683.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">Festivals, Join: Join a market</text>
-<text x="400" y="700.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">as my business</text>
-<polygon points="400,754 500.0,797.0 400,840 300.0,797.0" fill="url(#g)" stroke="#7a7a7a" filter="url(#sh)"/>
-<text x="400" y="793.4" text-anchor="middle" font-size="12.5" fill="#1a1a1a">Organiser</text>
-<text x="400" y="809.4" text-anchor="middle" font-size="12.5" fill="#1a1a1a">accepts?</text>
-<rect x="270.0" y="878" width="260" height="58" fill="url(#g)" stroke="#7a7a7a" filter="url(#sh)"/>
-<text x="400" y="903.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">Shop shows Find us at; tab</text>
-<text x="400" y="920.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">Festivals and events lists them</text>
-<rect x="270.0" y="974" width="260" height="58" fill="url(#g)" stroke="#7a7a7a" filter="url(#sh)"/>
-<text x="400" y="999.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">Customers: repeat buyers,</text>
-<text x="400" y="1016.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">gift tracker table</text>
-<rect x="270.0" y="1070" width="260" height="58" fill="url(#g)" stroke="#7a7a7a" filter="url(#sh)"/>
-<text x="400" y="1095.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">Reports: Excel and PDF;</text>
-<text x="400" y="1112.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">Who can manage</text>
-<rect x="270.0" y="1166" width="260" height="46" fill="url(#g)" stroke="#7a7a7a" filter="url(#sh)"/>
-<line x1="279.0" y1="1166" x2="279.0" y2="1212" stroke="#7a7a7a"/><line x1="521.0" y1="1166" x2="521.0" y2="1212" stroke="#7a7a7a"/>
-<text x="400" y="1194.2" text-anchor="middle" font-size="15" fill="#00a651">End transaction</text>
-<rect x="630.0" y="260.0" width="200" height="58" fill="url(#g)" stroke="#7a7a7a" filter="url(#sh)"/>
-<text x="730" y="285.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">Waiting: shop hidden,</text>
-<text x="730" y="302.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">keep adding products</text>
-<rect x="630.0" y="562.0" width="200" height="58" fill="url(#g)" stroke="#7a7a7a" filter="url(#sh)"/>
-<text x="730" y="587.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">Cancel with a reason;</text>
-<text x="730" y="604.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">accept or refuse returns</text>
-<rect x="630.0" y="768.0" width="200" height="58" fill="url(#g)" stroke="#7a7a7a" filter="url(#sh)"/>
-<text x="730" y="793.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">Declined: try</text>
-<text x="730" y="810.2" text-anchor="middle" font-size="13.5" fill="#1a1a1a">another market</text>
-</svg>
+<text x="450.0" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#1a1a1a">Zabayen | زباين - Min Al Dhafra · Business owner</text>
+<text x="450.0" y="56" text-anchor="middle" font-size="14" fill="#555">Track 2 Community - home or family business · Version 11</text><polyline points="400,138 400,176" fill="none" stroke="#3a3a3a" stroke-width="1.3" marker-end="url(#ah)"/><rect x="250.0" y="80" width="300" height="58" fill="url(#g)" stroke="#555" stroke-width="2" filter="url(#sh)"/><text x="400" y="114.0" text-anchor="middle" font-size="17" fill="#222" font-weight="bold">Home business owner</text><polyline points="400,236 400,274" fill="none" stroke="#3a3a3a" stroke-width="1.3" marker-end="url(#ah)"/><rect x="250.0" y="176" width="300" height="60" fill="url(#g)" stroke="#777" stroke-width="1" filter="url(#sh)"/><rect x="506.0" y="167" width="44" height="18" rx="9" fill="#2e8b57"/><text x="528.0" y="180" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">NEW</text><text x="400" y="202.0" text-anchor="middle" font-size="15" fill="#222">Step 1: your account (rules turn</text><text x="400" y="220.0" text-anchor="middle" font-size="15" fill="#222">green as you type)</text><polyline points="400,370 400,408" fill="none" stroke="#3a3a3a" stroke-width="1.3" marker-end="url(#ah)"/><rect x="412" y="376" width="36" height="20" fill="#fff" stroke="#ccc"/><text x="430" y="391" text-anchor="middle" font-size="12">YES</text><polygon points="400,274 515,322.0 400,370 285,322.0" fill="url(#g)" stroke="#777" filter="url(#sh)"/><text x="400" y="318.0" text-anchor="middle" font-size="13" fill="#222">Rules all green and</text><text x="400" y="336.0" text-anchor="middle" font-size="13" fill="#222">username free?</text><polyline points="515,322.0 630,322.0" fill="none" stroke="#3a3a3a" stroke-width="1.3" marker-end="url(#ah)"/><rect x="556.5" y="294.0" width="32" height="20" fill="#fff" stroke="#ccc"/><text x="572.5" y="309.0" text-anchor="middle" font-size="12">NO</text><rect x="630" y="293.0" width="230" height="58" fill="url(#g)" stroke="#777" filter="url(#sh)"/><text x="745.0" y="318.0" text-anchor="middle" font-size="14" fill="#222">Red box on the form explains</text><text x="745.0" y="336.0" text-anchor="middle" font-size="14" fill="#222">what to fix</text><polyline points="860,322.0 880,322.0 880,206.0 550.0,206.0" fill="none" stroke="#3a3a3a" stroke-width="1.3" marker-end="url(#ah)"/><polyline points="400,486 400,524" fill="none" stroke="#3a3a3a" stroke-width="1.3" marker-end="url(#ah)"/><rect x="250.0" y="408" width="300" height="78" fill="url(#g)" stroke="#777" stroke-width="1" filter="url(#sh)"/><rect x="506.0" y="399" width="44" height="18" rx="9" fill="#2e8b57"/><text x="528.0" y="412" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">NEW</text><text x="400" y="434.0" text-anchor="middle" font-size="15" fill="#222">Step 2: business name, category</text><text x="400" y="452.0" text-anchor="middle" font-size="15" fill="#222">and WhatsApp (more details</text><text x="400" y="470.0" text-anchor="middle" font-size="15" fill="#222">optional)</text><polyline points="400,602 400,640" fill="none" stroke="#3a3a3a" stroke-width="1.3" marker-end="url(#ah)"/><rect x="250.0" y="524" width="300" height="78" fill="url(#g)" stroke="#777" stroke-width="1" filter="url(#sh)"/><text x="400" y="550.0" text-anchor="middle" font-size="15" fill="#222">QR card made straight away; shop</text><text x="400" y="568.0" text-anchor="middle" font-size="15" fill="#222">shows after the admin checks the</text><text x="400" y="586.0" text-anchor="middle" font-size="15" fill="#222">licence</text><polyline points="400,700 400,738" fill="none" stroke="#3a3a3a" stroke-width="1.3" marker-end="url(#ah)"/><rect x="250.0" y="640" width="300" height="60" fill="url(#g)" stroke="#777" stroke-width="1" filter="url(#sh)"/><text x="400" y="666.0" text-anchor="middle" font-size="15" fill="#222">Add products with up to 5 photos,</text><text x="400" y="684.0" text-anchor="middle" font-size="15" fill="#222">stock and discounts</text><polyline points="400,798 400,836" fill="none" stroke="#3a3a3a" stroke-width="1.3" marker-end="url(#ah)"/><rect x="250.0" y="738" width="300" height="60" fill="url(#g)" stroke="#777" stroke-width="1" filter="url(#sh)"/><text x="400" y="764.0" text-anchor="middle" font-size="15" fill="#222">Orders: Confirm, Ready, Delivered;</text><text x="400" y="782.0" text-anchor="middle" font-size="15" fill="#222">tell the buyer on WhatsApp</text><polyline points="400,896 400,934" fill="none" stroke="#3a3a3a" stroke-width="1.3" marker-end="url(#ah)"/><rect x="250.0" y="836" width="300" height="60" fill="url(#g)" stroke="#777" stroke-width="1" filter="url(#sh)"/><text x="400" y="862.0" text-anchor="middle" font-size="15" fill="#222">Customers, gift tracker, reports</text><text x="400" y="880.0" text-anchor="middle" font-size="15" fill="#222">(Excel, PDF), festivals</text><rect x="250.0" y="934" width="300" height="58" fill="url(#g)" stroke="#777" stroke-width="1" filter="url(#sh)"/><line x1="260.0" y1="934" x2="260.0" y2="992" stroke="#777"/><line x1="540.0" y1="934" x2="540.0" y2="992" stroke="#777"/><text x="400" y="968.0" text-anchor="middle" font-size="15" fill="#0a8f4a">End transaction</text></svg>

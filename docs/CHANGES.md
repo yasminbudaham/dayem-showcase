@@ -4,6 +4,7 @@ Newest first. Every version stays below, so the whole journey can be checked.
 
 | Version | Date | In short |
 |---|---|---|
+| [Version 12](#version-12-16-dec--النسخة-12) | 16 Dec | Pitch deck, new how-to videos, updated flow charts, privacy and technical pages |
 | [Version 11](#version-11-16-dec--النسخة-11) | 16 Dec | Sign-in errors and rules on the form, 2-step business sign-up, Dhafra Khatm book, phone view for laptops |
 | [Version 7](#version-7-14-dec-night--النسخة-7) | 14 Dec, night | Track pop-up (ZB- fixed), order details, join by account, admin Site settings, support role, gift table, shared database ready, new videos and flow charts |
 | [Version 6](#version-6-14-dec--النسخة-6) | 14 Dec | Real festivals and dates, cart and side checkout, stock, My favourites, cancels and returns, gift tracker, Excel and PDF reports, admin adds access or a market |
@@ -13,6 +14,17 @@ Newest first. Every version stays below, so the whole journey can be checked.
 | [11 Dec](#11-dec-update--تحديث-11-ديسمبر) | 11 Dec | Showcase README, souq survey app, gifts category and guest sellers, proposal, flowchart |
 | [Check-in 2](#check-in-2-10-dec--المرحلة-الثانية) | 10 Dec | First working prototype in English and Arabic |
 | [Check-in 1](#check-in-1-5-dec--المرحلة-الأولى) | 5 Dec | The idea, the place and the people |
+
+# Version 12 (16 Dec) | النسخة 12
+
+| What changed | Why |
+|---|---|
+| **Pitch deck** (8 slides): [docs/Zabayen_Pitch_Deck.pdf](Zabayen_Pitch_Deck.pdf) | Needed for the final submission and the finals |
+| **How-to videos** for the buyer (Khatm book) and the business owner (2-step sign-up) remade | To show Version 11 |
+| **Flow charts** for the registered buyer and business owner updated | Same reason |
+| **PRIVACY, TECHNICAL and DATABASE_PLAN** now say the shared database is on since 15 Dec | They still said "only on this device" or "next" |
+
+العرض التقديمي، وفيديوهات الشرح الجديدة، ومخططات الخطوات، وتحديث صفحات الخصوصية والتقنية.
 
 # Version 11 (16 Dec) | النسخة 11
 
