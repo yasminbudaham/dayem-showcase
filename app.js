@@ -230,7 +230,7 @@ const fdate = d => new Date(d).toLocaleDateString(S.lang === "ar" ? "ar-AE" : "e
 const ftime = d => new Date(d).toLocaleString(S.lang === "ar" ? "ar-AE" : "en-GB", { weekday: "short", hour: "2-digit", minute: "2-digit" });
 function toast(title, body) {
   const d = document.createElement("div"); d.className = "toast";
-  d.innerHTML = `<img src="assets/tab-v7-64.png" alt=""><div><b>${esc(title)}</b><span>${esc(body || "")}</span></div>`;
+  d.innerHTML = `<img src="assets/tab-v8-64.png" alt=""><div><b>${esc(title)}</b><span>${esc(body || "")}</span></div>`;
   $("toasts").prepend(d); setTimeout(() => d.remove(), 5000);
 }
 function modal(html) { $("layer").innerHTML = `<div class="modal" onclick="if(event.target===this)closeModal()"><div class="box">${html}</div></div>`; }
@@ -282,6 +282,7 @@ function nav(active) {
   $("bnav").innerHTML = items.slice(0, 5).map(link).join("");
 }
 function render() {
+  try { checkAlerts(); } catch (e) {}
   document.documentElement.lang = S.lang; document.documentElement.dir = S.lang === "ar" ? "rtl" : "ltr";
   const r = route(); nav(r.page); document.body.dataset.page = r.page;
   if (S.drawer && r.page !== "p") { S.drawer = null; closeModal(); }
@@ -392,7 +393,7 @@ const VIEWS = {
     const form = "";
     if (!o) return form;
     const idx = ZABAYEN.status.findIndex(s => s.id === o.status), p = biz(o.biz), fresh = S.justOrdered === o.code, ended = idx < 0; S.justOrdered = null;
-    return (fresh ? "" : form) + `<div class="card" style="max-width:560px;margin:14px auto 0">${fresh ? `<div class="tick">${ic("check", "big")}</div><p style="text-align:center;margin:0"><b>${t("Thank you! Your order was sent to the business.", "شكراً! تم إرسال طلبك لصاحب المشروع.")}</b></p><div class="ref">${esc(o.code)}</div><p class="note" style="text-align:center">${isBuyer() ? t("It is saved in My orders.", "محفوظ في طلباتي.") : t("Keep this number to track your order.", "احتفظ بهذا الرقم لتتبع طلبك.")}</p>` : ""}
+    return (fresh ? "" : form) + `<div class="card" style="max-width:560px;margin:14px auto 0">${fresh ? `<div class="tick">${ic("check", "big")}</div><p style="text-align:center;margin:0"><b>${t("Thank you! Your order was sent to the business.", "شكراً! تم إرسال طلبك لصاحب المشروع.")}</b></p><div class="ref">${esc(o.code)}</div><p class="note" style="text-align:center">${isBuyer() ? t("It is saved in My orders.", "محفوظ في طلباتي.") : t("Keep this number to track your order.", "احتفظ بهذا الرقم لتتبع طلبك.")}</p>${confirmBox(o, p)}` : ""}
       <div style="display:flex;gap:8px;align-items:center">${bizLogo(p, "sm")}<b style="font-size:21px">${esc(bname(p))}</b><span style="margin-inline-start:auto">${badge(o.status)}</span></div>
       <div class="note">${esc(o.code)} · ${when(o.createdAt)} · ${o.method === "delivery" ? "🚚 " + t("Delivery", "توصيل") : "🙋 " + t("Pickup", "استلام")}${o.eta && o.status === "ready" ? ` · ⏱️ ${esc(LX(o.eta))}` : ""}</div>
       <ul style="padding-inline-start:20px">${o.items.map(x => `<li>${x.icon} ${esc(L(x))} × ${x.q} = ${aed((x.price - x.off) * x.q)}</li>`).join("")}</ul>
@@ -805,12 +806,12 @@ VIEWS.biz = function () {
   let body = "";
   if (tab === "orders") body = open.length ? open.slice().reverse().map(o => orderItem(o, `<div class="row" style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">${o.status === "sent" ? `<button class="btn sm" onclick="advance('${o.code}','confirmed')">${ic("check")} ${t("Confirm", "تأكيد")}</button>` : ""}${o.status === "confirmed" ? `<button class="btn sm sand" onclick="advance('${o.code}','ready')">${ic("truck")} ${t("Ready / on the way", "جاهز / في الطريق")}</button>` : ""}${o.status === "ready" ? `<button class="btn sm green" onclick="advance('${o.code}','done')">${ic("check")} ${t("Delivered", "تم التسليم")}</button>` : ""}
       ${["sent", "confirmed"].includes(o.status) ? `<button class="btn sm ghost" onclick="cancelAsk('${o.code}',1)">${ic("ban")} ${t("Cancel", "إلغاء")}</button>` : ""}${o.status === "return_req" ? `<button class="btn sm green" onclick="returnDecide('${o.code}',1)">${ic("undo")} ${t("Accept return", "قبول الإرجاع")}</button><button class="btn sm ghost" onclick="returnDecide('${o.code}',0)">${t("Refuse", "رفض")}</button>` : ""}
-      ${o.mobile ? `<a class="btn sm ghost" target="_blank" rel="noopener" href="https://wa.me/971${esc(o.mobile.replace(/^0/, ""))}">${ic("chat")}</a>` : ""}</div>`, true)).join("") : `<div class="empty">${ic("receipt", "big")}<p>${t("No open orders right now.", "لا توجد طلبات مفتوحة الآن.")}</p></div>`;
+      ${o.mobile ? `<a class="btn sm ghost" target="_blank" rel="noopener" href="https://wa.me/971${esc(o.mobile.replace(/^0/, ""))}?text=${encodeURIComponent(statusMsg(o, p))}">${ic("chat")} ${t("Tell the buyer", "بلّغ المشتري")}</a>` : ""}</div>`, true)).join("") : `<div class="empty">${ic("receipt", "big")}<p>${t("No open orders right now.", "لا توجد طلبات مفتوحة الآن.")}</p></div>`;
   if (tab === "products") body = `<div class="pgrid">${p.products.map(x => `<article class="pcard edit ${x.available ? "" : "off"}" style="--c:${p.color}"><div class="pimgbox">${x.photos && x.photos[0] ? `<img src="${x.photos[0]}" alt="">` : `<span class="pemoji">${x.icon}</span>`}${x.discount && x.discount.pct ? `<span class="pdisc">-${x.discount.pct}%</span>` : ""}</div>
       <div class="pinfo"><b>${esc(L(x))}</b><div class="pprice"><b>${aed(x.price)}</b></div><label class="mini">${t("Quantity in stock", "الكمية في المخزون")}</label>
       <div class="pstep sm ${x.stock <= 3 ? "low" : ""}"><button onclick="setStock('${x.id}',-1)" aria-label="${t("One less", "أقل")}">${ic("minus")}</button><input type="number" min="0" value="${x.stock}" onchange="setStock('${x.id}',0,this.value)" aria-label="${t("Quantity in stock", "الكمية في المخزون")}"><button onclick="setStock('${x.id}',1)" aria-label="${t("One more", "أكثر")}">${ic("plus")}</button></div>
       ${x.stock === 0 ? `<small class="sale">${t("Sold out: buyers can't order it", "نفد: المشترون ما يقدرون يطلبونه")}</small>` : x.stock <= 3 ? `<small class="sale">${t("Low stock", "الكمية قليلة")}</small>` : ""}
-      <button class="btn sm ghost w" onclick="toggleProduct('${x.id}')">${x.available ? "✅ " + t("Shown to buyers", "ظاهر للمشترين") : "⛔ " + t("Hidden", "مخفي")}</button></div></article>`).join("")}</div>` + productForm();
+      <button class="btn sm w" onclick="editProduct('${x.id}')">${ic("edit")} ${t("Edit details and photos", "عدّل التفاصيل والصور")}</button><button class="btn sm ghost w" onclick="toggleProduct('${x.id}')">${x.available ? "✅ " + t("Shown to buyers", "ظاهر للمشترين") : "⛔ " + t("Hidden", "مخفي")}</button></div></article>`).join("")}</div>` + productForm();
   if (tab === "qr") body = qrCards(p);
   if (tab === "shop") body = shopForm(p);
   if (tab === "events") { const fs = DB.festivals.filter(f => f.apps.some(a => a.biz === p.id && a.status === "accepted")).sort((a, b) => b.start.localeCompare(a.start));
@@ -828,12 +829,18 @@ VIEWS.biz = function () {
     <div class="otiles">${tile("receipt", open.length, "open orders", "طلبات مفتوحة", "S.tab='orders';render()", open.length ? "hot" : "")}${tile("heart", DB.saves.filter(s => s.biz === p.id).length, "buyers saved you", "مشتري حفظوك", "S.rtab='saves';location.hash='#/reports'")}${tile("repeat", cs.filter(c => c.orders > 1).length, "came back", "رجعوا يطلبون", "S.ctab='repeat';location.hash='#/customers'")}${tile("gift", gifts, "gifts to handle", "هدايا تحتاج متابعة", "S.ctab='gifts';location.hash='#/customers'", gifts ? "hot" : "")}${tile("chart", aed(done.reduce((a, o) => a + o.total, 0)), "delivered sales", "مبيعات مسلّمة", "S.rtab='sales';location.hash='#/reports'")}</div>
     <div class="tabs">${tabs.map(([k, i, en, ar, n]) => `<button class="tab ${tab === k ? "on" : ""}" onclick="S.tab='${k}';render()">${ic(i)} ${t(en, ar)}${n ? ` <span class="pill">${n}</span>` : ""}</button>`).join("")}</div><div class="card">${body}</div>`;
 };
+/* v8: one set of product fields, used to add a product and to edit one */
+function prodFields(pre, x) {
+  x = x || {}; const d = x.discount, mode = !d ? "no" : d.firstN ? "first" : "all";
+  return `<div class="two"><div><label>${t("Name", "الاسم")}</label><input id="${pre}En" value="${esc(x.en || "")}"></div><div><label>${t("Name in Arabic (optional)", "الاسم بالعربي (اختياري)")}</label><input id="${pre}Ar" dir="rtl" value="${esc(x.ar && x.ar !== x.en ? x.ar : "")}"></div>
+    <div><label>${t("Price (AED)", "السعر (درهم)")}</label><input id="${pre}Price" type="number" min="1" value="${x.price || ""}"></div><div><label>${t("Quantity in stock", "الكمية في المخزون")}</label><input id="${pre}Qty" type="number" min="0" value="${x.stock != null ? x.stock : 10}"></div>
+    <div><label>📷 ${t("Photos (up to 5)", "الصور (حتى 5)")}</label><input id="${pre}Ph" type="file" accept="image/*" multiple onchange="pickPhotos(this,'${pre}')"><div id="${pre}Prev" class="thumbs"></div></div><div><label>${t("Description (optional)", "الوصف (اختياري)")}</label><input id="${pre}Desc" value="${esc(x.desc || "")}"></div></div>
+    <label>${t("Is there a discount?", "هل يوجد خصم؟")}</label><div class="two"><div><select id="${pre}Disc" onchange="discShow('${pre}')"><option value="no" ${mode === "no" ? "selected" : ""}>${t("No discount", "لا يوجد خصم")}</option><option value="all" ${mode === "all" ? "selected" : ""}>${t("Yes, % off for everyone", "نعم، نسبة خصم للجميع")}</option><option value="first" ${mode === "first" ? "selected" : ""}>${t("Yes, % off for the first buyers only", "نعم، خصم لأول المشترين فقط")}</option></select></div>
+    <div id="${pre}DiscBox" class="two" style="display:${mode === "no" ? "none" : "grid"};gap:0 10px"><div><label style="margin-top:0">%</label><input id="${pre}Pct" type="number" min="1" max="90" value="${d ? d.pct : 10}"></div><div id="${pre}NBox" style="display:${mode === "first" ? "block" : "none"}"><label style="margin-top:0">${t("First how many buyers?", "لأول كم مشتري؟")}</label><input id="${pre}N" type="number" min="1" value="${d && d.firstN ? d.firstN : 10}"></div></div></div>`;
+}
+function discShow(pre) { const m = $(pre + "Disc").value; $(pre + "DiscBox").style.display = m === "no" ? "none" : "grid"; $(pre + "NBox").style.display = m === "first" ? "block" : "none"; }
 function productForm() {
-  return `<div class="card sub"><h3>${ic("plus")} ${t("Add a product", "أضف منتجاً")}</h3><div class="two"><div><label>${t("Name", "الاسم")}</label><input id="npEn"></div><div><label>${t("Name in Arabic (optional)", "الاسم بالعربي (اختياري)")}</label><input id="npAr" dir="rtl"></div>
-    <div><label>${t("Price (AED)", "السعر (درهم)")}</label><input id="npPrice" type="number" min="1"></div><div><label>${t("Quantity in stock", "الكمية في المخزون")}</label><input id="npQty" type="number" min="0" value="10"></div>
-    <div><label>📷 ${t("Photos (up to 5)", "الصور (حتى 5)")}</label><input id="npPh" type="file" accept="image/*" multiple onchange="pickPhotos(this)"><div id="npPrev" class="thumbs"></div></div><div><label>${t("Description (optional)", "الوصف (اختياري)")}</label><input id="npDesc"></div></div>
-    <label>${t("Is there a discount?", "هل يوجد خصم؟")}</label><div class="two"><div><select id="npDisc" onchange="document.getElementById('npDiscBox').style.display=this.value==='no'?'none':'grid'"><option value="no">${t("No discount", "لا يوجد خصم")}</option><option value="all">${t("Yes, % off for everyone", "نعم، نسبة خصم للجميع")}</option><option value="first">${t("Yes, % off for the first buyers only", "نعم، خصم لأول المشترين فقط")}</option></select></div>
-    <div id="npDiscBox" class="two" style="display:none;gap:0 10px"><div><label style="margin-top:0">%</label><input id="npPct" type="number" min="1" max="90" value="10"></div><div><label style="margin-top:0">${t("First how many buyers?", "لأول كم مشتري؟")}</label><input id="npN" type="number" min="1" value="10"></div></div></div>
+  return `<div class="card sub"><h3>${ic("plus")} ${t("Add a product", "أضف منتجاً")}</h3>${prodFields("np")}
     <button class="btn" style="margin-top:10px" onclick="addProduct()">${t("Add product", "إضافة المنتج")}</button></div>`;
 }
 function setStock(id, d, val) { const x = myBiz().products.find(y => y.id === id); x.stock = Math.max(0, val != null ? Math.round(+val || 0) : x.stock + d); save(); refreshKeep(); }
@@ -863,19 +870,66 @@ function saveShop() {
   p.socials = readSoc(); delete p.instagram;
   save(); toast("✔", t("Shop details saved. Buyers see your links on your shop.", "تم حفظ تفاصيل المتجر. يرى المشترون روابطك في متجرك.")); render();
 }
-let NP = [];
-async function pickPhotos(inp) { NP = []; for (const f of [...inp.files].slice(0, 5)) { try { NP.push(await compress(f)); } catch (e) {} } $("npPrev").innerHTML = NP.map(s => `<img src="${s}" alt="">`).join(""); if (inp.files.length > 5) toast("📷", t("Only the first 5 photos were kept.", "تم حفظ أول 5 صور فقط.")); }
+const PH = { np: [], ep: [] };
+function phPrev(pre) { const b = $(pre + "Prev"); if (b) b.innerHTML = PH[pre].map((src, i) => `<span class="thumbx"><img src="${src}" alt=""><button type="button" onclick="PH['${pre}'].splice(${i},1);phPrev('${pre}')" aria-label="${t("Remove photo", "احذف الصورة")}">✕</button></span>`).join(""); }
+async function pickPhotos(inp, pre) {
+  pre = pre || "np"; const room = 5 - PH[pre].length, files = [...inp.files];
+  for (const f of files.slice(0, Math.max(0, room))) { try { PH[pre].push(await compress(f)); } catch (e) {} }
+  if (files.length > room) toast("📷", t("A product can have up to 5 photos.", "المنتج يقدر ياخذ حتى 5 صور."));
+  inp.value = ""; phPrev(pre);
+}
+function readProd(pre) {
+  const v = id => (($(pre + id) || {}).value || "").trim(), d = v("Disc");
+  return { en: v("En"), ar: v("Ar") || v("En"), price: +v("Price"), stock: Math.max(0, Math.round(+v("Qty") || 0)), desc: v("Desc"),
+    discount: d === "no" ? null : { pct: Math.min(90, +v("Pct") || 10), firstN: d === "first" ? Math.max(1, +v("N") || 10) : 0, used: 0 } };
+}
 function addProduct() {
-  const p = myBiz(), v = id => (($(id) || {}).value || "").trim(), price = +v("npPrice");
-  if (!v("npEn") || !price) return toast("🛍️", t("Write the name and price.", "اكتب الاسم والسعر."));
-  const d = v("npDisc"); const discount = d === "no" ? null : { pct: Math.min(90, +v("npPct") || 10), firstN: d === "first" ? Math.max(1, +v("npN") || 10) : 0, used: 0 };
-  p.products.push({ id: p.id + "-" + Date.now(), en: v("npEn"), ar: v("npAr") || v("npEn"), price, icon: cat(p.cat).icon, desc: v("npDesc"), photos: NP, available: true, stock: Math.max(0, Math.round(+v("npQty") || 0)), discount });
-  NP = []; save(); toast("✔", t("Product added to your shop.", "تمت إضافة المنتج لمتجرك.")); render();
+  const p = myBiz(), f = readProd("np");
+  if (!f.en || !f.price) return toast("🛍️", t("Write the name and price.", "اكتب الاسم والسعر."));
+  p.products.push(Object.assign({ id: p.id + "-" + Date.now(), icon: cat(p.cat).icon, photos: PH.np, available: true }, f));
+  PH.np = []; save(); toast("✔", t("Product added to your shop.", "تمت إضافة المنتج لمتجرك.")); render();
+}
+function editProduct(id) {
+  const x = myBiz().products.find(y => y.id === id); PH.ep = (x.photos || []).slice();
+  modal(`<h2>${ic("edit")} ${t("Edit product", "عدّل المنتج")}</h2>${prodFields("ep", x)}
+    <p class="note">${t("Tap ✕ on a photo to remove it. The first photo is the one buyers see first.", "اضغط ✕ على الصورة لحذفها. الصورة الأولى هي اللي يشوفها المشتري أول.")}</p>
+    <div class="row" style="margin-top:12px"><button class="btn" onclick="saveProduct('${id}')">${ic("check")} ${t("Save changes", "حفظ التعديلات")}</button><button class="btn ghost" onclick="closeModal()">${t("Back", "رجوع")}</button></div>`);
+  phPrev("ep");
+}
+function saveProduct(id) {
+  const x = myBiz().products.find(y => y.id === id), f = readProd("ep");
+  if (!f.en || !f.price) return toast("🛍️", t("Write the name and price.", "اكتب الاسم والسعر."));
+  const old = x.discount; if (f.discount && old && !!old.firstN === !!f.discount.firstN) f.discount.used = old.used || 0;
+  Object.assign(x, f, { photos: PH.ep }); PH.ep = []; save(); closeModal(); toast("✔", t("Product updated. Buyers see the changes now.", "تم تحديث المنتج. المشترون يشوفون التعديلات الآن.")); render();
 }
 function toggleProduct(id) { const x = myBiz().products.find(y => y.id === id); x.available = !x.available; save(); render(); }
 function advance(code, st) { const o = DB.orders.find(x => x.code === code); o.status = st; o.history.push({ status: st, at: iso(NOW()) }); save(); toast("✔", t("The buyer can see the new status.", "المشتري يرى الحالة الجديدة.")); render(); }
 function addEvent() { const v = id => (($(id) || {}).value || "").trim(); if (!v("evT") || !v("evS")) return toast("🎪", t("Write what and when.", "اكتب ماذا ومتى."));
   const s = new Date(v("evS")); DB.events.push({ id: "ev" + Date.now(), biz: myBiz().id, fest: v("evF"), en: v("evT"), ar: v("evT"), where: v("evW"), whereAr: v("evW"), start: iso(s), end: iso(s.getTime() + (+v("evH") || 1) * 3600e3) }); save(); toast("🎪", t("Event added. Buyers see it on the festival page.", "أضيفت الفعالية وتظهر للمشترين في صفحة المهرجان.")); render(); }
+
+/* v8: free order confirmations (no paid service): WhatsApp messages with the order, and alerts on this device while Zabayen is open */
+function orderLines(o) { return o.items.map(x => `${L(x)} x ${x.q}`).join(", "); }
+function statusMsg(o, p) { const s = ZABAYEN.status.concat(ZABAYEN.endings).find(z => z.id === o.status);
+  return t(`Hello ${o.name}, your Zabayen order ${o.code} from ${bname(p)} is now: ${s ? s.en : o.status}. Track it: ${siteBase()}#/order/${o.code}`, `مرحباً ${o.name}، طلبك في زباين ${o.code} من ${bname(p)} حالته الآن: ${s ? s.ar : o.status}. تابعه: ${siteBase()}#/order/${o.code}`); }
+function confirmBox(o, p) {
+  const msg = t(`Hello, I placed order ${o.code} on Zabayen: ${orderLines(o)}. Total ${o.total} AED. ${o.method === "delivery" ? "Delivery" : "Pickup"}.`, `مرحباً، أرسلت طلب ${o.code} في زباين: ${orderLines(o)}. المجموع ${o.total} درهم. ${o.method === "delivery" ? "توصيل" : "استلام"}.`);
+  return `<div class="confbox">${p.whatsapp ? `<a class="btn green w" target="_blank" rel="noopener" href="https://wa.me/${esc(p.whatsapp)}?text=${encodeURIComponent(msg)}">${ic("chat")} ${t("Send my order to the business on WhatsApp", "أرسل طلبي لصاحب المشروع على واتساب")}</a>` : ""}
+    ${"Notification" in window && Notification.permission !== "granted" ? `<button class="btn ghost w" onclick="askAlerts()">${ic("bell")} ${t("Alert me on this device when the status changes", "نبّهني على هذا الجهاز لما تتغير الحالة")}</button>` : ""}
+    <p class="note">${t("Free: no SMS or paid service. Alerts show while Zabayen is open on this device; you can always check My orders or Track order.", "مجاناً بدون رسائل SMS أو خدمة مدفوعة. التنبيه يظهر وزباين مفتوح على هذا الجهاز، وتقدر دائماً تشوف طلباتي أو تتبع الطلب.")}</p></div>`;
+}
+function askAlerts() { try { Notification.requestPermission().then(r => { toast(r === "granted" ? "🔔" : "🔕", r === "granted" ? t("Alerts are on for this device.", "التنبيهات شغالة على هذا الجهاز.") : t("Alerts are off. You can turn them on in your browser settings.", "التنبيهات مقفلة. تقدر تشغلها من إعدادات المتصفح.")); render(); }); } catch (e) {} }
+function notify(title, body) { toast(title, body); try { if ("Notification" in window && Notification.permission === "granted" && document.hidden) new Notification(title, { body, icon: "assets/tab-v8-192.png" }); } catch (e) {} }
+function checkAlerts() {
+  const u = me(); if (!u) return; let seen; try { seen = JSON.parse(localStorage.getItem("dy_alerts") || "null"); } catch (e) { seen = null; }
+  const now = {}, mine = DB.orders.filter(o => o.username === u.username), bizIds = u.biz || [];
+  mine.forEach(o => now["o|" + o.code] = o.status);
+  DB.orders.filter(o => bizIds.includes(o.biz)).forEach(o => now["b|" + o.code] = o.status);
+  if (seen && seen.u === u.username) {
+    mine.forEach(o => { const was = seen.s["o|" + o.code]; if (was && was !== o.status) { const st = ZABAYEN.status.concat(ZABAYEN.endings).find(z => z.id === o.status); notify("🔔 " + o.code, t(`Your order is now: ${st ? st.en : o.status}`, `طلبك الآن: ${st ? st.ar : o.status}`)); } });
+    DB.orders.filter(o => bizIds.includes(o.biz) && !seen.s["b|" + o.code] && o.status === "sent").forEach(o => notify("🛍️ " + o.code, t(`New order from ${o.name}: ${o.total} AED`, `طلب جديد من ${o.name}: ${o.total} درهم`)));
+  }
+  try { localStorage.setItem("dy_alerts", JSON.stringify({ u: u.username, s: now })); } catch (e) {}
+}
 /* ---------- QR cards: print the cards, or only the QR codes ---------- */
 function qrCards(p) {
   const pay = p.bank && p.bank.iban;

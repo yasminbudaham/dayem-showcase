@@ -13,6 +13,20 @@ Newest first. Every version stays below, so the whole journey can be checked.
 | [Check-in 2](#check-in-2-10-dec--المرحلة-الثانية) | 10 Dec | First working prototype in English and Arabic |
 | [Check-in 1](#check-in-1-5-dec--المرحلة-الأولى) | 5 Dec | The idea, the place and the people |
 
+# Version 8 (15 Dec, midday) | النسخة 8
+
+| What changed | Why |
+|---|---|
+| **Edit a product**: each product has **Edit details and photos**. Change name, Arabic name, price, stock, description and discount, add photos (up to 5) or remove one with ✕ | Business owners asked to update products and add photos after adding them |
+| **Discount fields**: "% off for everyone" now shows only the % box. "First how many buyers?" shows only for "% off for the first buyers" | The buyers box was confusing for a discount for everyone |
+| **Free order confirmation** (no paid service): after ordering, **Send my order to the business on WhatsApp** (the order is written in the message) and **Alert me on this device when the status changes** | Buyers wanted a confirmation without SMS or a paid subscription |
+| **Alerts on this device**: a signed-in buyer gets an alert when an order changes status; a business owner gets an alert for each new order (while Zabayen is open; also as a phone or laptop notification if allowed) | So nobody has to keep checking |
+| **Tell the buyer** on WhatsApp: the owner's message now includes the order number, the new status and the tracking link | Owners can confirm in one tap |
+| **Tab icon**: new file names (v8) and an SVG icon, so Safari on MacBook loads the transparent icon instead of an old cached one with a white background | The icon showed a white box on MacBook |
+| **AI photos noted**: the test business product photos are AI concept pictures; this is now written in the README | So judges and testers know they are not real products |
+
+يمكن الآن تعديل المنتج وإضافة صور له، وخانة "لأول كم مشتري" تظهر فقط لخصم أول المشترين، وتأكيد مجاني للطلب عبر واتساب وتنبيهات على الجهاز، وأيقونة التبويب على ماك بدون خلفية بيضاء.
+
 # Version 7 (14 Dec, night) | النسخة 7
 
 | Area | Change |
