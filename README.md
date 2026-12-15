@@ -88,11 +88,12 @@ Sources: [docs/SOURCES.md](docs/SOURCES.md)
 
 > **Test data:** all businesses in the demo are labelled test data, and the real festivals listed are not registered with Zabayen. Product photos in the test business are AI-generated concept pictures, used only to show how a shop looks; they are not real products or seller photos. صور المنتجات في المشروع التجريبي صور توضيحية بالذكاء الاصطناعي، وليست منتجات حقيقية.
 
-## Status and evidence (updated 14 Dec 2026)
+## Status and evidence (updated 15 Dec 2026)
 - [x] Working prototype, live link, demo video, how-to videos, QR cards
-- [ ] 10 business owners contacted at the Liwa Village souq
+- [x] Shared online database on (15 Dec): orders reach the owner's phone
+- [x] Feedback form with no sign-in: [feedback/](https://yasminbudaham.github.io/zabayen-showcase/feedback/)
+- [ ] Testing with real people (friends, remotely), logged in the evidence log
 - [ ] 2 or 3 business owners agreed to try Zabayen
-- [ ] 5 visitors asked: "Would you reorder from this stall after the festival?"
 - [ ] First real order
 
 Every real contact is logged with its date in [docs/evidence-log.csv](docs/evidence-log.csv) (initials or roles only, for privacy). If it is not in the log, it is not claimed.
@@ -103,7 +104,7 @@ Every real contact is logged with its date in [docs/evidence-log.csv](docs/evide
 | Live prototype | https://yasminbudaham.github.io/zabayen-showcase/ |
 | Demo video (1 minute) | [docs/Zabayen_Demo_Video.mp4](docs/Zabayen_Demo_Video.mp4) |
 | How-to videos: buyer, business owner, admin, festival organiser | [docs/videos/](docs/videos/) |
-| Proposal (updated 14 Dec) | [PDF](docs/Zabayen_Proposal_Updated.pdf) · [Word](docs/Zabayen_Proposal_Updated.docx) |
+| Proposal (updated 15 Dec) | [PDF](docs/Zabayen_Proposal_Updated.pdf) · [Word](docs/Zabayen_Proposal_Updated.docx) |
 | Pitch deck | Coming with the final submission on 19 Dec |
 | Demo accounts and walkthrough | [docs/TRY_THE_DEMO.md](docs/TRY_THE_DEMO.md) |
 | Guide for the judges | [docs/Zabayen_Guide_for_Judges.docx](docs/Zabayen_Guide_for_Judges.docx) |
@@ -117,7 +118,7 @@ Every real contact is logged with its date in [docs/evidence-log.csv](docs/evide
 | How it is built and how to run it | [docs/TECHNICAL.md](docs/TECHNICAL.md) |
 
 ## Next steps
-- Shared online database and order alerts for business owners
+- Order alerts when the app is closed (web push or email)
 - Pilot with 2 or 3 real home businesses
 - Sign in with Google, and "fresh batch" alerts for seasonal products
 

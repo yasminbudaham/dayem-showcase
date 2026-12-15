@@ -13,6 +13,14 @@ Newest first. Every version stays below, so the whole journey can be checked.
 | [Check-in 2](#check-in-2-10-dec--المرحلة-الثانية) | 10 Dec | First working prototype in English and Arabic |
 | [Check-in 1](#check-in-1-5-dec--المرحلة-الأولى) | 5 Dec | The idea, the place and the people |
 
+# Version 9.3 (15 Dec, evening) | النسخة 9.3
+
+| What changed | Why |
+|---|---|
+| **Proposal and README brought up to date**: the shared database is shown as working (since 15 Dec), status on 15 December, new features and users added, the pilot and phase 2 items marked honestly | Some rows still said "planned" or "this device only" |
+
+تحديث المقترح والملف التعريفي: قاعدة البيانات المشتركة تعمل منذ 15 ديسمبر، وإضافة الميزات والمستخدمين الجدد.
+
 # Version 9.1 (15 Dec, afternoon) | النسخة 9.1
 
 | What changed | Why |
