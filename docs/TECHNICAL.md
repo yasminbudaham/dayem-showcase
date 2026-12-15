@@ -3,7 +3,6 @@
 ## Built with
 - Plain HTML, CSS and JavaScript. No build step, no server needed.
 - `index.html` app shell, loader and footer · `app.js` all pages, sign in, dashboards and reports · `data.js` example businesses, products, discounts, categories, areas, events and demo accounts (edit it to add businesses) · `icons.js` the line icons used in the menu and buttons · `styles.css` design
-- `survey/index.html` field survey app for the souq (business owners, visitors, staff, souq office), with photos and Excel export
 - `vendor/qrcode.js` QR codes (MIT licence, Kazuhiko Arase)
 - `fonts/` Arabic fonts El Messiri (titles) and Tajawal (text), SIL Open Font Licence. They apply only to Arabic letters; English stays in Times New Roman
 - `manifest.json` + `sw.js` install on phones and work offline after the first visit

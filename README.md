@@ -73,23 +73,23 @@ Sources: [docs/SOURCES.md](docs/SOURCES.md)
 |---|---|---|
 | **Check&#8209;in&nbsp;1** | 5&nbsp;Dec | A QR card at festival stalls so buyers save home and family businesses and order again all year, with no app. |
 | **Check&#8209;in&nbsp;2** | 10&nbsp;Dec | Working prototype in English and Arabic: shops, QR cards, saved businesses, orders with tracking, one-tap repeat order, WhatsApp, admin approval, demo video. |
-| **Update** | 11&nbsp;Dec | Field survey app for the souq, gifts category and guest sellers, flowchart, updated proposal. |
+| **Update** | 11&nbsp;Dec | Gifts category and guest sellers, flowchart, updated proposal. |
 | **Update** | 12&nbsp;Dec | Business owners, registered buyers and business managers; product photos and discounts; delivery address and pickup location; customers, loyalty and birthdays; reports; automatic QR cards; events; several admins. See [docs/CHANGES.md](docs/CHANGES.md). |
 | **Update** | 13&nbsp;Dec | Renamed from Dayem to Zabayen with a new logo. Festivals and markets: festival organisers, join requests from business owners, "Find us at" on each shop, add to calendar and directions. In-app privacy page, single sign-in, phone/tablet/laptop fit. |
 | **Update** | 14&nbsp;Dec | Version 6: real festivals with real dates (not registered with Zabayen, test businesses), search and Join options; shop with cart, side checkout and discount pop-up; stock quantities; My favourites (products, businesses, festivals); cancelled orders and returns; gift tracker; reports with Excel and PDF; admin adds access or a market. See [docs/CHANGES.md](docs/CHANGES.md). |
 | **Update** | 14&nbsp;Dec (night) | Version 7: track pop-up with a fixed ZB- prefix; order details; most ordered businesses and products for visitors; Join menu by account (buyers can open a business on the same account); admin Site settings; gift tracker table; support and organiser pages cleaned up; shared database ready in `config.js`. See [docs/CHANGES.md](docs/CHANGES.md). |
 | **Update** | 15&nbsp;Dec | Version 8: edit products and their photos, clearer discount fields, free order confirmation (WhatsApp message and alerts on the device), shared database on, transparent tab icon on MacBook. See [docs/CHANGES.md](docs/CHANGES.md). |
 | **Update** | 15&nbsp;Dec (afternoon) | Version 9: photos and details for 24 products in the 5 example shops (AI concept photos), and owner sign-ins for Bait Al Luqaimat, Oud Al Mirfa and Nahal Al Dhafra. See [docs/CHANGES.md](docs/CHANGES.md). |
-| **Next** | 14&#8209;19&nbsp;Dec | Souq surveys, shared online database, pilot with 2 or 3 real business owners, first real orders. |
+| **Update** | 15&nbsp;Dec (afternoon) | Version 9.1: feedback form with no sign-in (https://yasminbudaham.github.io/zabayen-showcase/feedback/), survey removed, proposal updated to what really happened. |
+| **Next** | 14&#8209;19&nbsp;Dec | Testing with real people (friends, remote) and their feedback, pilot with 2 or 3 real business owners, first real orders. |
 
-**Working now:** QR card to shop, cart and checkout with pickup or delivery, free order confirmation on WhatsApp and alerts on the device, Track pop-up (type only the number), order details, My favourites and order again for registered buyers, business owner dashboard (orders, products with stock and editing with photos, customers and gift tracker, reports with Excel and PDF), festivals and markets with join requests and organiser preview, admin approval, Site settings and support accounts, English and Arabic on all devices, shared Supabase database on (since 15 Dec), souq survey app.
+**Working now:** QR card to shop, cart and checkout with pickup or delivery, free order confirmation on WhatsApp and alerts on the device, Track pop-up (type only the number), order details, My favourites and order again for registered buyers, business owner dashboard (orders, products with stock and editing with photos, customers and gift tracker, reports with Excel and PDF), festivals and markets with join requests and organiser preview, admin approval, Site settings and support accounts, English and Arabic on all devices, shared Supabase database on (since 15 Dec).
 **Planned:** alerts when the app is closed (web push or email),  sign in with Google, pilot with real business owners. The database plan: [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md). Details: [proposal](docs/Zabayen_Proposal_Updated.pdf). Switch on the shared database: [docs/DATABASE_SETUP.md](docs/DATABASE_SETUP.md). Messages after an order (phase 2, after the milestones): [docs/PHASE2_MESSAGES.md](docs/PHASE2_MESSAGES.md).
 
 > **Test data:** all businesses in the demo are labelled test data, and the real festivals listed are not registered with Zabayen. Product photos in the test business are AI-generated concept pictures, used only to show how a shop looks; they are not real products or seller photos. صور المنتجات في المشروع التجريبي صور توضيحية بالذكاء الاصطناعي، وليست منتجات حقيقية.
 
 ## Status and evidence (updated 14 Dec 2026)
 - [x] Working prototype, live link, demo video, how-to videos, QR cards
-- [x] Field survey for business owners, visitors, staff and the souq office, with a question on whether they would open an account: https://yasminbudaham.github.io/zabayen-showcase/survey/
 - [ ] 10 business owners contacted at the Liwa Village souq
 - [ ] 2 or 3 business owners agreed to try Zabayen
 - [ ] 5 visitors asked: "Would you reorder from this stall after the festival?"
@@ -111,7 +111,6 @@ Every real contact is logged with its date in [docs/evidence-log.csv](docs/evide
 | Database plan | [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md) · how to switch it on: [docs/DATABASE_SETUP.md](docs/DATABASE_SETUP.md) |
 | Messages idea (phase 2) | [docs/PHASE2_MESSAGES.md](docs/PHASE2_MESSAGES.md) |
 | QR cards for the example businesses | [docs/QR_Cards_Zabayen.pdf](docs/QR_Cards_Zabayen.pdf) · [images](docs/qr/) |
-| Souq survey app | [survey/](https://yasminbudaham.github.io/zabayen-showcase/survey/) |
 | Evidence log | [docs/evidence-log.csv](docs/evidence-log.csv) |
 | Sources | [docs/SOURCES.md](docs/SOURCES.md) |
 | Privacy: what is collected and how to delete it | [docs/PRIVACY.md](docs/PRIVACY.md) |

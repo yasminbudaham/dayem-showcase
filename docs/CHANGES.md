@@ -13,6 +13,17 @@ Newest first. Every version stays below, so the whole journey can be checked.
 | [Check-in 2](#check-in-2-10-dec--المرحلة-الثانية) | 10 Dec | First working prototype in English and Arabic |
 | [Check-in 1](#check-in-1-5-dec--المرحلة-الأولى) | 5 Dec | The idea, the place and the people |
 
+# Version 9.1 (15 Dec, afternoon) | النسخة 9.1
+
+| What changed | Why |
+|---|---|
+| **Videos updated**: the demo video and the 4 how-to videos show the latest screens (product photos, editing products, WhatsApp order message, Tell the buyer, feedback form) | So the videos match the app |
+| **Feedback form** at https://yasminbudaham.github.io/zabayen-showcase/feedback/: no sign-in, English and Arabic, no names or numbers, with a consent tick. Answers are saved in the shared database (kind "feedback") | So friends who test can send their feedback the same way |
+| **Survey removed**: the field survey app and the plan for souq surveys were taken out of the app, README and proposal | The souq visit did not happen; testing is now with real people remotely |
+| **Proposal updated** to what really happened (Versions 4 to 9, shared database on from 15 Dec, remote testing) and the AI photo note | So the plan matches the facts |
+
+نموذج آراء بدون تسجيل دخول، وحذف الاستبيان، وتحديث المقترح حسب ما تم فعلاً.
+
 # Version 9 (15 Dec, afternoon) | النسخة 9
 
 | What changed | Why |
