@@ -7,7 +7,7 @@ Newest first. Every version stays below, so the whole journey can be checked.
 | [Version 7](#version-7-14-dec-night--النسخة-7) | 14 Dec, night | Track pop-up (ZB- fixed), order details, join by account, admin Site settings, support role, gift table, shared database ready, new videos and flow charts |
 | [Version 6](#version-6-14-dec--النسخة-6) | 14 Dec | Real festivals and dates, cart and side checkout, stock, My favourites, cancels and returns, gift tracker, Excel and PDF reports, admin adds access or a market |
 | [Version 5](#version-5-13-dec--النسخة-5) | 13 Dec | Dayem renamed to Zabayen, festivals and markets, festival organisers, join requests |
-| [Version 4](#version-4-12-dec-afternoon--النسخة-4) | 12 Dec, afternoon | YBME removed from the demo, many social media links, judge accounts tidied |
+| [Version 4](#version-4-12-dec-afternoon--النسخة-4) | 12 Dec, afternoon | the founder's own shop removed from the demo, many social media links, judge accounts tidied |
 | [12 Dec](#what-changed-on-12-dec--ما-الذي-تغيّر-في-12-ديسمبر) | 12 Dec | Business owners, registered buyers, managers, photos and discounts, customers, reports, QR cards, several admins |
 | [11 Dec](#11-dec-update--تحديث-11-ديسمبر) | 11 Dec | Showcase README, souq survey app, gifts category and guest sellers, proposal, flowchart |
 | [Check-in 2](#check-in-2-10-dec--المرحلة-الثانية) | 10 Dec | First working prototype in English and Arabic |
@@ -42,6 +42,18 @@ Newest first. Every version stays below, so the whole journey can be checked.
 ![Site settings](site-settings.jpg)
 ![Gift tracker table](gifts.jpg)
 
+
+### Before and after | قبل وبعد
+
+![01 track popup](changes/v7-01-track-popup.jpg)
+![02 order details](changes/v7-02-order-details.jpg)
+![03 join by account](changes/v7-03-join-by-account.jpg)
+![04 gift table](changes/v7-04-gift-table.jpg)
+![05 business festivals](changes/v7-05-business-festivals.jpg)
+![06 admin orders](changes/v7-06-admin-orders.jpg)
+![07 site settings](changes/v7-07-site-settings.jpg)
+![08 no sideways scroll](changes/v7-08-no-sideways-scroll.jpg)
+
 # Version 6 (14 Dec) | النسخة 6
 
 | Area | Change |
@@ -67,6 +79,14 @@ Newest first. Every version stays below, so the whole journey can be checked.
 ![Gift tracker](gifts.jpg)
 ![Admin: add a market](admin-add-market.jpg)
 
+
+### Before and after | قبل وبعد
+
+![01 cart checkout](changes/v6-01-cart-checkout.jpg)
+![02 real festivals](changes/v6-02-real-festivals.jpg)
+![03 gift tracker](changes/v6-03-gift-tracker.jpg)
+![04 admin access](changes/v6-04-admin-access.jpg)
+
 # Version 5 (13 Dec) | النسخة 5
 
 | Area | Change |
@@ -84,11 +104,18 @@ Newest first. Every version stays below, so the whole journey can be checked.
 | Team | Team name is now **Team Nakhla \| فريق نخلة** |
 | Videos | New demo video and how-to videos with the new name, logo and features, including a festival organiser video |
 
+
+### Before and after | قبل وبعد
+
+![01 new name logo](changes/v5-01-new-name-logo.jpg)
+![02 festivals](changes/v5-02-festivals.jpg)
+![03 organiser](changes/v5-03-organiser.jpg)
+
 # Version 4 (12 Dec, afternoon) | النسخة 4
 
 | Area | Change |
 |---|---|
-| YBME | Removed from the demo (shop, events, account and pictures). The judge now continues as Admin or as the owner of Um Saeed Dates |
+| Founder's own shop | Removed from the demo (shop, events, account and pictures). The judge now continues as Admin or as the owner of Um Saeed Dates |
 | Social media | A business can add **as many social media links as it has** (Instagram, TikTok, Snapchat, X, Facebook, YouTube, website, other): when joining, and later in **My business, Shop details**. Buyers see them all on the shop |
 | Tab | Tab icon has a transparent background |
 | Menu | New line icons. The menu and the logo **stay in the same place in English and Arabic**; only the words change. Logo on the left, language button on the right |
