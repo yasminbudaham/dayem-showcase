@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zabayen on a phone</title><link rel="icon" href="../favicon-v8.ico">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Times New Roman",Georgia,serif;background:linear-gradient(135deg,#f6f1ea,#e9f2ef);min-height:100vh;color:#222}
+.row{display:flex;gap:40px;align-items:center;justify-content:center;padding:24px;flex-wrap:wrap}
+.side{width:360px;max-width:100%}.side img{height:64px}h1{color:#6B3E26;font-size:36px;margin:6px 0 0}.sub{font-size:22px;color:#555;margin:2px 0 16px}
+.side button{display:block;width:100%;margin:7px 0;padding:11px 16px;border-radius:30px;border:2px solid #6B3E26;background:#fff;color:#6B3E26;font:19px "Times New Roman",serif;text-align:left;cursor:pointer}
+.side button:hover,.side button.on{background:#6B3E26;color:#fff}
+.phone{width:410px;height:844px;border-radius:54px;background:#111;padding:14px;box-shadow:0 20px 50px rgba(0,0,0,.3);position:relative;flex:none}
+.phone:before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:110px;height:28px;background:#111;border-radius:20px;z-index:3}
+iframe{width:382px;height:816px;border:0;border-radius:42px;background:#fff}.tip{font-size:15px;color:#555}.tip a{color:#6B3E26}
+@media(max-width:700px){.phone{display:none}.side:after{content:"On a phone? Just open the app link: this page is for laptops.";display:block;margin-top:12px;color:#a33}}
+</style></head><body>
+<div class="row"><div class="side"><img src="../assets/logo-full.png" alt="Zabayen"><h1>Zabayen on a phone</h1><div class="sub">زباين على الجوال</div>
+<button onclick="go('#/')">📱 Buyer: home and shops</button>
+<button onclick="go('#/festivals')">🎪 Festivals</button>
+<button onclick="as('fatima','Buyer@2026');setTimeout(()=>go('#/book'),900)">📖 Buyer: Khatm book</button>
+<button onclick="as('umsaeed','Dates@2026')">🏪 Business owner</button>
+<button onclick="as('organiser','Fest@2026')">🎪 Festival organiser</button>
+<button onclick="as('admin','Admin@2026')">🛠 Admin</button>
+<button onclick="go('#/');setTimeout(()=>A().trackModal(),300)">🔎 Track an order</button>
+<button onclick="lang()">🌐 English | عربي</button>
+<p class="tip">Judges on a laptop see exactly what a buyer sees on a phone. It is the live app inside the frame, so every button works. Each button signs in with a public test account.</p><p class="tip"><a href="../index.html">Open the full app</a> · All data is test data.</p></div>
+<div class="phone"><iframe id="app" src="../index.html" title="Zabayen app"></iframe></div></div>
+<script>
+const A = () => document.getElementById("app").contentWindow;
+function mark(b) { document.querySelectorAll(".side button").forEach(x => x.classList.toggle("on", x === b)); }
+function go(h) { try { A().closeModal && A().closeModal(); } catch (e) {} A().location.hash = h; }
+function as(u, p) { const w = A(); try { w.logout && w.logout(); } catch (e) {} setTimeout(() => { w.location.hash = "#/login"; w.eval("S.showRegister=false;S.staffReq=false;render()");
+  setTimeout(() => { w.document.getElementById("lUser").value = u; w.document.getElementById("lPass").value = p; w.doLogin(); setTimeout(() => { try { w.closeModal(); } catch (e) {} }, 1400); }, 250); }, 200); }
+function lang() { A().eval("setLang(S.lang==='ar'?'en':'ar')"); }
+document.querySelectorAll(".side button").forEach(b => b.addEventListener("click", () => mark(b)));
+</script></body></html>

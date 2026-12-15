@@ -93,7 +93,7 @@ Sources: [docs/SOURCES.md](docs/SOURCES.md)
 - [x] Working prototype, live link, demo video, how-to videos, QR cards
 - [x] Shared online database on (15 Dec): orders reach the owner's phone
 - [x] Feedback form with no sign-in: [feedback/](https://yasminbudaham.github.io/zabayen-showcase/feedback/)
-- [ ] Testing with real people (friends, remotely), logged in the evidence log
+- [x] Tested by real people (2 friends, remotely, 15 Dec), logged in the evidence log, and their feedback changed the app (Version 11)
 - [ ] 2 or 3 business owners agreed to try Zabayen
 - [ ] First real order
 
@@ -103,9 +103,10 @@ Every real contact is logged with its date in [docs/evidence-log.csv](docs/evide
 | What | Link |
 |---|---|
 | Live prototype | https://yasminbudaham.github.io/zabayen-showcase/ |
+| See it as a phone, on a laptop | [docs/phone.html](https://yasminbudaham.github.io/zabayen-showcase/docs/phone.html) |
 | Demo video (1 minute) | [docs/Zabayen_Demo_Video.mp4](docs/Zabayen_Demo_Video.mp4) |
 | How-to videos: buyer, business owner, admin, festival organiser | [docs/videos/](docs/videos/) |
-| Proposal (updated 15 Dec) | [PDF](docs/Zabayen_Proposal_Updated.pdf) · [Word](docs/Zabayen_Proposal_Updated.docx) |
+| Proposal (updated 16 Dec) | [PDF](docs/Zabayen_Proposal_Updated.pdf) · [Word](docs/Zabayen_Proposal_Updated.docx) |
 | Pitch deck | Coming with the final submission on 19 Dec |
 | Demo accounts and walkthrough | [docs/TRY_THE_DEMO.md](docs/TRY_THE_DEMO.md) |
 | Guide for the judges | [docs/Zabayen_Guide_for_Judges.docx](docs/Zabayen_Guide_for_Judges.docx) |
@@ -120,6 +121,7 @@ Every real contact is logged with its date in [docs/evidence-log.csv](docs/evide
 
 ## Next steps
 - Order alerts when the app is closed (web push or email)
+- Khatm book offers (Gahwa welcome, free delivery once) with the businesses that choose to join
 - Pilot with 2 or 3 real home businesses
 - Sign in with Google, and "fresh batch" alerts for seasonal products
 

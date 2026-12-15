@@ -41,6 +41,12 @@ Press **Sign in** and type the username and password. Zabayen opens the right pa
 16. **Buyer opens a business:** as fatima → Festivals → **Join** → Register my home business. Fatima keeps shopping; switch between buyer and business in Profile.
 17. **Organiser preview:** as organiser → My festivals → **How visitors see it**.
 
+## New in Version 11
+- **Dhafra Khatm book:** sign in as fatima / Buyer@2026 → **Khatm book** in the menu, or the brown card at the top of My favourites.
+- **Sign-in errors:** sign in with a username that does not exist: a red box explains it on the form.
+- **Business sign-up in 2 steps:** Sign in → **Have a home business? Register it free** → watch the password rules turn green.
+- **On a laptop:** open [docs/phone.html](https://yasminbudaham.github.io/zabayen-showcase/docs/phone.html) to see the app as a phone, with a button for each type of user.
+
 ## Accounts
 - **Buyer (free):** Sign in → Join → I am a: Buyer → name, username, password, mobile, optional birthday (shared only if you tick yes).
 - **Business owner:** Join → I am a: Business owner → the "Register your home business" page. The QR card is ready at once; the shop shows to buyers after an admin checks the licence and approves it.

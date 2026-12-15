@@ -270,7 +270,7 @@ const ROLES = {
 function nav(active) {
   const r = role();
   const items = !r ? [["home", "home", "Home", "الرئيسية"], ["how", "info", "How it works", "كيف يعمل"], ["businesses", "store", "Businesses", "المشاريع"], ["festivals", "calendar", "Festivals", "المهرجانات"], ["order", "search", "Track order", "تتبع الطلب"], ["login", "login", "Sign in", "الدخول"]]
-    : r === "buyer" ? [["home", "home", "Home", "الرئيسية"], ["festivals", "calendar", "Festivals", "المهرجانات"], ["saved", "heart", "My favourites", "مفضلتي"], ["myorders", "receipt", "My orders", "طلباتي"], ["profile", "user", "Profile", "حسابي"]]
+    : r === "buyer" ? [["home", "home", "Home", "الرئيسية"], ["festivals", "calendar", "Festivals", "المهرجانات"], ["book", "book", "Khatm book", "دفتر أختامي"], ["saved", "heart", "My favourites", "مفضلتي"], ["myorders", "receipt", "My orders", "طلباتي"], ["profile", "user", "Profile", "حسابي"]]
     : r === "admin" ? [["admin", "control", "Control room", "غرفة التحكم"], ["festivals", "calendar", "Festivals", "المهرجانات"], ["site", "home", "Site", "الموقع"], ["profile", "user", "Profile", "حسابي"]]
     : r === "support" ? [["admin", "control", "Control room", "غرفة التحكم"], ["festivals", "calendar", "Festivals", "المهرجانات"], ["profile", "user", "Profile", "حسابي"]]
     : r === "organiser" ? [["fest", "calendar", "My festivals", "مهرجاناتي"], ["festivals", "map", "All festivals", "كل المهرجانات"], ["profile", "user", "Profile", "حسابي"]]
@@ -279,7 +279,7 @@ function nav(active) {
   $("navlinks").innerHTML = items.map(link).join("");
   $("tools").innerHTML = `<button class="langbtn" onclick="setLang('${S.lang === "ar" ? "en" : "ar"}')" aria-label="${S.lang === "ar" ? "English" : "العربية"}">${ic("globe")}<span lang="${S.lang === "ar" ? "en" : "ar"}">${S.lang === "ar" ? "English" : "عربي"}</span></button>` +
     (r ? `<button class="iconbtn" onclick="logout()" title="${t("Log out", "خروج")}" aria-label="${t("Log out", "خروج")}">${ic("logout")}</button>` : "");
-  $("bnav").innerHTML = items.slice(0, 5).map(link).join("");
+  $("bnav").innerHTML = items.filter(x => x[0] !== "book").slice(0, 5).map(link).join("");
 }
 function render() {
   try { checkAlerts(); } catch (e) {}
@@ -415,7 +415,7 @@ const VIEWS = {
     const body = tab === "products" ? (ps.length ? `<div class="pgrid">${ps.map(x => prodCard(x.b, x.p, "fav")).join("")}</div>` : empty("Tap the heart on any product to keep it here.", "اضغط القلب على أي منتج ليظهر هنا.", "#/businesses", "Browse shops", "تصفح المتاجر"))
       : tab === "businesses" ? (bs.length ? `<div class="bgrid">${bs.map(bizCard).join("")}</div>` : empty("Scan a Zabayen card at a stall, or tap the heart on a shop.", "امسح بطاقة زباين في البسطة أو اضغط القلب على أي متجر.", "#/businesses", "Browse businesses", "تصفح المشاريع"))
       : (fs.length ? `<div class="fgrid">${fs.map(festCard).join("")}</div>` : empty("Tap the heart on a festival to remember it.", "اضغط القلب على أي مهرجان لتتذكره.", "#/festivals", "See festivals", "شوف المهرجانات"));
-    return `<div class="card"><h1 class="ptitle">${ic("heart")} ${t("My favourites", "مفضلتي")}</h1><p class="note">${t("Everything you like in one place, instead of searching social media accounts.", "كل اللي يعجبك في مكان واحد، بدل البحث في حسابات التواصل.")}</p>
+    return `<a class="kpromo" href="#/book">${ic("book")}<span><b>${t("My Dhafra Khatm book", "دفتر أختامي في الظفرة")}</b><small>${khatm(un).length} ${t("stamps · see what they open", "أختام · شوف وش تفتح")}</small></span>${ic("arrow")}</a><div class="card"><h1 class="ptitle">${ic("heart")} ${t("My favourites", "مفضلتي")}</h1><p class="note">${t("Everything you like in one place, instead of searching social media accounts.", "كل اللي يعجبك في مكان واحد، بدل البحث في حسابات التواصل.")}</p>
       <div class="segbar">${tabs.map(([k, i, en, ar, n]) => `<button class="${tab === k ? "on" : ""}" onclick="S.ftab='${k}';render()">${ic(i)} ${t(en, ar)} <span class="pill">${n}</span></button>`).join("")}</div>${body}</div>`;
   },
 
@@ -1349,8 +1349,8 @@ VIEWS.login = function () {
   if (mode === "join" && S.loginKind === "owner") return VIEWS.joinbiz();
   const k = ["manager", "organiser", "admin"].includes(S.loginKind) ? S.loginKind : "manager";
   const tabs = `<div class="authtabs"><button class="${mode === "in" ? "on" : ""}" onclick="S.showRegister=false;S.staffReq=false;render()">${t("Sign in", "الدخول")}</button><button class="${mode === "join" ? "on" : ""}" onclick="S.showRegister=true;S.staffReq=false;S.loginKind='buyer';render()">${t("Join free", "سجّل مجاناً")}</button></div>`;
-  const user = `<label>${t("Username", "اسم المستخدم")}</label><input id="lUser" autocomplete="username" autocapitalize="none" spellcheck="false">`;
-  const pass = ev => `<label>${t("Password", "كلمة المرور")}</label><div class="pw"><input id="lPass" type="password" autocomplete="${mode === "in" ? "current-password" : "new-password"}" onkeydown="if(event.key==='Enter')${ev}"><button type="button" class="pweye" onclick="const i=$('lPass');i.type=i.type==='password'?'text':'password'" aria-label="${t("Show password", "إظهار كلمة المرور")}">${ic("eye")}</button></div>`;
+  const user = `<label>${t("Username", "اسم المستخدم")}</label><input id="lUser" autocomplete="username" autocapitalize="none" spellcheck="false"${mode === "in" ? "" : ` oninput="unHint(this)"`}>${mode === "in" ? "" : unRule()}`;
+  const pass = ev => `<label>${t("Password", "كلمة المرور")}</label><div class="pw"><input id="lPass" type="password"${mode === "in" ? "" : ` oninput="pwCheck()"`} autocomplete="${mode === "in" ? "current-password" : "new-password"}" onkeydown="if(event.key==='Enter')${ev}"><button type="button" class="pweye" onclick="const i=$('lPass');i.type=i.type==='password'?'text':'password'" aria-label="${t("Show password", "إظهار كلمة المرور")}">${ic("eye")}</button></div>${mode === "in" ? "" : pwRules()}`;
   let head, body;
   if (mode === "in") {
     head = [ic("lock", "big"), t("Welcome back", "أهلاً بعودتك"), t("Sign in with your username and password. Zabayen opens the right page for your account.", "ادخل باسم المستخدم وكلمة المرور. زباين يفتح لك الصفحة المناسبة لحسابك.")];
@@ -1382,18 +1382,26 @@ VIEWS.login = function () {
       <button class="linkbtn small" onclick="S.staffReq=true;S.showRegister=false;S.loginKind='organiser';render()">${t("Festival organiser, business manager or Zabayen team? Request access", "منظم مهرجان أو مدير مشروع أو من فريق زباين؟ اطلب الدخول")}</button></div>` : ""}</div></div>`;
 };
 VIEWS.joinbiz = function () {
+  const buyer = isBuyer(), step = buyer ? 2 : (S.jstep || 1), A = S.jacc || {};
+  const bar = buyer ? "" : `<div class="jsteps"><span class="on"></span><span class="${step === 2 ? "on" : ""}"></span></div><p class="note" style="margin:0 0 6px"><b>${step === 1 ? t("Step 1 of 2: your account.", "الخطوة ١ من ٢: حسابك.") : t("Step 2 of 2: your business.", "الخطوة ٢ من ٢: مشروعك.")}</b> ${step === 1 ? t("Then only your business name, category and WhatsApp.", "بعدها فقط اسم المشروع والفئة والواتساب.") : t("Logo, address and links are optional. You can add them later from My business.", "الشعار والعنوان والروابط اختيارية. تقدر تضيفها لاحقاً من مشروعي.")}</p>`;
+  if (step === 1) return `<div class="auth wide"><div class="authcard"><div class="authhead"><span class="bigic">${ic("store", "big")}</span><h2>${t("Register your home business", "سجّل مشروعك المنزلي")}</h2><p>${t("Your QR card is made straight away. We check your licence, then your shop goes live. Free during the pilot.", "بطاقة QR تجهز فوراً. نتحقق من رخصتك ثم يظهر متجرك. مجاني خلال التجربة.")}</p></div>
+    ${isBuyer() ? `<a class="linkbtn" href="#/festivals">${ic("arrow", "flip")} ${t("Back", "رجوع")}</a>` : `<button class="linkbtn" onclick="S.showRegister=false;S.loginKind='buyer';S.jstep=1;S.jacc=null;render()">${ic("arrow", "flip")} ${t("Back to sign in", "رجوع للدخول")}</button>`}
+    <div class="authform">${bar}<h3 class="fsec">${ic("user")} ${t("Your account", "حسابك")}</h3>
+    <label>${t("Your name", "اسمك")} <span class="req">*</span></label><input id="rName" value="${esc(A.name || "")}">
+    <label>${t("Username", "اسم المستخدم")} <span class="req">*</span></label><input id="lUser" autocapitalize="none" value="${esc(A.username || "")}" oninput="unHint(this)">${unRule()}
+    <label>${t("Password", "كلمة المرور")} <span class="req">*</span></label><div class="pw"><input id="lPass" type="password" autocomplete="new-password" oninput="pwCheck()"><button type="button" class="pweye" onclick="const i=$('lPass');i.type=i.type==='password'?'text':'password'" aria-label="${t("Show password", "إظهار كلمة المرور")}">${ic("eye")}</button></div>${pwRules()}
+    <button class="btn w green" style="margin-top:14px" onclick="bizNext()">${t("Next: my business", "التالي: مشروعي")} ${ic("arrow")}</button></div></div></div>`;
   return `<div class="auth wide"><div class="authcard"><div class="authhead"><span class="bigic">${ic("store", "big")}</span><h2>${t("Register your home business", "سجّل مشروعك المنزلي")}</h2><p>${t("Your QR card is made straight away. We check your licence, then your shop goes live. Free during the pilot.", "بطاقة QR تجهز فوراً. نتحقق من رخصتك ثم يظهر متجرك. مجاني خلال التجربة.")}</p></div>
-    ${isBuyer() ? `<a class="linkbtn" href="#/festivals">${ic("arrow", "flip")} ${t("Back", "رجوع")}</a>` : `<button class="linkbtn" onclick="S.showRegister=false;S.loginKind='buyer';render()">${ic("arrow", "flip")} ${t("Back to sign in", "رجوع للدخول")}</button>`}
-    <div class="authform"><h3 class="fsec">${ic("store")} ${t("Your business", "مشروعك")}</h3>
-    <div class="two"><div><label>${t("Business name", "اسم المشروع")} <span class="req">*</span></label><input id="bName" required></div><div><label>${t("Category", "الفئة")}</label><select id="bCat">${Object.entries(ZABAYEN.categories).map(([k, v]) => `<option value="${k}">${v.icon} ${t(v.en, v.ar)}</option>`).join("")}</select></div>
-    <div><label>${t("Area", "المنطقة")}</label><select id="bArea">${Object.entries(ZABAYEN.areas).map(([k, v]) => `<option value="${k}">${t(v.en, v.ar)}</option>`).join("")}</select></div><div><label>${t("Shop address or pickup point", "عنوان المتجر أو نقطة الاستلام")}</label><input id="bAddr"></div>
-    <div><label>${t("Mobile / WhatsApp (optional)", "الجوال / واتساب (اختياري)")}</label><input id="bWa" inputmode="tel" placeholder="05x xxx xxxx"></div><div><label>${t("Email (optional)", "البريد الإلكتروني (اختياري)")}</label><input id="bEmail" type="email" placeholder="name@example.com"></div></div>
+    ${isBuyer() ? `<a class="linkbtn" href="#/festivals">${ic("arrow", "flip")} ${t("Back", "رجوع")}</a>` : `<button class="linkbtn" onclick="S.showRegister=false;S.loginKind='buyer';S.jstep=1;S.jacc=null;render()">${ic("arrow", "flip")} ${t("Back to sign in", "رجوع للدخول")}</button>`}
+    <div class="authform">${bar}${buyer ? "" : `<button class="linkbtn" onclick="S.jstep=1;render()">${ic("arrow", "flip")} ${t("Back to step 1", "رجوع للخطوة ١")}</button>`}<h3 class="fsec">${ic("store")} ${t("Your business", "مشروعك")}</h3>
+    <div class="two"><div><label>${t("Business name", "اسم المشروع")} <span class="req">*</span></label><input id="bName" required></div><div><label>${t("Category", "الفئة")}</label><select id="bCat">${Object.entries(ZABAYEN.categories).map(([k, v]) => `<option value="${k}">${v.icon} ${t(v.en, v.ar)}</option>`).join("")}</select></div></div>
+    <label>${t("Mobile / WhatsApp (optional)", "الجوال / واتساب (اختياري)")}</label><input id="bWa" inputmode="tel" placeholder="05x xxx xxxx">
+    <details class="moreopt"><summary>${ic("plus")} ${t("Add more details now (optional)", "أضف تفاصيل أكثر الآن (اختياري)")}</summary>
+    <div class="two"><div><label>${t("Area", "المنطقة")}</label><select id="bArea">${Object.entries(ZABAYEN.areas).map(([k, v]) => `<option value="${k}">${t(v.en, v.ar)}</option>`).join("")}</select></div><div><label>${t("Shop address or pickup point", "عنوان المتجر أو نقطة الاستلام")}</label><input id="bAddr"></div>
+    <div><label>${t("Email (optional)", "البريد الإلكتروني (اختياري)")}</label><input id="bEmail" type="email" placeholder="name@example.com"></div><div><label>${t("One line about your business", "سطر عن مشروعك")}</label><input id="bStory" placeholder="${t("e.g. Fresh luqaimat made at home for gatherings", "مثال: لقيمات طازجة من البيت للعزايم")}"></div></div>
     <label>${t("Logo (optional)", "الشعار (اختياري)")}</label><div class="logopick"><span id="bLogoPrev" class="blogo big" style="--c:#6B3E26">${ic("image")}</span><input id="bLogo" type="file" accept="image/*" onchange="pickLogo(this)"></div>
-    <label>${t("One line about your business", "سطر عن مشروعك")}</label><input id="bStory" placeholder="${t("e.g. Fresh luqaimat made at home for gatherings", "مثال: لقيمات طازجة من البيت للعزايم")}">
-    ${socEditor(S.socDraft || [{ type: "instagram", url: "" }])}
-    ${isBuyer() ? `<h3 class="fsec">${ic("user")} ${t("Your account", "حسابك")}</h3><p class="note">${avatar(me().photo, me().name, "sm")} ${t(`Signed in as ${esc(me().name)}. Your business is added to this account, and you can still shop as a buyer. Switch any time from Profile.`, `مسجّل باسم ${esc(me().name)}. يُضاف مشروعك لهذا الحساب، وتقدر تتسوق كمشتري. بدّل في أي وقت من حسابي.`)}</p>` : `
-    <h3 class="fsec">${ic("user")} ${t("Your account", "حسابك")}</h3><div class="two"><div><label>${t("Your name", "اسمك")} <span class="req">*</span></label><input id="rName"></div><div><label>${t("Username", "اسم المستخدم")} <span class="req">*</span></label><input id="lUser" autocapitalize="none"></div></div>
-    <label>${t("Password", "كلمة المرور")} <span class="req">*</span></label><div class="pw"><input id="lPass" type="password" autocomplete="new-password"><button type="button" class="pweye" onclick="const i=$('lPass');i.type=i.type==='password'?'text':'password'" aria-label="${t("Show password", "إظهار كلمة المرور")}">${ic("eye")}</button></div>`}
+    ${socEditor(S.socDraft || [{ type: "instagram", url: "" }])}</details>
+    ${buyer ? `<p class="note">${avatar(me().photo, me().name, "sm")} ${t(`Signed in as ${esc(me().name)}. Your business is added to this account, and you can still shop as a buyer. Switch any time from Profile.`, `مسجّل باسم ${esc(me().name)}. يُضاف مشروعك لهذا الحساب، وتقدر تتسوق كمشتري. بدّل في أي وقت من حسابي.`)}</p>` : ""}
     <p class="note">${t("Selling online in Abu Dhabi needs a Tajer licence. We will ask for it before your shop goes live.", "البيع عبر الإنترنت في أبوظبي يحتاج رخصة تاجر، وبنطلبها قبل تفعيل متجرك.")}</p>
     <button class="btn w green" style="margin-top:12px" onclick="doRegisterBiz()">${ic("store")} ${t("Register my business", "سجّل مشروعي")}</button></div></div></div>`;
 };
@@ -1401,20 +1409,42 @@ let NEWLOGO = "";
 async function pickLogo(inp) { const f = inp.files && inp.files[0]; if (!f) return; try { NEWLOGO = await compress(f, 360); $("bLogoPrev").outerHTML = `<img id="bLogoPrev" class="blogo big" src="${NEWLOGO}" alt="">`; } catch (e) { toast("📷", t("This picture could not be opened.", "ما قدرنا نفتح الصورة.")); } }
 function doLogin() {
   const un = $("lUser").value.trim().toLowerCase(), pw = $("lPass").value, u = DB.users.find(x => x.username === un);
-  if (!u || u.hash !== hashPw(un, pw)) return toast(t("Sign in", "الدخول"), t("Wrong username or password.", "اسم المستخدم أو كلمة المرور غير صحيحة."));
-  if (u.status === "pending") return toast("⏳", t("Your account is waiting for approval.", "حسابك بانتظار الموافقة."));
-  if (u.status === "disabled") return toast("⛔", t("This account was stopped.", "تم إيقاف هذا الحساب."));
+  if (!un || !pw) return formErr(t("Almost there", "باقي خطوة"), t("Write your username and password.", "اكتب اسم المستخدم وكلمة المرور."));
+  if (!u || u.hash !== hashPw(un, pw)) { $("lUser").classList.add("bad"); return formErr(t("We could not sign you in.", "ما قدرنا ندخلك."), t(`The username or password is not right. Usernames are small English letters, 3 to 20. No account yet? <a href="#/login" onclick="S.showRegister=true;S.staffReq=false;S.loginKind='buyer';render();return false">Join free</a>.`, `اسم المستخدم أو كلمة المرور غير صحيحة. اسم المستخدم حروف إنجليزية صغيرة من 3 إلى 20. ما عندك حساب؟ <a href="#/login" onclick="S.showRegister=true;S.staffReq=false;S.loginKind='buyer';render();return false">سجّل مجاناً</a>.`)); }
+  if (u.status === "pending") return formErr("⏳ " + t("Waiting for approval", "بانتظار الموافقة"), t("Your account is waiting for approval.", "حسابك بانتظار الموافقة."));
+  if (u.status === "disabled") return formErr("⛔ " + t("Account stopped", "الحساب موقوف"), t("This account was stopped.", "تم إيقاف هذا الحساب."));
   const rs = (u.roles || []).filter(r => ROLES[r]);
   if (!rs.length) return toast("⚠️", t("This account has no access yet. Ask an admin.", "هذا الحساب ما له صلاحية بعد. تواصل مع المشرف."));
   if (rs.length > 1) return chooseRole(u, rs);
   startAs(un, rs[0]);
 }
-function regBase() {
+/* v11: rules shown on the form, errors shown on the form (from tester B) */
+const PW_RULES = [[p => p.length >= 8, "8 characters or more", "8 أحرف أو أكثر"], [p => /[A-Z]/.test(p), "A capital letter", "حرف كبير"], [p => /[0-9]/.test(p), "A number", "رقم"]];
+function pwRules() { return `<ul class="pwrules" id="pwr">${PW_RULES.map(r => `<li>${t(r[1], r[2])}</li>`).join("")}</ul>`; }
+function pwCheck() { const p = ($("lPass") || {}).value || "", ul = $("pwr"); if (!ul) return; [...ul.children].forEach((li, i) => li.className = p ? (PW_RULES[i][0](p) ? "ok" : "no") : ""); }
+function unRule() { return `<p class="note unrule" id="unr">${t("Small English letters and numbers, 3 to 20. Example: liwadates", "حروف إنجليزية صغيرة وأرقام، من 3 إلى 20. مثال: liwadates")}</p>`; }
+function unHint(i) { const v = i.value.trim().toLowerCase(), ok = /^[a-z0-9._-]{3,20}$/.test(v); i.classList.toggle("good", ok); i.classList.toggle("bad", !!v && !ok); }
+function formErr(title, msg) {
+  const f = document.querySelector(".authform"); if (!f) return toast(title, msg);
+  let box = $("ferr"); if (!box) { box = document.createElement("div"); box.id = "ferr"; box.className = "ferr"; const btn = [...f.querySelectorAll(".btn.w")].pop(); btn ? btn.before(box) : f.appendChild(box); }
+  box.innerHTML = `<b>${title}</b><span>${msg}</span>`; box.scrollIntoView({ block: "center", behavior: "smooth" });
+}
+function pwStrong(pw) { return PW_RULES.every(r => r[0](pw)); }
+function bizNext() {
   const name = $("rName").value.trim(), un = $("lUser").value.trim().toLowerCase(), pw = $("lPass").value;
-  if (!name || !un || !pw) { toast(t("Almost there", "باقي خطوة"), t("Fill in name, username and password.", "اكتب الاسم واسم المستخدم وكلمة المرور.")); return null; }
-  if (!/^[a-z0-9._-]{3,20}$/.test(un)) { toast(t("Username", "اسم المستخدم"), t("Use 3 to 20 English letters or numbers.", "استخدم من 3 إلى 20 حرفاً إنجليزياً أو رقماً.")); return null; }
-  if (pw.length < 6) { toast(t("Password", "كلمة المرور"), t("At least 6 characters.", "6 أحرف على الأقل.")); return null; }
-  if (DB.users.some(x => x.username === un)) { toast(t("Username", "اسم المستخدم"), t("This username is taken.", "اسم المستخدم مستخدم من قبل.")); return null; }
+  if (!name || !un || !pw) return formErr(t("Almost there", "باقي خطوة"), t("Fill in your name, a username and a password.", "اكتب اسمك واسم مستخدم وكلمة مرور."));
+  if (!/^[a-z0-9._-]{3,20}$/.test(un)) return formErr(t("Username", "اسم المستخدم"), t("Use 3 to 20 small English letters or numbers.", "استخدم من 3 إلى 20 حرفاً إنجليزياً صغيراً أو رقماً."));
+  if (!pwStrong(pw)) { pwCheck(); return formErr(t("Password", "كلمة المرور"), t("Your password needs every rule in green.", "كلمة المرور لازم تحقق كل الشروط باللون الأخضر.")); }
+  if (DB.users.some(x => x.username === un)) return formErr(t("Username", "اسم المستخدم"), t("This username is taken. Try another one.", "اسم المستخدم مستخدم. جرّب اسماً آخر."));
+  S.jacc = { name: name.slice(0, 60), username: un, hash: hashPw(un, pw) }; S.jstep = 2; render(); scrollTo(0, 0);
+}
+function regBase() {
+  if (S.jacc && S.jstep === 2 && !$("lUser")) { const a = S.jacc; return { name: a.name, username: a.username, hash: a.hash, createdAt: iso(NOW()), mobile: "", position: "", biz: [], dob: "", dobOk: false, contact: "whatsapp", photo: "", addr: null }; }
+  const name = $("rName").value.trim(), un = $("lUser").value.trim().toLowerCase(), pw = $("lPass").value;
+  if (!name || !un || !pw) { formErr(t("Almost there", "باقي خطوة"), t("Fill in name, username and password.", "اكتب الاسم واسم المستخدم وكلمة المرور.")); return null; }
+  if (!/^[a-z0-9._-]{3,20}$/.test(un)) { formErr(t("Username", "اسم المستخدم"), t("Use 3 to 20 small English letters or numbers.", "استخدم من 3 إلى 20 حرفاً إنجليزياً صغيراً أو رقماً.")); return null; }
+  if (!pwStrong(pw)) { pwCheck(); formErr(t("Password", "كلمة المرور"), t("Your password needs every rule in green.", "كلمة المرور لازم تحقق كل الشروط باللون الأخضر.")); return null; }
+  if (DB.users.some(x => x.username === un)) { formErr(t("Username", "اسم المستخدم"), t("This username is taken. Try another one.", "اسم المستخدم مستخدم. جرّب اسماً آخر.")); return null; }
   return { name: name.slice(0, 60), username: un, hash: hashPw(un, pw), createdAt: iso(NOW()), mobile: "", position: "", biz: [], dob: "", dobOk: false, contact: "whatsapp", photo: "", addr: null };
 }
 function doRegister() {
@@ -1434,7 +1464,7 @@ function doRegisterBiz() {
     storyEn: v("bStory"), storyAr: v("bStory"), approved: false, example: false, createdAt: iso(NOW()), bank: null, loyalty: { every: 5, gift: { en: "a free gift", ar: "هدية مجانية" } }, products: [] });
   NEWLOGO = "";
   if (me0) { me0.roles = [...new Set((me0.roles || ["buyer"]).concat("owner"))]; me0.biz = [...new Set((me0.biz || []).concat(id))]; save(); S.tab = "qr"; startAs(me0.username, "owner"); return; }
-  DB.users.push(Object.assign(b, { kind: "owner", roles: ["owner"], biz: [id], mobile: wa, status: "active" })); save(); S.showRegister = false; S.tab = "qr";
+  DB.users.push(Object.assign(b, { kind: "owner", roles: ["owner"], biz: [id], mobile: wa, status: "active" })); save(); S.showRegister = false; S.tab = "qr"; S.jstep = 1; S.jacc = null;
   startAs(b.username, "owner");
 }
 function chooseRole(u, rs) {
@@ -1776,6 +1806,28 @@ function howPage(H) {
   <div class="howfoot">${H.foot.map(f => `<div><span>${f[0]}</span><b>${t(f[1], f[2])}</b><p>${t(f[3], f[4])}</p></div>`).join("")}</div>`;
 }
 
+/* v11: Dhafra Khatm book (دفتر أختامي): one stamp for each home business you saved at a stall or ordered from */
+function khatm(un) {
+  const st = {};
+  DB.saves.filter(x => x.user === un).forEach(x => { const f = x.from && fest(x.from); if (!st[x.biz] || x.at < st[x.biz].at) st[x.biz] = { biz: x.biz, at: x.at, where: f ? t(f.place, f.placeAr).split(",")[0].slice(0, 22) : t("Saved online", "حُفظ أونلاين"), kind: f ? "stall" : "save" }; });
+  DB.orders.filter(o => o.username === un).forEach(o => { if (!st[o.biz] || o.at < st[o.biz].at) st[o.biz] = { biz: o.biz, at: o.at || o.createdAt, where: t("Ordered", "طلب"), kind: "order" }; });
+  return Object.values(st).filter(x => live(biz(x.biz))).sort((a, b) => String(a.at).localeCompare(String(b.at)));
+}
+const KHATM_GOALS = [[3, "☕", "Dhafra friend", "صديق الظفرة", "A badge on your profile that businesses can see when you order.", "شارة في حسابك تشوفها المشاريع لما تطلب."], [5, "🎁", "Gahwa welcome", "ترحيبة القهوة", "Businesses that join the pilot offer add a small extra to your next order.", "المشاريع المشاركة في التجربة تضيف شيئاً بسيطاً لطلبك القادم."], [8, "🌴", "Al Dhafra guest of honour", "ضيف الظفرة", "Free delivery once from businesses that join the pilot offer.", "توصيل مجاني مرة واحدة من المشاريع المشاركة في التجربة."]];
+VIEWS.book = function () {
+  const u = me(), ss = u && isBuyer() ? khatm(u.username) : [], n = ss.length, code = u ? "KH-" + (hashPw(u.username, "khatm") + "").replace(/\W/g, "").slice(-4).toUpperCase() : "KH-DEMO";
+  const slots = Math.max(6, Math.ceil((n + 1) / 3) * 3);
+  return `<div class="khatm"><div class="kpass"><small>ZABAYEN · زباين</small><h1>${t("My Dhafra Khatm book", "دفتر أختامي في الظفرة")}</h1><div class="kcode">${esc(code)}</div>
+    <p>${t("Get a stamp for each home business you save at a festival stall or order from. Stamps are earned, never bought.", "تحصل على ختم لكل مشروع منزلي تحفظه من بسطة في مهرجان أو تطلب منه. الأختام تُكسب ولا تُشترى.")}</p></div>
+    ${u && isBuyer() ? "" : `<div class="card"><p>${t("Join free to start your Khatm book. You can still order without an account.", "سجّل مجاناً لتبدأ دفتر أختامك. وتقدر تطلب بدون حساب.")}</p><a class="btn green" href="#/login" onclick="S.showRegister=true;S.staffReq=false;S.loginKind='buyer'">${ic("heart")} ${t("Join free", "سجّل مجاناً")}</a></div>`}
+    <div class="card"><h2>${ic("book")} ${t("Stamps", "الأختام")} · ${n}</h2><div class="kstamps">${Array.from({ length: slots }, (_, i) => { const x = ss[i]; if (!x) return `<div class="kst e">${t("next stamp", "الختم القادم")}</div>`; const b = biz(x.biz);
+      return `<a class="kst" style="--r:${[-8, 6, -4, 9, -10, 4][i % 6]}deg" href="#/p/${b.id}">${bizLogo(b, "sm")}<b>${esc(bname(b))}</b><small>${esc(x.where)}</small><small>${fdate(x.at)}</small></a>`; }).join("")}</div>
+      <p class="note">${t("Test businesses. Product photos are AI pictures.", "مشاريع تجريبية. صور المنتجات بالذكاء الاصطناعي.")}</p></div>
+    <div class="card"><h2>${ic("gift")} ${t("What your stamps open", "وش تفتح لك الأختام")}</h2><div class="kbar"><i style="width:${Math.min(100, n / 8 * 100)}%"></i></div><p class="note">${Math.min(n, 8)} / 8</p>
+      ${KHATM_GOALS.map(g => `<div class="krw"><span class="ki">${g[1]}</span><div><b>${t(g[2], g[3])}</b><span class="note">${t(g[4], g[5])}</span></div><span class="klock ${n >= g[0] ? "ok" : ""}">${n >= g[0] ? t("Open", "مفتوح") : `${g[0]} ${t("stamps", "أختام")}`}</span></div>`).join("")}
+      <p class="note">${t("The Gahwa welcome and free delivery are pilot ideas: each business chooses to join.", "ترحيبة القهوة والتوصيل المجاني أفكار للتجربة: كل مشروع يختار يشارك.")}</p></div>
+    ${n ? `<div class="card"><h2>${ic("repeat")} ${t("Businesses I keep", "مشاريع أحتفظ فيها")}</h2>${ss.slice().reverse().slice(0, 5).map(x => { const b = biz(x.biz); return `<div class="krw">${bizLogo(b, "xs")}<div><b>${esc(bname(b))}</b><span class="note">${esc(x.where)}</span></div><a class="btn sm green" href="#/p/${b.id}">${t("Order again", "اطلب مرة ثانية")}</a></div>`; }).join("")}</div>` : ""}</div>`;
+};
 VIEWS.how = function () { return howPage({ color: "#6B3E26",
   title: ["How Zabayen works", "كيف يعمل زباين"], sub: ["Meet a home business at a festival, keep it all year.", "تعرّف على مشروع منزلي في المهرجان، وخلّه معك طول السنة."],
   big: [["🎪", "Meet at the festival", "في المهرجان", "The stall has a Zabayen QR card.", "البسطة فيها بطاقة QR من زباين."], ["📱", "Scan the card", "امسح البطاقة", "The shop opens. No app needed.", "يفتح المتجر. بدون تطبيق."], ["❤️", "Save the business", "احفظ المشروع", "Find it again any time.", "تلقاه متى ما تبي."], ["🛍️", "Order all year", "اطلب طول السنة", "Pickup or delivery, track with ZB-.", "استلام أو توصيل، وتابع برقم ZB-."]],

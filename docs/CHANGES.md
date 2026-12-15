@@ -4,6 +4,7 @@ Newest first. Every version stays below, so the whole journey can be checked.
 
 | Version | Date | In short |
 |---|---|---|
+| [Version 11](#version-11-16-dec--النسخة-11) | 16 Dec | Sign-in errors and rules on the form, 2-step business sign-up, Dhafra Khatm book, phone view for laptops |
 | [Version 7](#version-7-14-dec-night--النسخة-7) | 14 Dec, night | Track pop-up (ZB- fixed), order details, join by account, admin Site settings, support role, gift table, shared database ready, new videos and flow charts |
 | [Version 6](#version-6-14-dec--النسخة-6) | 14 Dec | Real festivals and dates, cart and side checkout, stock, My favourites, cancels and returns, gift tracker, Excel and PDF reports, admin adds access or a market |
 | [Version 5](#version-5-13-dec--النسخة-5) | 13 Dec | Dayem renamed to Zabayen, festivals and markets, festival organisers, join requests |
@@ -12,6 +13,21 @@ Newest first. Every version stays below, so the whole journey can be checked.
 | [11 Dec](#11-dec-update--تحديث-11-ديسمبر) | 11 Dec | Showcase README, souq survey app, gifts category and guest sellers, proposal, flowchart |
 | [Check-in 2](#check-in-2-10-dec--المرحلة-الثانية) | 10 Dec | First working prototype in English and Arabic |
 | [Check-in 1](#check-in-1-5-dec--المرحلة-الأولى) | 5 Dec | The idea, the place and the people |
+
+# Version 11 (16 Dec) | النسخة 11
+
+| What changed | Why |
+|---|---|
+| **Sign-in errors on the form**: a wrong or unknown account now shows a clear red box under the password, with the username rule and a Join free link | Tester B: signing in with an account that does not exist "seemed to do nothing" (only a short pop-up at the top) |
+| **Rules shown while typing**: the username rule is shown under the box, and the password rules (8 characters, a capital letter, a number) turn green as you type. New accounts need all three | Tester B: no visible rules for username or password |
+| **Business sign-up in 2 short steps**: step 1 is your account, step 2 is only the business name, category and WhatsApp. Area, address, email, logo, story and links are optional under "Add more details" | Tester B: the business sign-up felt a little long |
+| **Dhafra Khatm book (دفتر أختامي)**: a stamp for each home business a buyer saved at a festival stall or ordered from, with goals at 3, 5 and 8 stamps and "Businesses I keep" to order again. In the menu and at the top of My favourites | To give buyers a reason to come back after the festival; the offers are pilot ideas each business chooses to join |
+| **docs/phone.html**: the live app inside a phone frame on a laptop, with buttons to open each type of user | So judges on a laptop see exactly what a buyer sees on a phone |
+
+- رسائل الخطأ تظهر داخل نموذج الدخول، وشروط اسم المستخدم وكلمة المرور تظهر أثناء الكتابة (من ملاحظات المختبرة B).
+- تسجيل المشروع صار خطوتين قصيرتين، والتفاصيل الإضافية اختيارية.
+- دفتر أختامي في الظفرة: ختم لكل مشروع منزلي تحفظه من بسطة أو تطلب منه.
+- صفحة docs/phone.html لعرض التطبيق كجوال على اللابتوب.
 
 # Version 10 (15 Dec, evening) | النسخة 10
 
