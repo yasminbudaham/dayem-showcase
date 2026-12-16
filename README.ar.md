@@ -8,6 +8,10 @@
 هاكاثون تطوير النسخة الثانية · المسار الثاني: المجتمع · الظفرة</p>
 
 <p align="center">
+<img src="https://img.shields.io/badge/live-web%20app%2C%20no%20download-1f883d" alt="Live web app, no download"> <img src="https://img.shields.io/badge/languages-English%20%7C%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-4A2A18" alt="English and Arabic"> <img src="https://img.shields.io/badge/tested%20by-real%20people%2C%2015%20Dec-bf8700" alt="Tested by real people on 15 Dec"> <img src="https://img.shields.io/badge/version-13.2-0969da" alt="Version 13.2"> <img src="https://img.shields.io/badge/database-shared%2C%20live-8250df" alt="Shared live database">
+</p>
+
+<p align="center">
 <a href="https://yasminbudaham.github.io/zabayen-showcase/"><b>▶ جرّبه مباشرة</b></a> ·
 <a href="https://yasminbudaham.github.io/zabayen-showcase/docs/phone.html">📱 عرض الجوال على اللابتوب</a> ·
 <a href="https://yasminbudaham.github.io/zabayen-showcase/docs/videos.html">🎬 فيديو العرض</a> ·
@@ -20,6 +24,13 @@
 <a href="docs/SOURCES.md#ai-tools-used">🤖 أدوات الذكاء الاصطناعي</a> ·
 <a href="README.md">Read in English</a>
 </p>
+
+<p align="center"><b>في 30 ثانية</b></p>
+<table align="center"><tr><td align="center" width="33%"><img src="docs/shop.jpg" alt="امسح" width="300"><br><b>امسح</b> بطاقة QR عند الكشك: يفتح المتجر</td><td align="center" width="33%"><img src="docs/track.jpg" alt="اطلب وتابع" width="300"><br><b>اطلب وتابع</b> برقم ZB- بدون حساب</td><td align="center" width="33%"><img src="docs/festivals.jpg" alt="لاقهم من جديد" width="300"><br><b>لاقهم من جديد</b> في المهرجان أو السوق القادم</td></tr></table>
+
+<p align="center"><b>نظرة سريعة</b></p>
+<table align="center"><tr><td align="center"><b>7</b><br>مهرجانات وأسواق</td><td align="center"><b>2</b><br>مختبرتان حقيقيتان غيّرتا التطبيق</td><td align="center"><b>6</b><br>أنواع حسابات</td><td align="center"><b>2</b><br>لغتان: الإنجليزية والعربية</td><td align="center"><b>ثوانٍ</b><br>لوصول الطلب لصاحبة المشروع</td></tr></table>
+
 
 > **اسم جديد:** زباين (Zabayen) كان اسمه **دايم** حتى ١٣ ديسمبر ٢٠٢٦. غيّرنا الاسم لأن dayem.ae مشروع موجود بفكرة مشابهة.
 
@@ -86,7 +97,7 @@
 **يعمل الآن:** البطاقة تفتح المتجر، الطلب بالاستلام أو التوصيل، المتابعة، حفظ المشاريع وتكرار الطلب للمشتري المسجّل، لوحة صاحب المشروع مع الزبائن والتقارير، صور المنتجات والخصومات، الفعاليات، موافقة المشرف مع أكثر من مشرف، العربية والإنجليزية على كل الأجهزة، قاعدة بيانات مشتركة تصل بها الطلبات لهواتف أصحاب المشاريع (من 15 ديسمبر)، تأكيد الطلب عبر واتساب، نموذج الآراء.
 **مخطط له:** تنبيهات الطلبات والتطبيق مغلق، الدخول بحساب Google، التجربة مع أصحاب مشاريع حقيقيين. خطة قاعدة البيانات: [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md). التفاصيل في [المقترح](docs/Zabayen_Proposal_Updated.pdf).
 
-## الحالة والأدلة (محدّثة 12 ديسمبر 2026)
+## الحالة والأدلة (محدّثة 16 ديسمبر 2026)
 - [x] نموذج يعمل، رابط مباشر، فيديو العرض، فيديوهات الشرح، بطاقات QR
 - [x] قاعدة بيانات مشتركة تعمل (15 ديسمبر)
 - [x] نموذج آراء بدون تسجيل دخول: [feedback/](https://yasminbudaham.github.io/zabayen-showcase/feedback/)
@@ -102,7 +113,7 @@
 | الملف | الرابط |
 |---|---|
 | النموذج المباشر | https://yasminbudaham.github.io/zabayen-showcase/ |
-| فيديو العرض (دقيقة) | [شاهده في المتصفح](https://yasminbudaham.github.io/zabayen-showcase/docs/videos.html) · [ملف MP4](docs/Zabayen_Demo_Video.mp4) |
+| فيديو العرض (أقل من دقيقتين) | [شاهده في المتصفح](https://yasminbudaham.github.io/zabayen-showcase/docs/videos.html) · [ملف MP4](docs/Zabayen_Demo_Video.mp4) |
 | فيديوهات الشرح: المشتري، صاحب المشروع، المشرف، منظم المهرجان | [شاهدها في المتصفح](https://yasminbudaham.github.io/zabayen-showcase/docs/videos.html#how) · [الملفات](docs/videos/) |
 | المقترح المحدّث 12 ديسمبر | [PDF](docs/Zabayen_Proposal_Updated.pdf) · [Word](docs/Zabayen_Proposal_Updated.docx) |
 | العرض التقديمي | مع التسليم النهائي في 19 ديسمبر |

@@ -6,6 +6,10 @@
 Tatweer Hackathon Edition 2 · Track 2: Community · Al Dhafra</p>
 
 <p align="center">
+<img src="https://img.shields.io/badge/live-web%20app%2C%20no%20download-1f883d" alt="Live web app, no download"> <img src="https://img.shields.io/badge/languages-English%20%7C%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-4A2A18" alt="English and Arabic"> <img src="https://img.shields.io/badge/tested%20by-real%20people%2C%2015%20Dec-bf8700" alt="Tested by real people on 15 Dec"> <img src="https://img.shields.io/badge/version-13.2-0969da" alt="Version 13.2"> <img src="https://img.shields.io/badge/database-shared%2C%20live-8250df" alt="Shared live database">
+</p>
+
+<p align="center">
 <a href="https://yasminbudaham.github.io/zabayen-showcase/"><b>▶ Try it live</b></a> ·
 <a href="https://yasminbudaham.github.io/zabayen-showcase/docs/phone.html">📱 Phone view on a laptop</a> ·
 <a href="https://yasminbudaham.github.io/zabayen-showcase/docs/videos.html">🎬 Demo video</a> ·
@@ -18,6 +22,13 @@ Tatweer Hackathon Edition 2 · Track 2: Community · Al Dhafra</p>
 <a href="docs/SOURCES.md#ai-tools-used">🤖 AI tools used</a> ·
 <a href="README.ar.md">اقرأ بالعربية</a>
 </p>
+
+<p align="center"><b>In 30 seconds</b></p>
+<table align="center"><tr><td align="center" width="33%"><img src="docs/shop.jpg" alt="1. Scan" width="300"><br><b>1. Scan</b> the QR card at the stall: the shop opens</td><td align="center" width="33%"><img src="docs/track.jpg" alt="2. Order and track" width="300"><br><b>2. Order and track</b> with the ZB- number, no account</td><td align="center" width="33%"><img src="docs/festivals.jpg" alt="3. Find them again" width="300"><br><b>3. Find them again</b> at the next festival or market</td></tr></table>
+
+<p align="center"><b>At a glance</b></p>
+<table align="center"><tr><td align="center"><b>7</b><br>festivals and markets listed</td><td align="center"><b>2</b><br>real testers, both changed the app</td><td align="center"><b>6</b><br>account types</td><td align="center"><b>2</b><br>languages: English and Arabic</td><td align="center"><b>seconds</b><br>for an order to reach the owner</td></tr></table>
+
 
 > **New name:** Zabayen | زباين ("customers" in Emirati) was called **Dayem** until 13 Dec 2026. We renamed it because dayem.ae is an existing project with a similar idea.
 
@@ -93,7 +104,7 @@ Sources: [docs/SOURCES.md](docs/SOURCES.md)
 
 > **Test data:** all businesses in the demo are labelled test data, and the real festivals listed are not registered with Zabayen. Product photos in the test business are AI-generated concept pictures, used only to show how a shop looks; they are not real products or seller photos. صور المنتجات في المشروع التجريبي صور توضيحية بالذكاء الاصطناعي، وليست منتجات حقيقية.
 
-## Status and evidence (updated 15 Dec 2026)
+## Status and evidence (updated 16 Dec 2026)
 - [x] Working prototype, live link, demo video, how-to videos, QR cards
 - [x] Shared online database on (15 Dec): orders reach the owner's phone
 - [x] Feedback form with no sign-in: [feedback/](https://yasminbudaham.github.io/zabayen-showcase/feedback/)
@@ -110,7 +121,7 @@ Every real contact is logged with its date in [docs/evidence-log.csv](docs/evide
 |---|---|
 | Live prototype | https://yasminbudaham.github.io/zabayen-showcase/ |
 | See it as a phone, on a laptop | [docs/phone.html](https://yasminbudaham.github.io/zabayen-showcase/docs/phone.html) |
-| Demo video (1 minute) | [watch in the browser](https://yasminbudaham.github.io/zabayen-showcase/docs/videos.html) · [MP4 file](docs/Zabayen_Demo_Video.mp4) |
+| Demo video (under 2 minutes) | [watch in the browser](https://yasminbudaham.github.io/zabayen-showcase/docs/videos.html) · [MP4 file](docs/Zabayen_Demo_Video.mp4) |
 | How-to videos: buyer, business owner, admin, festival organiser | [watch in the browser](https://yasminbudaham.github.io/zabayen-showcase/docs/videos.html#how) · [files](docs/videos/) |
 | Proposal (updated 16 Dec) | [PDF](docs/Zabayen_Proposal_Updated.pdf) · [Word](docs/Zabayen_Proposal_Updated.docx) |
 | Pitch deck (8 slides) | [slides with Back / Next](https://yasminbudaham.github.io/zabayen-showcase/docs/deck.html) · [PDF](docs/Zabayen_Pitch_Deck.pdf) |

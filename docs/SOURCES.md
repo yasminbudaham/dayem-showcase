@@ -39,7 +39,7 @@ These festivals are not registered with Zabayen and are not partners. The home b
 | AI tool | What it was used for | How it was checked |
 |---|---|---|
 | Claude (Anthropic), https://claude.ai | Help with code, texts in English and Arabic, tests, documents, research and the demo videos | Every result was read, tried and approved by Yasmin before upload |
-| AI image tool | The logo and icons (made for this project), and the example product photos in the test businesses (marked "AI photo") | Labelled; no real people, faces or car plates |
+| ChatGPT (images) and Canva | The logo and icons (made for this project), and the example product photos in the test businesses (marked "AI photo") | Labelled; no real people, faces or car plates |
 
 ## Tools and services used to build it
 | What | Used for | Link |
@@ -54,6 +54,6 @@ These festivals are not registered with Zabayen and are not partners. The home b
 | FFmpeg | Making the demo and how-to videos | https://ffmpeg.org |
 | LibreOffice and the docx library | Proposal and guide documents (Word and PDF) | https://www.libreoffice.org · https://docx.js.org |
 | Claude (Anthropic) | AI help with code, texts, tests and documents; every result checked by Yasmin | https://claude.ai |
-| AI image tool | The logo and icons (made for this project) | - |
+| ChatGPT (images) and Canva | The logo and icons (made for this project) | - |
 
 - Order messages phase 2 idea: [PHASE2_MESSAGES.md](PHASE2_MESSAGES.md)
