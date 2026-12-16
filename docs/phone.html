@@ -15,7 +15,7 @@ iframe{width:382px;height:816px;border:0;border-radius:42px;background:#fff}.tip
 <div class="row"><div class="side"><img src="../assets/logo-full.png" alt="Zabayen"><h1>Zabayen on a phone</h1><div class="sub">زباين على الجوال</div>
 <button onclick="go('#/')">📱 Buyer: home and shops</button>
 <button onclick="go('#/festivals')">🎪 Festivals</button>
-<button onclick="as('fatima','Buyer@2026');setTimeout(()=>go('#/book'),900)">📖 Buyer: Khatm book</button>
+<button onclick="as('fatima','Buyer@2026');setTimeout(()=>go('#/book'),4500)">📖 Buyer: Khatm book</button>
 <button onclick="as('umsaeed','Dates@2026')">🏪 Business owner</button>
 <button onclick="as('organiser','Fest@2026')">🎪 Festival organiser</button>
 <button onclick="as('admin','Admin@2026')">🛠 Admin</button>
@@ -28,7 +28,7 @@ const A = () => document.getElementById("app").contentWindow;
 function mark(b) { document.querySelectorAll(".side button").forEach(x => x.classList.toggle("on", x === b)); }
 function go(h) { try { A().closeModal && A().closeModal(); } catch (e) {} A().location.hash = h; }
 function as(u, p) { const w = A(); try { w.logout && w.logout(); } catch (e) {} setTimeout(() => { w.location.hash = "#/login"; w.eval("S.showRegister=false;S.staffReq=false;render()");
-  setTimeout(() => { w.document.getElementById("lUser").value = u; w.document.getElementById("lPass").value = p; w.doLogin(); setTimeout(() => { try { w.closeModal(); } catch (e) {} }, 1400); }, 250); }, 200); }
+  setTimeout(() => { w.document.getElementById("lUser").value = u; w.document.getElementById("lPass").value = p; w.doLogin(); }, 250); }, 200); }
 function lang() { A().eval("setLang(S.lang==='ar'?'en':'ar')"); }
 document.querySelectorAll(".side button").forEach(b => b.addEventListener("click", () => mark(b)));
 </script></body></html>

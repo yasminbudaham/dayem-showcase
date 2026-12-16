@@ -29,6 +29,8 @@ Real people outside the team used the working core themselves. Roles only, no na
 
 Both testers used fake details and agreed that their words can be used without their names or numbers.
 
+**Testing:** the first tests took place on 15 Dec 2026, with feedback given by WhatsApp. The online feedback form was added after that, so those answers are copied into the form by the team from 16 Dec. Testing is still going on: new testers fill in the form themselves. [docs/evidence-log.csv](docs/evidence-log.csv) shows which, for each answer.
+
 ## What we learned
 - A short checkout that asks only for contact details is what a festival buyer wants, so we keep it.
 - Business owners want sign-up to be as quick as buying, and want to see the username and password rules before they type.

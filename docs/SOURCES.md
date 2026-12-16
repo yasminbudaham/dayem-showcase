@@ -35,6 +35,12 @@ These festivals are not registered with Zabayen and are not partners. The home b
 ## Software
 - QR codes: `vendor/qrcode.js` by Kazuhiko Arase (MIT licence)
 
+## AI tools used
+| AI tool | What it was used for | How it was checked |
+|---|---|---|
+| Claude (Anthropic), https://claude.ai | Help with code, texts in English and Arabic, tests, documents, research and the demo videos | Every result was read, tried and approved by Yasmin before upload |
+| AI image tool | The logo and icons (made for this project), and the example product photos in the test businesses (marked "AI photo") | Labelled; no real people, faces or car plates |
+
 ## Tools and services used to build it
 | What | Used for | Link |
 |---|---|---|

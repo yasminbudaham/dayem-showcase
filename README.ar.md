@@ -9,10 +9,15 @@
 
 <p align="center">
 <a href="https://yasminbudaham.github.io/zabayen-showcase/"><b>▶ جرّبه مباشرة</b></a> ·
-<a href="https://yasminbudaham.github.io/zabayen-showcase/docs/videos.html">فيديو العرض</a> ·
-<a href="https://yasminbudaham.github.io/zabayen-showcase/docs/videos.html#how">فيديوهات الشرح</a> ·
-<a href="docs/Zabayen_Proposal_Updated.pdf">المقترح</a> ·
-<a href="docs/TRY_THE_DEMO.md">حسابات التجربة</a> ·
+<a href="https://yasminbudaham.github.io/zabayen-showcase/docs/phone.html">📱 عرض الجوال على اللابتوب</a> ·
+<a href="https://yasminbudaham.github.io/zabayen-showcase/docs/videos.html">🎬 فيديو العرض</a> ·
+<a href="https://yasminbudaham.github.io/zabayen-showcase/docs/deck.html"><b>📊 العرض التقديمي</b></a> ·
+<a href="MILESTONE3.md">✅ المرحلة 3: من اختبره</a> ·
+<a href="docs/Zabayen_Guide_for_Judges.pdf">🧭 دليل لجنة التحكيم</a> ·
+<a href="docs/TRY_THE_DEMO.md">🔑 حسابات التجربة</a> ·
+<a href="docs/Zabayen_Proposal_Updated.pdf">📄 المقترح</a> ·
+<a href="https://yasminbudaham.github.io/zabayen-showcase/docs/videos.html#how">▶ فيديوهات الشرح</a> ·
+<a href="docs/SOURCES.md#ai-tools-used">🤖 أدوات الذكاء الاصطناعي</a> ·
 <a href="README.md">Read in English</a>
 </p>
 
@@ -91,6 +96,8 @@
 
 كل تواصل حقيقي مسجّل بتاريخه في [docs/evidence-log.csv](docs/evidence-log.csv) (بالأحرف الأولى أو الصفة فقط حفاظاً على الخصوصية). ما ليس في السجل لا ندّعيه.
 
+**الاختبار:** أُجريت أول الاختبارات في 15 ديسمبر 2026، وأرسل المختبرون آراءهم عبر واتساب. أُضيف نموذج الرأي بعد ذلك، لذلك ينقل الفريق تلك الإجابات إلى النموذج من 16 ديسمبر. الاختبار مستمر: المختبرون الجدد يعبّئون النموذج بأنفسهم. [سجل الأدلة](docs/evidence-log.csv) يوضح ذلك لكل إجابة.
+
 ## ملفات المشروع
 | الملف | الرابط |
 |---|---|
@@ -107,6 +114,7 @@
 | بطاقات QR للمشاريع التجريبية | [docs/QR_Cards_Zabayen.pdf](docs/QR_Cards_Zabayen.pdf) · [الصور](docs/qr/) |
 | سجل الأدلة | [docs/evidence-log.csv](docs/evidence-log.csv) |
 | المصادر | [docs/SOURCES.md](docs/SOURCES.md) |
+| أدوات الذكاء الاصطناعي المستخدمة | [docs/SOURCES.md](docs/SOURCES.md#ai-tools-used) |
 | الخصوصية: ما نجمعه وكيف تحذفه | [docs/PRIVACY.md](docs/PRIVACY.md) |
 | طريقة البناء والتشغيل | [docs/TECHNICAL.md](docs/TECHNICAL.md) |
 

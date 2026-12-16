@@ -7,11 +7,15 @@ Tatweer Hackathon Edition 2 · Track 2: Community · Al Dhafra</p>
 
 <p align="center">
 <a href="https://yasminbudaham.github.io/zabayen-showcase/"><b>▶ Try it live</b></a> ·
-<a href="https://yasminbudaham.github.io/zabayen-showcase/docs/videos.html">Demo video</a> ·
-<a href="https://yasminbudaham.github.io/zabayen-showcase/docs/videos.html#how">How-to videos</a> ·
-<a href="docs/Zabayen_Proposal_Updated.pdf">Proposal</a> ·
-<a href="docs/TRY_THE_DEMO.md">Demo accounts</a> ·
-<a href="MILESTONE3.md">Milestone 3: who tested it</a> ·
+<a href="https://yasminbudaham.github.io/zabayen-showcase/docs/phone.html">📱 Phone view on a laptop</a> ·
+<a href="https://yasminbudaham.github.io/zabayen-showcase/docs/videos.html">🎬 Demo video</a> ·
+<a href="https://yasminbudaham.github.io/zabayen-showcase/docs/deck.html"><b>📊 Pitch deck</b></a> ·
+<a href="MILESTONE3.md">✅ Milestone 3: who tested it</a> ·
+<a href="docs/Zabayen_Guide_for_Judges.pdf">🧭 Guide for judges</a> ·
+<a href="docs/TRY_THE_DEMO.md">🔑 Demo accounts</a> ·
+<a href="docs/Zabayen_Proposal_Updated.pdf">📄 Proposal</a> ·
+<a href="https://yasminbudaham.github.io/zabayen-showcase/docs/videos.html#how">▶ How-to videos</a> ·
+<a href="docs/SOURCES.md#ai-tools-used">🤖 AI tools used</a> ·
 <a href="README.ar.md">اقرأ بالعربية</a>
 </p>
 
@@ -97,6 +101,8 @@ Sources: [docs/SOURCES.md](docs/SOURCES.md)
 - [ ] 2 or 3 business owners agreed to try Zabayen
 - [ ] First real order
 
+**Testing:** the first tests took place on 15 Dec 2026, with feedback given by WhatsApp. The online feedback form was added after that, so those answers are copied into the form by the team from 16 Dec. Testing is still going on: new testers fill in the form themselves. [docs/evidence-log.csv](docs/evidence-log.csv) shows which, for each answer.
+
 Every real contact is logged with its date in [docs/evidence-log.csv](docs/evidence-log.csv) (initials or roles only, for privacy). If it is not in the log, it is not claimed.
 
 ## Project files
@@ -116,6 +122,7 @@ Every real contact is logged with its date in [docs/evidence-log.csv](docs/evide
 | QR cards for the example businesses | [docs/QR_Cards_Zabayen.pdf](docs/QR_Cards_Zabayen.pdf) · [images](docs/qr/) |
 | Evidence log | [docs/evidence-log.csv](docs/evidence-log.csv) |
 | Sources | [docs/SOURCES.md](docs/SOURCES.md) |
+| AI tools used | [docs/SOURCES.md: AI tools used](docs/SOURCES.md#ai-tools-used) |
 | Privacy: what is collected and how to delete it | [docs/PRIVACY.md](docs/PRIVACY.md) |
 | How it is built and how to run it | [docs/TECHNICAL.md](docs/TECHNICAL.md) |
 
