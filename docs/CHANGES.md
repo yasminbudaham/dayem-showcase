@@ -4,6 +4,7 @@ Newest first. Every version stays below, so the whole journey can be checked.
 
 | Version | Date | In short |
 |---|---|---|
+| [Version 14.2](#version-142-17-dec--النسخة-142) | 17 Dec | README in judges' order, English and Arabic pitch decks, loading screen on Try it live, business cover pictures |
 | [Version 14.1](#version-141-17-dec--النسخة-141) | 17 Dec | New README top (judges row first), build log, video slider, numbers with sources, prices, light deck viewer |
 | [Version 14](#version-14-16-dec--النسخة-14) | 16 Dec | Fresh screenshots (Arabic ones in the Arabic README), demo and how-to videos on their own pages, pilot plan, lighter pitch deck cover |
 | [Version 13.2](#version-132-16-dec--النسخة-132) | 16 Dec | README: badges, 3 screens "In 30 seconds", "At a glance" numbers; AI tools named (ChatGPT, Canva); demo video length |
@@ -19,6 +20,16 @@ Newest first. Every version stays below, so the whole journey can be checked.
 | [11 Dec](#11-dec-update--تحديث-11-ديسمبر) | 11 Dec | Showcase README, souq survey app, gifts category and guest sellers, proposal, flowchart |
 | [Check-in 2](#check-in-2-10-dec--المرحلة-الثانية) | 10 Dec | First working prototype in English and Arabic |
 | [Check-in 1](#check-in-1-5-dec--المرحلة-الأولى) | 5 Dec | The idea, the place and the people |
+
+# Version 14.2 (17 Dec) | النسخة 14.2
+
+| What changed | Why |
+|---|---|
+| README in the order judges score: The problem with "In numbers", In 30 seconds and At a glance under it, The solution, **Status and evidence** moved up, How it differs, Who uses it, How it works, Pilot plan, Next steps, then the build log and project files | Proof and novelty are the biggest scores, so judges see the testers and the difference first |
+| Pitch deck in two languages: the English deck has no Arabic now, and a full Arabic deck uses Arabic app screenshots. The deck page has an **العربية / English** button next to Download PDF, and each language has its own PDF | One language per deck is easier to read; Arabic judges get a full Arabic deck |
+| The logo loading screen now shows when you open the app from outside (Try it live in the README, a link or a QR code), and always inside the phone view, which first shows "Loading the app..." | The loading screen was missing when opening Try it live, and the phone view showed the app before the loading screen |
+| Sources page starts with "In numbers": the sentence from the README with its links, and a table of each source and where it is used | So every number can be checked in one place |
+| Business owners can upload a **cover picture** (Profile > Business profile, or Add cover picture on My business). It replaces the coloured banner on the shop card and the shop page; the logo still shows in the circle | Real businesses have their own photos and logos; the coloured banners all looked the same |
 
 # Version 14.1 (17 Dec) | النسخة 14.1
 

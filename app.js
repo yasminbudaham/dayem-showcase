@@ -212,14 +212,15 @@ function trackCard(o) {
 function refreshKeep() { const y = scrollY; render(); scrollTo(0, y); if (S.drawer) drawCart(); }
 /* a person's picture, or a business logo, or their first letter */
 function avatar(src, name, cls) { return src ? `<img class="av ${cls || ""}" src="${src}" alt="">` : `<span class="av ${cls || ""}">${esc((name || "?").trim().charAt(0).toUpperCase())}</span>`; }
+function coverBg(p) { return p.banner ? `background-image:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.38)),url('${p.banner}');background-size:cover;background-position:center` : ""; }
 function bizLogo(p, cls) { return p.logo ? `<img class="blogo ${cls || ""}" src="${p.logo}" alt="">` : `<span class="blogo ${cls || ""}" style="--c:${p.color || "#6B3E26"}">${cat(p.cat).icon}</span>`; }
 async function setPic(inp, kind, again) {
   const f = inp.files && inp.files[0]; if (!f) return;
-  let d; try { d = await compress(f, 360); } catch (e) { return toast("📷", t("This picture could not be opened.", "ما قدرنا نفتح الصورة.")); }
-  if (kind === "logo") { const p = myBiz(); if (!p) return; p.logo = d; } else me().photo = d;
-  save(); toast("✔", kind === "logo" ? t("Logo saved.", "تم حفظ الشعار.") : t("Photo saved.", "تم حفظ الصورة.")); if (again) welcome(role()); else refreshKeep();
+  let d; try { d = await compress(f, kind === "banner" ? 1100 : 360); } catch (e) { return toast("📷", t("This picture could not be opened.", "ما قدرنا نفتح الصورة.")); }
+  if (kind === "logo" || kind === "banner") { const p = myBiz(); if (!p) return; p[kind] = d; } else me().photo = d;
+  save(); toast("✔", kind === "logo" ? t("Logo saved.", "تم حفظ الشعار.") : kind === "banner" ? t("Cover picture saved.", "تم حفظ صورة الغلاف.") : t("Photo saved.", "تم حفظ الصورة.")); if (again) welcome(role()); else refreshKeep();
 }
-function clearPic(kind) { if (kind === "logo") myBiz().logo = ""; else me().photo = ""; save(); refreshKeep(); }
+function clearPic(kind) { if (kind === "logo" || kind === "banner") myBiz()[kind] = ""; else me().photo = ""; save(); refreshKeep(); }
 function when(d) {
   const m = Math.round((NOW() - new Date(d)) / 60000);
   if (m < 1) return t("just now", "الآن"); if (m < 60) return t(`${m} min ago`, `قبل ${m} دقيقة`);
@@ -330,7 +331,7 @@ function bizCard(p) {
   const sv = isBuyer() && savedBy(me().username).includes(p.id), c = p.color || CATC[p.cat] || "#6B3E26";
   const ps = p.products.filter(x => x.available), from = ps.length ? Math.min(...ps.map(x => x.price)) : 0, saves = DB.saves.filter(s => s.biz === p.id).length;
   const on = DB.festivals.find(f => festState(f) === "on" && f.apps.some(a => a.biz === p.id && a.status === "accepted"));
-  return `<article class="bcard" style="--c:${c}"><a class="bcover" href="#/p/${p.id}" aria-label="${esc(bname(p))}"><span class="bpattern"></span>${bizLogo(p, "big")}
+  return `<article class="bcard" style="--c:${c}"><a class="bcover${p.banner ? " hasimg" : ""}" href="#/p/${p.id}" aria-label="${esc(bname(p))}" style="${coverBg(p)}">${p.banner ? "" : `<span class="bpattern"></span>`}${bizLogo(p, "big")}
       ${on ? `<span class="bnow">● ${t("At", "في")} ${esc(t(on.en, on.ar).replace(/ \(.*\)$/, ""))}</span>` : ""}</a>
     ${isBuyer() ? `<button class="heart ${sv ? "on" : ""}" onclick="toggleSave('${p.id}',event)" aria-label="${sv ? t("Remove from favourites", "إزالة من المفضلة") : t("Save to favourites", "احفظ في المفضلة")}">${ic("heart", sv ? "fill" : "")}</button>` : ""}
     <div class="bbody"><a class="bname" href="#/p/${p.id}">${esc(bname(p))}</a><span class="bmeta">${esc(L(cat(p.cat)))} · ${ic("pin")} ${esc(L(area(p.area)))}</span>
@@ -445,7 +446,10 @@ const VIEWS = {
     const u = me(); if (!u) return VIEWS.login(); const r = role(), p = ["owner", "manager"].includes(r) ? myBiz() : null, a = u.addr || {};
     const pic = `<div class="pfpic">${avatar(u.photo, u.name, "xl")}<div><label class="btn sm ghost">${ic("image")} ${u.photo ? t("Change photo", "غيّر الصورة") : t("Upload a photo", "ارفع صورة")}<input type="file" accept="image/*" hidden onchange="setPic(this,'photo')"></label>${u.photo ? ` <button class="linkbtn" onclick="clearPic('photo')">${t("Remove", "إزالة")}</button>` : ""}<p class="note">${t("Optional. Only you and the businesses you order from see it.", "اختياري. تظهر لك وللمشاريع التي تطلب منها فقط.")}</p></div></div>`;
     const bizBox = p ? `<div class="card sub" id="bizprofile"><h2>${ic("store")} ${t("Business profile", "ملف المشروع")}</h2>
-      <div class="pfpic">${bizLogo(p, "xl")}<div><label class="btn sm ghost">${ic("image")} ${p.logo ? t("Change logo", "غيّر الشعار") : t("Upload your logo (optional)", "ارفع شعارك (اختياري)")}<input type="file" accept="image/*" hidden onchange="setPic(this,'logo')"></label>${p.logo ? ` <button class="linkbtn" onclick="clearPic('logo')">${t("Remove", "إزالة")}</button>` : ""}</div></div>
+      <div class="pfpic">${bizLogo(p, "xl")}<div><label class="btn sm ghost">${ic("image")} ${p.logo ? t("Change logo", "غيّر الشعار") : t("Upload your logo (optional)", "ارفع شعارك (اختياري)")}<input type="file" accept="image/*" hidden onchange="setPic(this,'logo')"></label>${p.logo ? ` <button class="linkbtn" onclick="clearPic('logo')">${t("Remove", "إزالة")}</button>` : ""}<p class="note">${t("Your logo or a photo of you or your products. It shows in a circle on your shop card.", "شعارك أو صورة لك أو لمنتجاتك. تظهر في دائرة على بطاقة متجرك.")}</p></div></div>
+      <div class="covpick"><div class="covprev${p.banner ? " hasimg" : ""}" style="--c:${p.color || "#6B3E26"};${coverBg(p)}">${p.banner ? "" : `<span class="bpattern"></span>`}${bizLogo(p, "big")}</div>
+      <div><label class="btn sm ghost">${ic("image")} ${p.banner ? t("Change cover picture", "غيّر صورة الغلاف") : t("Upload a cover picture (optional)", "ارفع صورة غلاف (اختياري)")}<input type="file" accept="image/*" hidden onchange="setPic(this,'banner')"></label>${p.banner ? ` <button class="linkbtn" onclick="clearPic('banner')">${t("Remove", "إزالة")}</button>` : ""}
+      <p class="note">${t("A wide picture of your stall, kitchen or products. It replaces the coloured banner on your shop card and shop page. Best size: 1200 x 500.", "صورة عريضة لبسطتك أو مطبخك أو منتجاتك. تحل محل الشريط الملوّن في بطاقة متجرك وصفحة المتجر. أفضل مقاس: 1200 × 500.")}</p></div></div>
       <div class="two"><div><label>${t("Business name", "اسم المشروع")} <span class="req">*</span></label><input id="bpName" value="${esc(bname(p))}" required></div>
       <div><label>${t("Mobile (optional)", "الجوال (اختياري)")}</label><input id="bpMobile" inputmode="tel" value="${esc((p.whatsapp || "").replace(/^971/, "0"))}" placeholder="05x xxx xxxx"></div>
       <div><label>${t("Email (optional)", "البريد الإلكتروني (اختياري)")}</label><input id="bpEmail" type="email" value="${esc(p.email || "")}" placeholder="name@example.com"></div></div></div>` : "";
@@ -605,7 +609,7 @@ function prodCard(p, x, mode) {
 }
 function shopHead(p, owns) {
   const sv = isBuyer() && savedBy(me().username).includes(p.id), mine = isBuyer() ? DB.orders.filter(o => o.biz === p.id && o.username === me().username).pop() : null;
-  return `<section class="shophero" style="--c:${p.color || "#6B3E26"}"><span class="bpattern"></span><div class="shopid">${bizLogo(p, "xl")}<div><h1>${esc(bname(p))}${isOfficial(p) ? ` <span class="offbadge">✓ ${t("Official", "رسمي")}</span>` : ""}</h1><span class="smeta">${esc(L(cat(p.cat)))} · ${ic("pin")} ${esc(L(area(p.area)))}</span></div></div>
+  return `<section class="shophero${p.banner ? " hasimg" : ""}" style="--c:${p.color || "#6B3E26"};${coverBg(p)}">${p.banner ? "" : `<span class="bpattern"></span>`}<div class="shopid">${bizLogo(p, "xl")}<div><h1>${esc(bname(p))}${isOfficial(p) ? ` <span class="offbadge">✓ ${t("Official", "رسمي")}</span>` : ""}</h1><span class="smeta">${esc(L(cat(p.cat)))} · ${ic("pin")} ${esc(L(area(p.area)))}</span></div></div>
     <p class="sstory">${esc(story(p))}</p>${findUsAt(p)}
     ${socials(p).length ? `<div class="soclinks">${socials(p).map(x => `<a class="soc" target="_blank" rel="noopener" href="${esc(x.url)}" title="${esc(t(SOCIAL[x.type][0], SOCIAL[x.type][1]))}">${ic(SOCIAL[x.type][2])}<span>${esc(socialLabel(x))}</span></a>`).join("")}</div>` : ""}
     <div class="links">${!owns && p.whatsapp ? `<a class="btn sm ghost light" target="_blank" rel="noopener" href="https://wa.me/${esc(p.whatsapp)}?text=${encodeURIComponent(t("Hello, I found you on Zabayen.", "مرحبا، شفتكم في زباين."))}">${ic("chat")} WhatsApp</a>` : ""}
@@ -827,7 +831,7 @@ VIEWS.biz = function () {
   return `${isOfficial(p) ? "" : exampleNote()}${p.closing ? `<div class="warnbar">${ic("ban")} ${t("You asked to close this business. Your shop is hidden while the Zabayen team checks it.", "طلبت إغلاق هذا المشروع. متجرك مخفي بينما يراجعه فريق زباين.")} <button class="linkbtn" onclick="closeBizCancel()">${t("Keep it open", "أبقِه مفتوحاً")}</button></div>` : ""}
     <section class="bizhero" style="--c:${p.color || "#6B3E26"}"><span class="bpattern"></span><div class="shopid">${bizLogo(p, "xl")}<div><span class="hkick">${greet()}, ${esc(u.name.split(" ")[0])}</span><h1>${esc(bname(p))}</h1>
       <span class="smeta">${role() === "manager" ? "🤝 " + t("You manage this account", "أنت تدير هذا الحساب") : "🧺 " + t("Your business", "مشروعك")} · ${p.closing ? "⏳ " + t("Closing", "قيد الإغلاق") : p.approved ? "✅ " + t("Visible to buyers", "ظاهر للمشترين") : "⏳ " + t("Waiting for approval", "بانتظار الموافقة")}</span></div>${switcher}</div>
-      <div class="links"><a class="btn sm light" href="#/p/${p.id}" onclick="S.view='owner'">${ic("eye")} ${t("See my shop", "شوف متجري")}</a><button class="btn sm light" onclick="S.tab='qr';render()">${ic("qr")} ${t("QR cards", "بطاقات QR")}</button><a class="btn sm light" href="#/reports">${ic("chart")} ${t("Reports", "التقارير")}</a>${!p.logo ? `<label class="btn sm light">${ic("image")} ${t("Add logo", "أضف شعار")}<input type="file" accept="image/*" hidden onchange="setPic(this,'logo')"></label>` : ""}</div></section>
+      <div class="links"><a class="btn sm light" href="#/p/${p.id}" onclick="S.view='owner'">${ic("eye")} ${t("See my shop", "شوف متجري")}</a><button class="btn sm light" onclick="S.tab='qr';render()">${ic("qr")} ${t("QR cards", "بطاقات QR")}</button><a class="btn sm light" href="#/reports">${ic("chart")} ${t("Reports", "التقارير")}</a>${!p.logo ? `<label class="btn sm light">${ic("image")} ${t("Add logo", "أضف شعار")}<input type="file" accept="image/*" hidden onchange="setPic(this,'logo')"></label>` : ""}${!p.banner ? `<label class="btn sm light">${ic("image")} ${t("Add cover picture", "أضف صورة غلاف")}<input type="file" accept="image/*" hidden onchange="setPic(this,'banner')"></label>` : ""}</div></section>
     <div class="otiles">${tile("receipt", open.length, "open orders", "طلبات مفتوحة", "S.tab='orders';render()", open.length ? "hot" : "")}${tile("heart", DB.saves.filter(s => s.biz === p.id).length, "buyers saved you", "مشتري حفظوك", "S.rtab='saves';location.hash='#/reports'")}${tile("repeat", cs.filter(c => c.orders > 1).length, "came back", "رجعوا يطلبون", "S.ctab='repeat';location.hash='#/customers'")}${tile("gift", gifts, "gifts to handle", "هدايا تحتاج متابعة", "S.ctab='gifts';location.hash='#/customers'", gifts ? "hot" : "")}${tile("chart", aed(done.reduce((a, o) => a + o.total, 0)), "delivered sales", "مبيعات مسلّمة", "S.rtab='sales';location.hash='#/reports'")}</div>
     <div class="tabs">${tabs.map(([k, i, en, ar, n]) => `<button class="tab ${tab === k ? "on" : ""}" onclick="S.tab='${k}';render()">${ic(i)} ${t(en, ar)}${n ? ` <span class="pill">${n}</span>` : ""}</button>`).join("")}</div><div class="card">${body}</div>`;
 };
@@ -1336,7 +1340,7 @@ function siteBanner() { DB.site.banner = { on: $("bnOn").checked, en: $("bnEn").
 function teamBiz() { const ids = new Set(); DB.users.filter(x => ["admin", "support"].includes(x.kind) || x.rel === "zteam").forEach(x => (x.biz || []).forEach(id => ids.add(id))); return [...ids].filter(id => biz(id)); }
 function closeBizConfirm(id) {
   const b = biz(id); if (!confirm(t(`Close ${bname(b)} for good? Its products, photos and customer list are deleted. Past orders keep only items and totals for the buyers.`, `إغلاق ${bname(b)} نهائياً؟ تُحذف منتجاته وصوره وقائمة زبائنه، وتبقى الطلبات السابقة بالمنتجات والمبالغ فقط للمشترين.`))) return;
-  Object.assign(b, { closed: true, paused: true, closing: null, products: b.products.map(x => Object.assign(x, { photos: [], available: false })), socials: [], whatsapp: "", email: "", logo: "", bank: null });
+  Object.assign(b, { closed: true, paused: true, closing: null, products: b.products.map(x => Object.assign(x, { photos: [], available: false })), socials: [], whatsapp: "", email: "", logo: "", banner: "", bank: null });
   DB.gifts = DB.gifts.filter(g => g.biz !== id); DB.festivals.forEach(f => f.apps = f.apps.filter(a => a.biz !== id));
   DB.users.forEach(u => { if ((u.biz || []).includes(id)) { u.biz = u.biz.filter(x => x !== id); if (!u.biz.length && ["owner", "manager"].includes(u.kind)) u.status = "disabled"; } });
   save(); toast("✔", t("The business account is closed.", "تم إغلاق حساب المشروع.")); render();

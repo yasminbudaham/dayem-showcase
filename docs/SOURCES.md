@@ -1,6 +1,14 @@
 # Sources | المصادر
 
-Every outside fact used in Zabayen's proposal, README and pitch, with its link. Checked 11 December 2026.
+Every outside fact used in Zabayen's proposal, README and pitch, with its link. Checked 17 December 2026.
+
+## In numbers | بالأرقام
+In numbers: more than 700,000 people visited Liwa International Festival 2026 in 23 days ([Abu Dhabi Media Office](https://www.mediaoffice.abudhabi/en/arts-culture/liwa-international-festival-2026-liwa-2026-highlights-al-dhafra-region-as-leading-winter-tourism-destination-in-abu-dhabi/)), and new home-business (Mobdea) licences in Abu Dhabi rose 15% in Q1 2026 ([Gulf News](https://gulfnews.com/business/economy/abu-dhabi-new-business-licences-jump-21-in-first-quarter-of-2026-1.500582677)).
+
+| Source | What it supports | Used in |
+|---|---|---|
+| [Abu Dhabi Media Office: Liwa International Festival 2026 highlights](https://www.mediaoffice.abudhabi/en/arts-culture/liwa-international-festival-2026-liwa-2026-highlights-al-dhafra-region-as-leading-winter-tourism-destination-in-abu-dhabi/) | 700,000+ visitors in 23 days (12 Dec 2025 to 3 Jan 2026) | README "At a glance" and "In numbers", pitch deck slide 2, final post |
+| [Gulf News: Abu Dhabi new business licences, Q1 2026](https://gulfnews.com/business/economy/abu-dhabi-new-business-licences-jump-21-in-first-quarter-of-2026-1.500582677) | New home-business (Mobdea) licences up 15% in Q1 2026 | README "In numbers", pitch deck slide 2 |
 
 ## Selling online and home businesses
 | Source | What it supports |
@@ -57,10 +65,3 @@ These festivals are not registered with Zabayen and are not partners. The home b
 | ChatGPT (images) and Canva | The logo and icons (made for this project) | - |
 
 - Order messages phase 2 idea: [PHASE2_MESSAGES.md](PHASE2_MESSAGES.md)
-
-
-## Numbers used in the README and pitch deck
-| Number | Source |
-|---|---|
-| 700,000+ visitors in 23 days, Liwa International Festival 2026 | https://www.mediaoffice.abudhabi/en/arts-culture/liwa-international-festival-2026-liwa-2026-highlights-al-dhafra-region-as-leading-winter-tourism-destination-in-abu-dhabi/ |
-| Mobdea home-business licences +15% in Q1 2026 | https://gulfnews.com/business/economy/abu-dhabi-new-business-licences-jump-21-in-first-quarter-of-2026-1.500582677 |

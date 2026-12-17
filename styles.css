@@ -777,3 +777,10 @@ input.good{border-color:#2e7d32!important}input.bad{border-color:#c0392b!importa
 .extag.offtag{background:#e3f3e3;color:#2e6b2f;font-weight:700}
 .offbadge{display:inline-block;font-size:15px;background:#e3f3e3;color:#2e6b2f;border-radius:10px;padding:2px 9px;vertical-align:middle;font-weight:700}
 .offlink{font-size:14px;color:#6B3E26;text-decoration:underline;margin-inline-start:4px}
+
+/* business cover picture */
+.bcover.hasimg .blogo,.covprev.hasimg .blogo{box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.shophero.hasimg{background-color:#3a2a1e}.shophero.hasimg:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.15));pointer-events:none}
+.covpick{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin:6px 0 14px}.covpick>div:last-child{flex:1;min-width:200px}
+.covprev{position:relative;width:240px;height:100px;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#C8902E))}
+.covprev .blogo{position:relative;transform:scale(.7)}
