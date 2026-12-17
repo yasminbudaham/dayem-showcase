@@ -1,41 +1,36 @@
 <div dir="rtl">
 
-<p align="center"><img src="assets/logo-full.png" alt="زباين - من الظفرة" width="300"></p>
+<p align="center"><img src="assets/logo-full.png" alt="زباين - من الظفرة" width="200"></p>
 
-<h1 align="center">زباين - من الظفرة | Zabayen - Min Al Dhafra</h1>
 
 <p align="center"><b>عرفتهم في المهرجان؟ خلّهم معك طول السنة.</b><br>
 هاكاثون تطوير النسخة الثانية · المسار الثاني: المجتمع · الظفرة</p>
 
-<p align="center">
-<a href="https://yasminbudaham.github.io/zabayen-showcase/"><img src="docs/badges/live-ar.png" alt="تطبيق ويب مباشر بدون تحميل" height="30"></a> <a href="README.md"><img src="docs/badges/languages-ar.png" alt="العربية والإنجليزية" height="30"></a> <a href="MILESTONE3.md"><img src="docs/badges/tested-ar.png" alt="جرّبه أشخاص حقيقيون من 15 إلى 17 ديسمبر" height="30"></a> <a href="MILESTONE3.md"><img src="docs/badges/milestone3-ar.png" alt="اجتازت المرحلة الثالثة" height="30"></a> <a href="docs/CHANGES.md"><img src="docs/badges/version-ar.png" alt="النسخة 14" height="30"></a> <a href="docs/DATABASE_PLAN.md"><img src="docs/badges/database-ar.png" alt="قاعدة بيانات مشتركة ومباشرة" height="30"></a>
+<p align="center"><b>للجنة التحكيم (المطلوب في الهاكاثون)</b><br>
+<a href="https://yasminbudaham.github.io/zabayen-showcase/"><img src="docs/badges/link-try-ar.png" alt="جرّبه مباشرة" height="38"></a> <a href="https://yasminbudaham.github.io/zabayen-showcase/docs/videos.html?only=demo"><img src="docs/badges/link-demo-ar.png" alt="فيديو العرض" height="38"></a> <a href="https://yasminbudaham.github.io/zabayen-showcase/docs/deck.html"><img src="docs/badges/link-deck-ar.png" alt="العرض التقديمي" height="38"></a> <a href="#كيف-يتكامل-زباين-مع-الموجود"><img src="docs/badges/link-differs-ar.png" alt="كيف يختلف" height="38"></a> <a href="docs/SOURCES.md#ai-tools-used"><img src="docs/badges/link-ai-ar.png" alt="أدوات الذكاء الاصطناعي" height="38"></a>
+</p>
+
+<p align="center">المزيد<br>
+<a href="https://yasminbudaham.github.io/zabayen-showcase/docs/phone.html"><img src="docs/badges/link-phone-ar.png" alt="عرض الجوال على اللابتوب" height="28"></a> <a href="docs/Zabayen_Guide_for_Judges.pdf"><img src="docs/badges/link-guide-ar.png" alt="دليل لجنة التحكيم" height="28"></a> <a href="docs/TRY_THE_DEMO.md"><img src="docs/badges/link-accounts-ar.png" alt="حسابات التجربة" height="28"></a> <a href="docs/Zabayen_Proposal_Updated.pdf"><img src="docs/badges/link-proposal-ar.png" alt="المقترح" height="28"></a> <a href="https://yasminbudaham.github.io/zabayen-showcase/docs/videos.html?only=how"><img src="docs/badges/link-howto-ar.png" alt="فيديوهات الشرح" height="28"></a>
 </p>
 
 <p align="center">
-<a href="https://yasminbudaham.github.io/zabayen-showcase/"><b>▶ جرّبه مباشرة</b></a> ·
-<a href="https://yasminbudaham.github.io/zabayen-showcase/docs/phone.html">📱 عرض الجوال على اللابتوب</a> ·
-<a href="https://yasminbudaham.github.io/zabayen-showcase/docs/videos.html?only=demo">🎬 فيديو العرض</a> ·
-<a href="https://yasminbudaham.github.io/zabayen-showcase/docs/deck.html"><b>📊 العرض التقديمي</b></a> ·
-<a href="MILESTONE3.md">✅ المرحلة 3: من اختبره</a> ·
-<a href="docs/Zabayen_Guide_for_Judges.pdf">🧭 دليل لجنة التحكيم</a> ·
-<a href="docs/TRY_THE_DEMO.md">🔑 حسابات التجربة</a> ·
-<a href="docs/Zabayen_Proposal_Updated.pdf">📄 المقترح</a> ·
-<a href="https://yasminbudaham.github.io/zabayen-showcase/docs/videos.html?only=how">▶ فيديوهات الشرح</a> ·
-<a href="docs/SOURCES.md#ai-tools-used">🤖 أدوات الذكاء الاصطناعي</a> ·
-<a href="README.md">Read in English</a>
+<a href="README.md"><img src="docs/badges/languages-ar.png" alt="العربية والإنجليزية" height="30"></a> <a href="MILESTONE3.md"><img src="docs/badges/tested-ar.png" alt="جرّبه أشخاص حقيقيون من 15 إلى 17 ديسمبر" height="30"></a> <a href="MILESTONE3.md"><img src="docs/badges/milestone3-ar.png" alt="اجتازت المرحلة الثالثة" height="30"></a> <a href="docs/CHANGES.md"><img src="docs/badges/version-ar.png" alt="النسخة 14.1" height="30"></a> <a href="docs/DATABASE_PLAN.md"><img src="docs/badges/database-ar.png" alt="قاعدة بيانات مشتركة ومباشرة" height="30"></a>
 </p>
 
 <p align="center"><b>في 30 ثانية</b></p>
 <table align="center"><tr><td align="center" width="33%"><a href="https://yasminbudaham.github.io/zabayen-showcase/"><img src="docs/shop-ar.jpg" alt="امسح" width="300"></a><br><b>امسح</b> بطاقة QR عند الكشك: يفتح المتجر</td><td align="center" width="33%"><a href="https://yasminbudaham.github.io/zabayen-showcase/"><img src="docs/step2-track-ar.jpg" alt="اطلب وتابع" width="300"></a><br><b>اطلب وتابع</b> برقم ZB- بدون حساب</td><td align="center" width="33%"><a href="https://yasminbudaham.github.io/zabayen-showcase/"><img src="docs/festivals-ar.jpg" alt="لاقهم من جديد" width="300"></a><br><b>لاقهم من جديد</b> في المهرجان أو السوق القادم</td></tr></table>
 
 <p align="center"><b>نظرة سريعة</b></p>
-<table align="center"><tr><td align="center"><b>7</b><br>مهرجانات وأسواق</td><td align="center"><b>4</b><br>مختبرون حقيقيون، آراؤهم شكّلت التطبيق</td><td align="center"><b>6</b><br>أنواع حسابات</td><td align="center"><b>2</b><br>لغتان: الإنجليزية والعربية</td><td align="center"><b>ثوانٍ</b><br>لوصول الطلب لصاحبة المشروع</td></tr></table>
+<table align="center"><tr><td align="center"><b>+700,000</b><br>زائر للمهرجان في 23 يوماً (ليوا 2026)</td><td align="center"><b>7</b><br>مهرجانات وأسواق</td><td align="center"><b>4</b><br>مختبرون حقيقيون، آراؤهم شكّلت التطبيق</td><td align="center"><b>6</b><br>أنواع حسابات</td><td align="center"><b>2</b><br>لغتان: الإنجليزية والعربية</td><td align="center"><b>خلال 20 ثانية</b><br>لوصول الطلب لصاحب المشروع</td></tr></table>
 
 
 > **اسم جديد:** زباين (Zabayen) كان اسمه **دايم** حتى ١٣ ديسمبر ٢٠٢٦. غيّرنا الاسم لأن dayem.ae مشروع موجود بفكرة مشابهة.
 
 ## المشكلة
 المشاريع المنزلية والأسر المنتجة في الظفرة تلتقي بمشترين كثيرين في المهرجانات، لكنها تفقدهم بعد انتهاء المهرجان. المشتري الذي أعجبه المنتج لا يعرف كيف يصل إلى المشروع مرة أخرى، وصاحب المشروع لا يملك قائمة بمن اشترى منه.
+
+**بالأرقام:** أكثر من 700,000 زائر لمهرجان ليوا الدولي 2026 خلال 23 يوماً ([المكتب الإعلامي لأبوظبي](https://www.mediaoffice.abudhabi/en/arts-culture/liwa-international-festival-2026-liwa-2026-highlights-al-dhafra-region-as-leading-winter-tourism-destination-in-abu-dhabi/))، وزادت رخص المشاريع المنزلية (مبدع) في أبوظبي 15% في الربع الأول من 2026 ([Gulf News](https://gulfnews.com/business/economy/abu-dhabi-new-business-licences-jump-21-in-first-quarter-of-2026-1.500582677)).
 
 ## الحل
 زباين يحافظ على هذه العلاقة طوال السنة.
@@ -54,6 +49,10 @@
 | صاحب المشروع (مشروع منزلي أو أسرة منتجة) | صاحب مشروع، ويظهر متجره بعد موافقة المشرف | المتجر، المنتجات بالصور والخصومات، الطلبات، الزبائن، التقارير، بطاقات QR، الفعاليات، من يدير الحساب |
 | مدير حساب المشروع | يمنحه صاحب المشروع أو المشرف | يدير حساب المشروع نيابة عن صاحبه (مثل الابن أو البنت أو أحد الفريق) |
 | المشرف (واحد أو أكثر) | مشرف بموافقة مشرف آخر | يوافق على المشاريع بعد التحقق من الرخصة، ويدير الأشخاص والصلاحيات، ويرى كل الطلبات |
+
+**سهل لكل صاحب مشروع:** أغلب المشاريع المنزلية تحتاج حساباً واحداً فقط، **صاحب المشروع**. والابن أو البنت أو أي مساعد يقدر يديره لهم كـ **مدير حساب المشروع**. إضافة منتج = صورة واسم وسعر، بالعربي أو الإنجليزي.
+
+**الدفع والتوصيل اليوم:** زباين ما يستلم أي مدفوعات. المشتري يدفع لصاحب المشروع مباشرة، كاش أو تحويل بنكي، عند الاستلام أو التوصيل، مثل اليوم. وصاحب المشروع يختار استلام أو توصيل أو الاثنين، والطلب يعرض العنوان والحالة. الدفع الإلكتروني وشركاء التوصيل خطوة لاحقة.
 
 في المرحلة الثانية كان المستخدمون: المشتري (بدون حساب) والمنتج والمشرف. **في 12 ديسمبر أصبح "المنتج" اسمه "صاحب المشروع"، وأُضيف المشتري المسجّل ومدير حساب المشروع.** ويبقى الطلب ممكناً بدون حساب.
 
@@ -82,18 +81,22 @@
 
 المصادر: [docs/SOURCES.md](docs/SOURCES.md)
 
-## رحلة المشروع: الفكرة وما يعمل اليوم
-| المرحلة | التاريخ | ماذا كانت |
+## رحلة المشروع
+<details>
+<summary><b>سجل البناء: كيف كبر زباين من 4 إلى 19 ديسمبر (اضغط للفتح)</b></summary>
+
+| المرحلة | التاريخ | ماذا حدث |
 |---|---|---|
-| **المرحلة&nbsp;الأولى** | 5&nbsp;ديسمبر | بطاقة QR في بسطات المهرجان ليحفظ المشتري المشاريع المنزلية ويطلب منها طوال السنة بدون تطبيق. |
-| **المرحلة&nbsp;الثانية** | 10&nbsp;ديسمبر | نموذج يعمل بالعربية والإنجليزية: المتاجر، بطاقات QR، المشاريع المحفوظة، الطلب مع المتابعة، تكرار الطلب بضغطة، واتساب، موافقة المشرف، فيديو العرض. |
-| **تحديث** | 11&nbsp;ديسمبر | فئة الهدايا والبائعين الضيوف، المخطط، المقترح المحدّث. |
-| **تحديث** | 12&nbsp;ديسمبر | أصحاب المشاريع والمشترون المسجّلون ومدير حساب المشروع؛ صور المنتجات والخصومات؛ عنوان التوصيل وموقع الاستلام؛ الزبائن والولاء وأعياد الميلاد؛ التقارير؛ بطاقات QR تلقائية؛ الفعاليات؛ أكثر من مشرف. التفاصيل في [docs/CHANGES.md](docs/CHANGES.md). |
-| **تحديث** | 13&nbsp;ديسمبر | تغيّر الاسم من دايم إلى زباين مع شعار جديد. المهرجانات والأسواق، ومنظمو المهرجانات، وطلبات انضمام أصحاب المشاريع، و"تلقانا في" في كل متجر، والإضافة للتقويم والاتجاهات. دخول واحد، وصفحة الخصوصية داخل التطبيق. |
-| **تحديث** | 14&nbsp;ديسمبر | النسخة 6: مهرجانات حقيقية بتواريخها الحقيقية (غير مسجلة في زباين، والمشاريع تجريبية) مع البحث وخيارات الانضمام؛ متجر بسلة وإتمام طلب جانبي ونافذة الخصم؛ كميات المخزون؛ مفضلتي (المنتجات والمشاريع والمهرجانات)؛ الطلبات الملغية والمرتجعة؛ متابعة الهدايا؛ تقارير Excel وPDF؛ المشرف يضيف صلاحية أو سوقاً. التفاصيل في [docs/CHANGES.md](docs/CHANGES.md). |
-| **تحديث** | 14&nbsp;ديسمبر (مساءً) | النسخة 7: نافذة تتبع مع ZB- ثابتة؛ تفاصيل الطلب؛ الأكثر طلباً للزوار؛ قائمة انضم حسب الحساب؛ إعدادات الموقع للمشرف؛ جدول متابعة الهدايا؛ قاعدة البيانات المشتركة جاهزة في config.js. [docs/CHANGES.md](docs/CHANGES.md) |
-| **تحديث** | 17&nbsp;ديسمبر | مختبران آخران. C طلب من عرض الجوال (ZB-1063) ووجد الدخول في الصفحة الأولى فقط. D طلبت استلام (ZB-1062) وما تبي خرائط Google تفتح بنفسها. النسخة 14 تصلح الاثنين. |
-| **التالي** | 17&#8209;19&nbsp;ديسمبر | مختبرون أكثر عبر نموذج الرأي. التجربة الميدانية بعد الهاكاثون (انظر خطة التجربة). |
+| **الفكرة&nbsp;الأولى** | 4&nbsp;ديسمبر | منصة وخدمة مساعدة لمنتجي الظفرة. ركّزناها على اللحظة المهمة: بسطة المهرجان. |
+| **التسجيل&nbsp;1** | 5&nbsp;ديسمبر | بطاقة QR في بسطات المهرجان ليحفظ المشترون المشاريع المنزلية ويطلبوا طول السنة، بدون تطبيق. |
+| **التسجيل&nbsp;2** | 10&nbsp;ديسمبر | نموذج يعمل بالعربية والإنجليزية: متاجر، بطاقات QR، طلبات مع تتبع، واتساب، موافقة المشرف، فيديو عرض. |
+| **تحديث&nbsp;1** | 11&#8209;15&nbsp;ديسمبر | أصحاب المشاريع ومديروها، تغيير الاسم من دايم إلى زباين، المهرجانات والمنظمون، السلة وإتمام الطلب، المفضلة، متابعة الهدايا، التقارير، قاعدة بيانات مشتركة، نموذج الآراء. [كل التغييرات](docs/CHANGES.md) · [نموذج الآراء](https://yasminbudaham.github.io/zabayen-showcase/feedback/) |
+| **المرحلة&nbsp;3** | 16&nbsp;ديسمبر | ✅ **اجتازت**، مع مختبرتين حقيقيتين غيّرت آراؤهما التطبيق. [من اختبره](MILESTONE3.md) |
+| **تحديث&nbsp;2** | 17&nbsp;ديسمبر | مختبران آخران: زر الدخول في كل الصفحات، الخريطة تفتح فقط لما يضغطها المشتري، المتاجر تظهر "تجريبي" حتى يوافق عليها المشرف كرسمية. [سجل الأدلة](docs/evidence-log.csv) · [كل التغييرات](docs/CHANGES.md) |
+| **التسليم&nbsp;النهائي** | 19&nbsp;ديسمبر | التسليم النهائي. التجربة بعد الهاكاثون ([خطة التجربة](#خطة-التجربة-بعد-الهاكاثون)). |
+
+</details>
+
 
 **يعمل الآن:** البطاقة تفتح المتجر، الطلب بالاستلام أو التوصيل، المتابعة، حفظ المشاريع وتكرار الطلب للمشتري المسجّل، لوحة صاحب المشروع مع الزبائن والتقارير، صور المنتجات والخصومات، الفعاليات، موافقة المشرف مع أكثر من مشرف، العربية والإنجليزية على كل الأجهزة، قاعدة بيانات مشتركة تصل بها الطلبات لهواتف أصحاب المشاريع (من 15 ديسمبر)، تأكيد الطلب عبر واتساب، نموذج الآراء.
 **مخطط له:** تنبيهات الطلبات والتطبيق مغلق، الدخول بحساب Google، التجربة مع أصحاب مشاريع حقيقيين. خطة قاعدة البيانات: [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md). التفاصيل في [المقترح](docs/Zabayen_Proposal_Updated.pdf).
@@ -150,6 +153,19 @@
 | التكلفة | طباعة البطاقات؛ التطبيق يعمل على الخطط المجانية بهذا الحجم |
 
 لماذا ليس الآن: يجب أن توافق المشاريع الحقيقية أولاً، وبيانات المشترين الحقيقيين تعني مسؤولية حقيقية عن الخصوصية. المتجر وبطاقات QR وصفحات المنظمين وقاعدة البيانات المشتركة جاهزة لذلك.
+
+### كيف يموّل زباين نفسه (خطة بعد السنة الأولى المجانية)
+| من | السعر | ماذا يحصل |
+|---|---|---|
+| المشترون | **مجاني دائماً** | المسح والطلب والتتبع والمفضلة ودفتر الأختام |
+| مشاريع التجربة (أول 15) | **مجاني لسنة** | كل مزايا الباقة المميزة |
+| مشروع منزلي: الأساسية | **0 درهم شهرياً + 5% على كل طلب من زباين** | المتجر وبطاقة QR والطلبات والتتبع وقائمة الزبائن |
+| مشروع منزلي: المميزة | **49 درهم شهرياً + 2% على كل طلب من زباين** | الأساسية، مع التقارير (Excel وPDF) ومتابعة الهدايا وأعياد الميلاد والخصومات ومدير للحساب وأولوية في المهرجانات |
+| طلبات صاحب المشروع من واتسابه الخاص | **0%** | بدون عمولة: زباين يربح فقط من الطلبات اللي يجيبها |
+| منظمو المهرجانات | **الإدراج مجاني**، و300 درهم اختيارياً للظهور المميز خلال المهرجان | صفحة المهرجان وطلبات الانضمام |
+| بطاقات QR | **تحميل مجاني**، والطباعة بالتكلفة | بطاقات جاهزة للطباعة من التطبيق |
+
+مثال: مشروع يبيع بـ 2,000 درهم شهرياً عن طريق زباين يدفع 100 درهم في الأساسية، أو 89 درهم في المميزة (49 + 40).
 
 ## التواصل
 - أسئلة عن المشروع: افتح [Issue](https://github.com/yasminbudaham/zabayen-showcase/issues) في هذا المستودع.

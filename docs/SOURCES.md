@@ -57,3 +57,10 @@ These festivals are not registered with Zabayen and are not partners. The home b
 | ChatGPT (images) and Canva | The logo and icons (made for this project) | - |
 
 - Order messages phase 2 idea: [PHASE2_MESSAGES.md](PHASE2_MESSAGES.md)
+
+
+## Numbers used in the README and pitch deck
+| Number | Source |
+|---|---|
+| 700,000+ visitors in 23 days, Liwa International Festival 2026 | https://www.mediaoffice.abudhabi/en/arts-culture/liwa-international-festival-2026-liwa-2026-highlights-al-dhafra-region-as-leading-winter-tourism-destination-in-abu-dhabi/ |
+| Mobdea home-business licences +15% in Q1 2026 | https://gulfnews.com/business/economy/abu-dhabi-new-business-licences-jump-21-in-first-quarter-of-2026-1.500582677 |

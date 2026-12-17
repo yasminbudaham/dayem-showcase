@@ -1,39 +1,34 @@
-<p align="center"><img src="assets/logo-full.png" alt="Zabayen - Min Al Dhafra | زباين - من الظفرة" width="300"></p>
+<p align="center"><img src="assets/logo-full.png" alt="Zabayen - Min Al Dhafra | زباين - من الظفرة" width="200"></p>
 
-<h1 align="center">Zabayen - Min Al Dhafra | زباين - من الظفرة</h1>
 
 <p align="center"><b>Met them at the festival? Keep them all year.</b><br>
 Tatweer Hackathon Edition 2 · Track 2: Community · Al Dhafra</p>
 
-<p align="center">
-<a href="https://yasminbudaham.github.io/zabayen-showcase/"><img src="docs/badges/live-en.png" alt="Live web app, no download" height="30"></a> <a href="README.ar.md"><img src="docs/badges/languages-en.png" alt="English and Arabic" height="30"></a> <a href="MILESTONE3.md"><img src="docs/badges/tested-en.png" alt="Tested by real people, 15 to 17 Dec" height="30"></a> <a href="MILESTONE3.md"><img src="docs/badges/milestone3-en.png" alt="Milestone 3 passed" height="30"></a> <a href="docs/CHANGES.md"><img src="docs/badges/version-en.png" alt="Version 14" height="30"></a> <a href="docs/DATABASE_PLAN.md"><img src="docs/badges/database-en.png" alt="Shared live database" height="30"></a>
+<p align="center"><b>For the judges (what the hackathon asks for)</b><br>
+<a href="https://yasminbudaham.github.io/zabayen-showcase/"><img src="docs/badges/link-try-en.png" alt="Try it live" height="38"></a> <a href="https://yasminbudaham.github.io/zabayen-showcase/docs/videos.html?only=demo"><img src="docs/badges/link-demo-en.png" alt="Demo video" height="38"></a> <a href="https://yasminbudaham.github.io/zabayen-showcase/docs/deck.html"><img src="docs/badges/link-deck-en.png" alt="Pitch deck" height="38"></a> <a href="#how-zabayen-fits-with-what-already-exists"><img src="docs/badges/link-differs-en.png" alt="How it differs" height="38"></a> <a href="docs/SOURCES.md#ai-tools-used"><img src="docs/badges/link-ai-en.png" alt="AI tools used" height="38"></a>
+</p>
+
+<p align="center">More<br>
+<a href="https://yasminbudaham.github.io/zabayen-showcase/docs/phone.html"><img src="docs/badges/link-phone-en.png" alt="Phone view on a laptop" height="28"></a> <a href="docs/Zabayen_Guide_for_Judges.pdf"><img src="docs/badges/link-guide-en.png" alt="Guide for judges" height="28"></a> <a href="docs/TRY_THE_DEMO.md"><img src="docs/badges/link-accounts-en.png" alt="Demo accounts" height="28"></a> <a href="docs/Zabayen_Proposal_Updated.pdf"><img src="docs/badges/link-proposal-en.png" alt="Proposal" height="28"></a> <a href="https://yasminbudaham.github.io/zabayen-showcase/docs/videos.html?only=how"><img src="docs/badges/link-howto-en.png" alt="How-to videos" height="28"></a>
 </p>
 
 <p align="center">
-<a href="https://yasminbudaham.github.io/zabayen-showcase/"><b>▶ Try it live</b></a> ·
-<a href="https://yasminbudaham.github.io/zabayen-showcase/docs/phone.html">📱 Phone view on a laptop</a> ·
-<a href="https://yasminbudaham.github.io/zabayen-showcase/docs/videos.html?only=demo">🎬 Demo video</a> ·
-<a href="https://yasminbudaham.github.io/zabayen-showcase/docs/deck.html"><b>📊 Pitch deck</b></a> ·
-<a href="MILESTONE3.md">✅ Milestone 3: who tested it</a> ·
-<a href="docs/Zabayen_Guide_for_Judges.pdf">🧭 Guide for judges</a> ·
-<a href="docs/TRY_THE_DEMO.md">🔑 Demo accounts</a> ·
-<a href="docs/Zabayen_Proposal_Updated.pdf">📄 Proposal</a> ·
-<a href="https://yasminbudaham.github.io/zabayen-showcase/docs/videos.html?only=how">▶ How-to videos</a> ·
-<a href="docs/SOURCES.md#ai-tools-used">🤖 AI tools used</a> ·
-<a href="README.ar.md">اقرأ بالعربية</a>
+<a href="README.ar.md"><img src="docs/badges/languages-en.png" alt="English and Arabic" height="30"></a> <a href="MILESTONE3.md"><img src="docs/badges/tested-en.png" alt="Tested by real people, 15 to 17 Dec" height="30"></a> <a href="MILESTONE3.md"><img src="docs/badges/milestone3-en.png" alt="Milestone 3 passed" height="30"></a> <a href="docs/CHANGES.md"><img src="docs/badges/version-en.png" alt="Version 14.1" height="30"></a> <a href="docs/DATABASE_PLAN.md"><img src="docs/badges/database-en.png" alt="Shared live database" height="30"></a>
 </p>
 
 <p align="center"><b>In 30 seconds</b></p>
 <table align="center"><tr><td align="center" width="33%"><a href="https://yasminbudaham.github.io/zabayen-showcase/"><img src="docs/shop.jpg" alt="1. Scan" width="300"></a><br><b>1. Scan</b> the QR card at the stall: the shop opens</td><td align="center" width="33%"><a href="https://yasminbudaham.github.io/zabayen-showcase/"><img src="docs/step2-track.jpg" alt="2. Order and track" width="300"></a><br><b>2. Order and track</b> with the ZB- number, no account</td><td align="center" width="33%"><a href="https://yasminbudaham.github.io/zabayen-showcase/"><img src="docs/festivals.jpg" alt="3. Find them again" width="300"></a><br><b>3. Find them again</b> at the next festival or market</td></tr></table>
 
 <p align="center"><b>At a glance</b></p>
-<table align="center"><tr><td align="center"><b>7</b><br>festivals and markets listed</td><td align="center"><b>4</b><br>real testers, their feedback shaped the app</td><td align="center"><b>6</b><br>account types</td><td align="center"><b>2</b><br>languages: English and Arabic</td><td align="center"><b>seconds</b><br>for an order to reach the owner</td></tr></table>
+<table align="center"><tr><td align="center"><b>700,000+</b><br>festival visitors in 23 days (Liwa 2026)</td><td align="center"><b>7</b><br>festivals and markets listed</td><td align="center"><b>4</b><br>real testers, their feedback shaped the app</td><td align="center"><b>6</b><br>account types</td><td align="center"><b>2</b><br>languages: English and Arabic</td><td align="center"><b>within 20 seconds</b><br>for an order to reach the owner</td></tr></table>
 
 
 > **New name:** Zabayen | زباين ("customers" in Emirati) was called **Dayem** until 13 Dec 2026. We renamed it because dayem.ae is an existing project with a similar idea.
 
 ## The problem
 Home and family businesses in Al Dhafra meet many buyers at festivals, but lose them when the festival ends. A buyer who liked a product often can't find the business again, and the business owner has no list of who bought from them.
+
+**In numbers:** more than 700,000 people visited Liwa International Festival 2026 in 23 days ([Abu Dhabi Media Office](https://www.mediaoffice.abudhabi/en/arts-culture/liwa-international-festival-2026-liwa-2026-highlights-al-dhafra-region-as-leading-winter-tourism-destination-in-abu-dhabi/)), and new home-business (Mobdea) licences in Abu Dhabi rose 15% in Q1 2026 ([Gulf News](https://gulfnews.com/business/economy/abu-dhabi-new-business-licences-jump-21-in-first-quarter-of-2026-1.500582677)).
 
 ## The solution
 Zabayen keeps that link all year.
@@ -54,6 +49,10 @@ Business owners get a shop page, orders with a status, their customers (repeat b
 | Business manager | Given by the owner or an admin | Runs the business account for the owner (for example a son or daughter, or a team member) |
 | Festival organiser | Approved by an admin | Adds festivals and markets (dates, hours, place, map, stalls), accepts or declines businesses that ask to join |
 | Admin (one or more) | Admin, approved by another admin | Approves businesses (licence checked), manages people and access, sees all orders |
+
+**Easy for every owner:** most home businesses need only one account, **Business owner**. A son, daughter or helper can run it for them as **Business manager**. Adding a product is a photo, a name and a price, in Arabic or English.
+
+**Payment and delivery today:** Zabayen does not take payments. The buyer pays the business directly, in cash or by bank transfer, on pickup or delivery, as they do today. The business chooses pickup, delivery or both, and the order shows the address and the status. Online payment and delivery partners are a later step.
 
 At Check-in 2 the users were buyers (no account), producers and admins. **On 12 Dec "producer" became "business owner", and registered buyers and business managers were added.** Buyers can still order without an account. **On 13 Dec festival organisers and the festivals page were added, and sign-in became username and password only.**
 
@@ -83,22 +82,22 @@ Home businesses already sell at festival souqs and on Instagram and WhatsApp. Za
 
 Sources: [docs/SOURCES.md](docs/SOURCES.md)
 
-## Project journey: the idea and what works today
-| Stage | Date | What it was |
+## Project journey
+<details>
+<summary><b>Build log: how Zabayen grew, 4 to 19 Dec (click to open)</b></summary>
+
+| Stage | Date | What happened |
 |---|---|---|
-| **Check&#8209;in&nbsp;1** | 5&nbsp;Dec | A QR card at festival stalls so buyers save home and family businesses and order again all year, with no app. |
-| **Check&#8209;in&nbsp;2** | 10&nbsp;Dec | Working prototype in English and Arabic: shops, QR cards, saved businesses, orders with tracking, one-tap repeat order, WhatsApp, admin approval, demo video. |
-| **Update** | 11&nbsp;Dec | Gifts category and guest sellers, flowchart, updated proposal. |
-| **Update** | 12&nbsp;Dec | Business owners, registered buyers and business managers; product photos and discounts; delivery address and pickup location; customers, loyalty and birthdays; reports; automatic QR cards; events; several admins. See [docs/CHANGES.md](docs/CHANGES.md). |
-| **Update** | 13&nbsp;Dec | Renamed from Dayem to Zabayen with a new logo. Festivals and markets: festival organisers, join requests from business owners, "Find us at" on each shop, add to calendar and directions. In-app privacy page, single sign-in, phone/tablet/laptop fit. |
-| **Update** | 14&nbsp;Dec | Version 6: real festivals with real dates (not registered with Zabayen, test businesses), search and Join options; shop with cart, side checkout and discount pop-up; stock quantities; My favourites (products, businesses, festivals); cancelled orders and returns; gift tracker; reports with Excel and PDF; admin adds access or a market. See [docs/CHANGES.md](docs/CHANGES.md). |
-| **Update** | 14&nbsp;Dec (night) | Version 7: track pop-up with a fixed ZB- prefix; order details; most ordered businesses and products for visitors; Join menu by account (buyers can open a business on the same account); admin Site settings; gift tracker table; support and organiser pages cleaned up; shared database ready in `config.js`. See [docs/CHANGES.md](docs/CHANGES.md). |
-| **Update** | 15&nbsp;Dec | Version 8: edit products and their photos, clearer discount fields, free order confirmation (WhatsApp message and alerts on the device), shared database on, transparent tab icon on MacBook. See [docs/CHANGES.md](docs/CHANGES.md). |
-| **Update** | 15&nbsp;Dec (afternoon) | Version 9: photos and details for 24 products in the 5 example shops (AI concept photos), and owner sign-ins for Bait Al Luqaimat, Oud Al Mirfa and Nahal Al Dhafra. See [docs/CHANGES.md](docs/CHANGES.md). |
-| **Update** | 15&nbsp;Dec (afternoon) | Version 9.1: feedback form with no sign-in (https://yasminbudaham.github.io/zabayen-showcase/feedback/), survey removed, proposal updated to what really happened. |
-| **Update** | 15&nbsp;Dec (evening) | Version 10: How it works page. See [docs/CHANGES.md](docs/CHANGES.md). |
-| **Update** | 17&nbsp;Dec | Two more testers. C ordered from the phone view (ZB-1063) and found Sign in only on the first page. D ordered for pickup (ZB-1062) and did not want Google Maps to open by itself. Version 14 fixes both. |
-| **Next** | 17&#8209;19&nbsp;Dec | More testers through the online feedback form. The pilot comes after the hackathon (see the pilot plan). |
+| **First&nbsp;idea** | 4&nbsp;Dec | A platform and helper service for Al Dhafra producers. Narrowed to the moment that matters: the festival stall. |
+| **Check&#8209;in&nbsp;1** | 5&nbsp;Dec | A QR card at festival stalls so buyers save home businesses and order again all year, with no app. |
+| **Check&#8209;in&nbsp;2** | 10&nbsp;Dec | Working prototype in English and Arabic: shops, QR cards, orders with tracking, WhatsApp, admin approval, demo video. |
+| **Update&nbsp;1** | 11&#8209;15&nbsp;Dec | Business owners and managers, renamed from Dayem to Zabayen, festivals and organisers, cart and checkout, favourites, gift tracker, reports, shared database, feedback form. [All changes](docs/CHANGES.md) · [Feedback form](https://yasminbudaham.github.io/zabayen-showcase/feedback/) |
+| **Milestone&nbsp;3** | 16&nbsp;Dec | ✅ **Passed**, with 2 real testers whose feedback changed the app. [Who tested it](MILESTONE3.md) |
+| **Update&nbsp;2** | 17&nbsp;Dec | 2 more testers: Sign in on every page, the map opens only when the buyer taps it, shops show "test" until approved as Official. [Evidence log](docs/evidence-log.csv) · [All changes](docs/CHANGES.md) |
+| **Final** | 19&nbsp;Dec | Final submission. The pilot comes after the hackathon ([pilot plan](#pilot-plan-after-the-hackathon)). |
+
+</details>
+
 
 **Working now:** QR card to shop, cart and checkout with pickup or delivery, free order confirmation on WhatsApp and alerts on the device, Track pop-up (type only the number), order details, My favourites and order again for registered buyers, business owner dashboard (orders, products with stock and editing with photos, customers and gift tracker, reports with Excel and PDF), festivals and markets with join requests and organiser preview, admin approval, Site settings and support accounts, English and Arabic on all devices, shared Supabase database on (since 15 Dec).
 **Planned:** alerts when the app is closed (web push or email),  sign in with Google, pilot with real business owners. The database plan: [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md). Details: [proposal](docs/Zabayen_Proposal_Updated.pdf). Switch on the shared database: [docs/DATABASE_SETUP.md](docs/DATABASE_SETUP.md). Messages after an order (phase 2, after the milestones): [docs/PHASE2_MESSAGES.md](docs/PHASE2_MESSAGES.md).
@@ -159,6 +158,19 @@ A small, measured pilot at one festival:
 | Cost | Printing the cards; the app runs on free plans at this size |
 
 Why not now: real businesses must agree first, and real buyers' details bring real privacy duties. The shop, the QR cards, the organiser pages and the shared database are ready for it.
+
+### How Zabayen pays for itself (plan after the free first year)
+| Who | Price | What they get |
+|---|---|---|
+| Buyers | **Free, always** | Scan, order, track, favourites, Khatm book |
+| Pilot businesses (first 15) | **Free for 1 year** | Everything in Plus |
+| Home business: Basic | **0 AED a month + 5% per Zabayen order** | Shop, QR card, orders, tracking, customer list |
+| Home business: Plus | **49 AED a month + 2% per Zabayen order** | Basic, plus reports (Excel, PDF), gift tracker and birthdays, discounts, a business manager, priority at festivals |
+| Orders the owner gets on their own WhatsApp | **0%** | No commission: Zabayen earns only on the orders it brings |
+| Festival organisers | **Free to list**, optional 300 AED to be featured during a festival | Festival page and join requests |
+| QR cards | **Free to download**, printing at cost | Print-ready cards from the app |
+
+Example: a business that sells 2,000 AED a month through Zabayen pays 100 AED on Basic, or 89 AED on Plus (49 + 40).
 
 ## Contact
 - Questions about the project: open an [issue](https://github.com/yasminbudaham/zabayen-showcase/issues) on this repository.
