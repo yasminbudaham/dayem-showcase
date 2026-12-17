@@ -2,10 +2,13 @@
 
 Tatweer Hackathon Edition 2 · Track 2: Community · Team Nakhla (Yasmin Budaham)
 
+**Result: Passed** (announced 16 Dec 2026). Submitted 15 Dec; this page shows what was tested and what changed.  
+**النتيجة: اجتازت** (أُعلنت 16 ديسمبر 2026).
+
 **Live demo:** https://yasminbudaham.github.io/zabayen-showcase/
 *Zabayen was called Dayem until 13 Dec 2026.*
 
-**Video of it working:** [docs/Zabayen_Demo_Video.mp4](docs/Zabayen_Demo_Video.mp4) and the how-to videos in [docs/videos/](docs/videos/). Real tester recordings: add to docs/videos/ (for example milestone3_tester_A.mp4).
+**Video of it working:** [demo video](https://yasminbudaham.github.io/zabayen-showcase/docs/videos.html?only=demo) and [how-to videos for each user](https://yasminbudaham.github.io/zabayen-showcase/docs/videos.html?only=how), both play in the browser.
 **Repository:** this repository
 
 ## What the working core does today
@@ -28,6 +31,12 @@ Real people outside the team used the working core themselves. Roles only, no na
 | B | Home business owner (friend) | 15 Dec | Remotely, live link | Registered a test home business (Liwa Golden Dates) and added 1 product without photos; also tried the buyer side | The registration reached the admin and waits for approval | Liked the idea; the buyer side is perfect and quick. Noticed no visible rules for password strength or username length, and the business sign-up form feels a little long for the fast style. Signing in with an account that does not exist seemed to do nothing (the message is only a short pop-up at the top) |
 
 Both testers used fake details and agreed that their words can be used without their names or numbers.
+
+### Testing after Milestone 3
+| Tester | Role | Date | How | What they did | What they said | What we changed |
+|---|---|---|---|---|---|---|
+| C | Tester (role to be added) | 17 Dec | Remotely, phone view on a laptop (docs/phone.html) | Placed a test order and got ZB-1063 | Sign in and sign up are only on the first page; on other pages they had to go back to the first page to sign in | Version 14: a Sign in button at the top of every page, in Zabayen and Dirtna |
+| D | Buyer, no account (role to be added) | 17 Dec | Remotely, scanned the QR card of the Bait Al Luqaimat test shop | Ordered 2 products for pickup and got ZB-1062 | Did not like Google Maps opening by itself after choosing pickup; because it opened, she missed the next steps, like sending the order on WhatsApp | Version 14: the map never opens by itself; the order page has Google Maps and Apple Maps links |
 
 **Testing:** the first tests took place on 15 Dec 2026, with feedback given by WhatsApp. The online feedback form was added after that, so those answers are copied into the form by the team from 16 Dec. Testing is still going on: new testers fill in the form themselves. [docs/evidence-log.csv](docs/evidence-log.csv) shows which, for each answer.
 

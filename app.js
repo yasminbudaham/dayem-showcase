@@ -269,7 +269,7 @@ const ROLES = {
 };
 function nav(active) {
   const r = role();
-  const items = !r ? [["home", "home", "Home", "الرئيسية"], ["how", "info", "How it works", "كيف يعمل"], ["businesses", "store", "Businesses", "المشاريع"], ["festivals", "calendar", "Festivals", "المهرجانات"], ["order", "search", "Track order", "تتبع الطلب"], ["login", "login", "Sign in", "الدخول"]]
+  const items = !r ? [["home", "home", "Home", "الرئيسية"], ["how", "info", "How it works", "كيف يعمل"], ["businesses", "store", "Businesses", "المشاريع"], ["festivals", "calendar", "Festivals", "المهرجانات"], ["order", "search", "Track order", "تتبع الطلب"]]
     : r === "buyer" ? [["home", "home", "Home", "الرئيسية"], ["festivals", "calendar", "Festivals", "المهرجانات"], ["book", "book", "Khatm book", "دفتر أختامي"], ["saved", "heart", "My favourites", "مفضلتي"], ["myorders", "receipt", "My orders", "طلباتي"], ["profile", "user", "Profile", "حسابي"]]
     : r === "admin" ? [["admin", "control", "Control room", "غرفة التحكم"], ["festivals", "calendar", "Festivals", "المهرجانات"], ["site", "home", "Site", "الموقع"], ["profile", "user", "Profile", "حسابي"]]
     : r === "support" ? [["admin", "control", "Control room", "غرفة التحكم"], ["festivals", "calendar", "Festivals", "المهرجانات"], ["profile", "user", "Profile", "حسابي"]]
@@ -278,7 +278,7 @@ function nav(active) {
   const link = ([k, i, en, ar]) => `<a href="#/${k === "home" ? "" : k}" ${k === "order" ? `onclick="event.preventDefault();trackModal()"` : ""} class="${active === k ? "on" : ""}" ${active === k ? 'aria-current="page"' : ""}>${ic(i)}<span>${t(en, ar)}</span></a>`;
   $("navlinks").innerHTML = items.map(link).join("");
   $("tools").innerHTML = `<button class="langbtn" onclick="setLang('${S.lang === "ar" ? "en" : "ar"}')" aria-label="${S.lang === "ar" ? "English" : "العربية"}">${ic("globe")}<span lang="${S.lang === "ar" ? "en" : "ar"}">${S.lang === "ar" ? "English" : "عربي"}</span></button>` +
-    (r ? `<button class="iconbtn" onclick="logout()" title="${t("Log out", "خروج")}" aria-label="${t("Log out", "خروج")}">${ic("logout")}</button>` : "");
+    (r ? `<button class="iconbtn" onclick="logout()" title="${t("Log out", "خروج")}" aria-label="${t("Log out", "خروج")}">${ic("logout")}</button>` : (active === "login" ? "" : `<a class="signinbtn" href="#/login" onclick="S.staffReq=false;S.showRegister=false">${ic("login")}<span>${t("Sign in", "الدخول")}</span></a>`));
   $("bnav").innerHTML = items.filter(x => x[0] !== "book").slice(0, 5).map(link).join("");
 }
 function render() {
@@ -307,6 +307,9 @@ function socialLabel(x) { const u = x.url.replace(/^https?:\/\/(www\.)?/i, "").r
 const socials = p => (p.socials || []).concat(p.instagram ? [{ type: "instagram", url: socialUrl("instagram", p.instagram) }] : []).filter(x => x.url);
 window.addEventListener("storage", e => { if (e.key === "dy_db4") { DB = store.get("dy_db4", DB); render(); } });
 const exampleNote = () => `<div class="examplenote">🧪 ${t("Example businesses for the prototype. Real Al Dhafra home businesses will be added soon.", "مشاريع تجريبية للنموذج الأولي. ستُضاف مشاريع منزلية حقيقية من الظفرة قريباً.")}</div>`;
+/* v14: every business is "test" until an admin approves it as official (licence checked) */
+const isOfficial = p => !!(p && p.official);
+const bizTag = p => isOfficial(p) ? `<span class="extag offtag">✓ ${t("Official", "رسمي")}</span>` : `<span class="extag">${t("test", "تجريبي")}</span>`;
 function thumb(p, big) { return p.photos && p.photos.length ? `<img class="pimg${big ? " big" : ""}" src="${p.photos[0]}" alt="">` : `<span class="picon${big ? " big" : ""}">${p.icon}</span>`; }
 function priceHTML(p) {
   const d = p.discount, left = d && d.firstN ? d.firstN - d.used : null;
@@ -333,7 +336,7 @@ function bizCard(p) {
     <div class="bbody"><a class="bname" href="#/p/${p.id}">${esc(bname(p))}</a><span class="bmeta">${esc(L(cat(p.cat)))} · ${ic("pin")} ${esc(L(area(p.area)))}</span>
       <div class="bprods">${ps.slice(0, 4).map(x => `<span title="${esc(L(x))}">${x.photos && x.photos[0] ? `<img src="${x.photos[0]}" alt="">` : x.icon}</span>`).join("")}${ps.length > 4 ? `<span class="more">+${ps.length - 4}</span>` : ""}</div>
       <div class="bfoot"><span class="bfrom">${ps.length ? t("from", "يبدأ من") + " <b>" + aed(from) + "</b>" : t("No products yet", "لا توجد منتجات بعد")}</span><span class="bsaves">${ic("heart")} ${saves}</span></div>
-      ${p.example ? `<span class="extag">${t("test", "تجريبي")}</span>` : ""}</div></article>`;
+      ${bizTag(p)}</div></article>`;
 }
 function endNote(o) {
   return o.status === "cancelled" ? `<div class="endnote cancel">${ic("ban")} <b>${o.cancelBy === "business" ? t("Cancelled by the business", "ألغاه صاحب المشروع") : t("Cancelled by the buyer", "ألغاه المشتري")}:</b> ${esc(L(CANCEL[o.cancelReason] || CANCEL.other))}${o.cancelNote ? `<div class="note">${esc(LX(o.cancelNote))}</div>` : ""}</div>`
@@ -398,7 +401,7 @@ const VIEWS = {
       <div class="note">${esc(o.code)} · ${when(o.createdAt)} · ${o.method === "delivery" ? "🚚 " + t("Delivery", "توصيل") : "🙋 " + t("Pickup", "استلام")}${o.eta && o.status === "ready" ? ` · ⏱️ ${esc(LX(o.eta))}` : ""}</div>
       <ul style="padding-inline-start:20px">${o.items.map(x => `<li>${x.icon} ${esc(L(x))} × ${x.q} = ${aed((x.price - x.off) * x.q)}</li>`).join("")}</ul>
       ${o.discount ? `<div class="note">${t("Before discount", "قبل الخصم")}: ${aed(o.subtotal)} · ${t("Discount", "الخصم")}: -${aed(o.discount)}</div>` : ""}<b>${t("Total", "المجموع")}: ${aed(o.total)}</b>
-      ${o.method === "pickup" && !ended ? `<div class="pickbox">📍 <b>${t("Pick up from", "الاستلام من")}:</b> ${esc(S.lang === "ar" ? p.addressAr : p.address)} · <a target="_blank" rel="noopener" href="${esc(p.map)}">${t("Open in maps", "افتح في الخرائط")}</a></div>` : ""}
+      ${o.method === "pickup" && !ended ? `<div class="pickbox">📍 <b>${t("Pick up from", "الاستلام من")}:</b> ${esc(S.lang === "ar" ? p.addressAr : p.address)} <br><a target="_blank" rel="noopener" href="${esc(p.map)}">${t("Open in Google Maps", "افتح في خرائط Google")}</a> · <a target="_blank" rel="noopener" href="https://maps.apple.com/?q=${encodeURIComponent(p.address || "")}">${t("Open in Apple Maps", "افتح في خرائط Apple")}</a><br><small>${t("Only when you are ready to go. Nothing opens by itself.", "فقط لما تكون جاهز تروح. ما يفتح شي بنفسه.")}</small></div>` : ""}
       ${ended ? endNote(o) : `<ul class="timeline">${ZABAYEN.status.map((s, i) => { const h = o.history.filter(x => x.status === s.id).pop(); return `<li class="${i < idx || (i === idx && s.id === "done") ? "done" : i === idx ? "now" : ""}"><b>${esc(L(s))}</b>${h ? `<small>${when(h.at)}</small>` : ""}</li>`; }).join("")}</ul>`}
       <div class="row">${o.status === "sent" && (isBuyer() || !o.username) ? `<button class="btn ghost" onclick="cancelAsk('${o.code}')">${ic("ban")} ${t("Cancel order", "إلغاء الطلب")}</button>` : ""}<button class="btn" onclick="orderAgain('${o.code}')">${ic("repeat")} ${t("Order again", "اطلب مرة ثانية")}</button></div></div>`;
   },
@@ -602,7 +605,7 @@ function prodCard(p, x, mode) {
 }
 function shopHead(p, owns) {
   const sv = isBuyer() && savedBy(me().username).includes(p.id), mine = isBuyer() ? DB.orders.filter(o => o.biz === p.id && o.username === me().username).pop() : null;
-  return `<section class="shophero" style="--c:${p.color || "#6B3E26"}"><span class="bpattern"></span><div class="shopid">${bizLogo(p, "xl")}<div><h1>${esc(bname(p))}</h1><span class="smeta">${esc(L(cat(p.cat)))} · ${ic("pin")} ${esc(L(area(p.area)))}</span></div></div>
+  return `<section class="shophero" style="--c:${p.color || "#6B3E26"}"><span class="bpattern"></span><div class="shopid">${bizLogo(p, "xl")}<div><h1>${esc(bname(p))}${isOfficial(p) ? ` <span class="offbadge">✓ ${t("Official", "رسمي")}</span>` : ""}</h1><span class="smeta">${esc(L(cat(p.cat)))} · ${ic("pin")} ${esc(L(area(p.area)))}</span></div></div>
     <p class="sstory">${esc(story(p))}</p>${findUsAt(p)}
     ${socials(p).length ? `<div class="soclinks">${socials(p).map(x => `<a class="soc" target="_blank" rel="noopener" href="${esc(x.url)}" title="${esc(t(SOCIAL[x.type][0], SOCIAL[x.type][1]))}">${ic(SOCIAL[x.type][2])}<span>${esc(socialLabel(x))}</span></a>`).join("")}</div>` : ""}
     <div class="links">${!owns && p.whatsapp ? `<a class="btn sm ghost light" target="_blank" rel="noopener" href="https://wa.me/${esc(p.whatsapp)}?text=${encodeURIComponent(t("Hello, I found you on Zabayen.", "مرحبا، شفتكم في زباين."))}">${ic("chat")} WhatsApp</a>` : ""}
@@ -615,7 +618,7 @@ function viewAs(p) {
 function shopCustomer(p, owns) {
   const ps = p.products.filter(x => x.available), n = cartCount();
   const srt = S.psort || "", list = ps.slice().sort((a, b) => srt === "low" ? a.price - b.price : srt === "high" ? b.price - a.price : srt === "sale" ? (b.discount ? 1 : 0) - (a.discount ? 1 : 0) : 0);
-  return `${owns ? viewAs(p) + `<p class="note center">${t("This is what buyers see. Try adding to the cart: nothing is sent while you are the owner.", "هذا ما يراه المشترون. جرّب الإضافة للسلة: لا يُرسل شيء وأنت صاحب المشروع.")}</p>` : ""}${p.example ? exampleNote() : ""}${shopHead(p, owns)}
+  return `${owns ? viewAs(p) + `<p class="note center">${t("This is what buyers see. Try adding to the cart: nothing is sent while you are the owner.", "هذا ما يراه المشترون. جرّب الإضافة للسلة: لا يُرسل شيء وأنت صاحب المشروع.")}</p>` : ""}${isOfficial(p) ? "" : exampleNote()}${shopHead(p, owns)}
     <div class="ptools"><h2>${ic("bag")} ${t("Products", "المنتجات")} <span class="pill">${ps.length}</span></h2><select onchange="S.psort=this.value;render()" aria-label="${t("Sort", "ترتيب")}">${[["", "Featured", "المميزة"], ["sale", "Discounts first", "الخصومات أولاً"], ["low", "Price: low to high", "السعر: من الأقل"], ["high", "Price: high to low", "السعر: من الأعلى"]].map(([k, en, ar]) => `<option value="${k}" ${srt === k ? "selected" : ""}>${t(en, ar)}</option>`).join("")}</select></div>
     <div class="pgrid">${list.map(x => prodCard(p, x)).join("") || `<p class="note">${t("No products yet.", "لا توجد منتجات بعد.")}</p>`}</div>
     ${n ? `<button class="cartfab" onclick="openCart()">${ic("cart")}<span class="cnum">${n}</span><span>${t("View cart", "عرض السلة")} · <b>${aed(cartTotals(p).total)}</b></span></button>` : ""}`;
@@ -685,7 +688,7 @@ function orderForm(p, T) {
       <div ${u && a.address ? "hidden" : ""}><label>${t("Area and full address (required)", "المنطقة والعنوان الكامل (إلزامي)")}</label><input id="oArea" value="${esc(a.area || "")}" placeholder="${t("Area, e.g. Madinat Zayed", "المنطقة، مثال: مدينة زايد")}"><textarea id="oAddr" rows="2" placeholder="${t("Villa or building, street, landmark", "الفيلا أو البناية، الشارع، علامة مميزة")}">${esc(a.address || "")}</textarea>
       ${u ? `<label class="check"><input type="checkbox" id="oKeep" checked> ${t("Save this as my address", "احفظه كعنواني")}</label>` : ""}</div></div>`;
   const pick = `<div class="mbox mpick" ${m === "pickup" ? "" : "hidden"}><div class="pickbox">📍 <b>${t("Pick up from", "الاستلام من")}:</b> ${esc(S.lang === "ar" ? p.addressAr : p.address)}</div>
-      <label>${t("How do you want our location?", "كيف تبي نرسل لك موقعنا؟")}</label><select id="oLoc">${[["Open it in Google Maps now", "افتحه في خرائط Google الآن"], ["Open it in Apple Maps", "افتحه في خرائط Apple"], ["Send the location to my WhatsApp", "أرسلوا الموقع لواتسابي"], ["Call me with directions", "اتصلوا فيني ودلّوني"]].map(([en, ar]) => `<option value="${en}">${t(en, ar)}</option>`).join("")}</select></div>`;
+      <label>${t("How do you want our location?", "كيف تبي نرسل لك موقعنا؟")}</label><select id="oLoc">${[["I will open the map myself later", "بفتح الخريطة بنفسي لاحقاً"], ["Send the location to my WhatsApp", "أرسلوا الموقع لواتسابي"], ["Call me with directions", "اتصلوا فيني ودلّوني"]].map(([en, ar]) => `<option value="${en}">${t(en, ar)}</option>`).join("")}</select></div>`;
   return `${who}<label>${t("How do you want to receive it?", "كيف تبي تستلم؟")}</label><div class="methods"><button class="${m === "delivery" ? "on" : ""}" data-m="delivery" onclick="setMethod('delivery')">${ic("truck")} ${t("Delivery", "توصيل")}</button><button class="${m === "pickup" ? "on" : ""}" data-m="pickup" onclick="setMethod('pickup')">${ic("user")} ${t("I will pick it up", "باستلمه بنفسي")}</button></div>
     ${deliv}${pick}<label>${t("Note (optional)", "ملاحظة (اختياري)")}</label><input id="oNote">
     <div class="ctot">${T.disc ? `<div><span>${t("Before discount", "قبل الخصم")}</span><s>${aed(T.sub)}</s></div><div class="sale"><span>${t("Discount", "الخصم")}</span><b>-${aed(T.disc)}</b></div>` : ""}<div class="big"><span>${t("Total", "المجموع")}</span><b>${aed(T.total)}</b></div></div>
@@ -705,8 +708,7 @@ function placeOrder(bid) {
   T.lines.forEach(l => { const x = p.products.find(y => y.id === l.id); x.stock = Math.max(0, x.stock - l.q); });
   if (u && S.method === "delivery" && ($("oKeep") || {}).checked) u.addr = { emirate: v("oEm"), area: v("oArea"), address: v("oAddr") };
   const loc = v("oLoc"); S.cart = {}; persistCart(); save(); S.justOrdered = o.code; S.drawer = null; closeModal();
-  if (S.method === "pickup" && loc.startsWith("Open it in Google")) window.open(p.map, "_blank");
-  if (S.method === "pickup" && loc.startsWith("Open it in Apple")) window.open("https://maps.apple.com/?q=" + encodeURIComponent(p.address), "_blank");
+  /* v14: the map never opens by itself (tester ZB-1062); the buyer opens it from the order page when ready */
   location.hash = "#/order/" + o.code;
 }
 function orderAgain(code) {
@@ -822,7 +824,7 @@ VIEWS.biz = function () {
       <h3>${ic("check")} ${t("Where you were", "وين كنت")}</h3>${past.map(row).join("") || `<p class="note">-</p>`}
       <p class="note">${ic("calendar")} ${t("To join a festival or market, use the Festivals page.", "للانضمام لمهرجان أو سوق، استخدم صفحة المهرجانات.")}</p>`; }
   if (tab === "team") body = teamTab(p);
-  return `${p.example ? exampleNote() : ""}${p.closing ? `<div class="warnbar">${ic("ban")} ${t("You asked to close this business. Your shop is hidden while the Zabayen team checks it.", "طلبت إغلاق هذا المشروع. متجرك مخفي بينما يراجعه فريق زباين.")} <button class="linkbtn" onclick="closeBizCancel()">${t("Keep it open", "أبقِه مفتوحاً")}</button></div>` : ""}
+  return `${isOfficial(p) ? "" : exampleNote()}${p.closing ? `<div class="warnbar">${ic("ban")} ${t("You asked to close this business. Your shop is hidden while the Zabayen team checks it.", "طلبت إغلاق هذا المشروع. متجرك مخفي بينما يراجعه فريق زباين.")} <button class="linkbtn" onclick="closeBizCancel()">${t("Keep it open", "أبقِه مفتوحاً")}</button></div>` : ""}
     <section class="bizhero" style="--c:${p.color || "#6B3E26"}"><span class="bpattern"></span><div class="shopid">${bizLogo(p, "xl")}<div><span class="hkick">${greet()}, ${esc(u.name.split(" ")[0])}</span><h1>${esc(bname(p))}</h1>
       <span class="smeta">${role() === "manager" ? "🤝 " + t("You manage this account", "أنت تدير هذا الحساب") : "🧺 " + t("Your business", "مشروعك")} · ${p.closing ? "⏳ " + t("Closing", "قيد الإغلاق") : p.approved ? "✅ " + t("Visible to buyers", "ظاهر للمشترين") : "⏳ " + t("Waiting for approval", "بانتظار الموافقة")}</span></div>${switcher}</div>
       <div class="links"><a class="btn sm light" href="#/p/${p.id}" onclick="S.view='owner'">${ic("eye")} ${t("See my shop", "شوف متجري")}</a><button class="btn sm light" onclick="S.tab='qr';render()">${ic("qr")} ${t("QR cards", "بطاقات QR")}</button><a class="btn sm light" href="#/reports">${ic("chart")} ${t("Reports", "التقارير")}</a>${!p.logo ? `<label class="btn sm light">${ic("image")} ${t("Add logo", "أضف شعار")}<input type="file" accept="image/*" hidden onchange="setPic(this,'logo')"></label>` : ""}</div></section>
@@ -1299,10 +1301,10 @@ VIEWS.admin = function () {
       <td>${x.username === u.username ? `<span class="note">${t("you", "أنت")}</span>` : x.status === "active" ? `<button class="btn sm ghost" onclick="setStatus('${x.username}','disabled')">${t("Stop access", "إيقاف")}</button>` : `<button class="btn sm green" onclick="setStatus('${x.username}','active')">${ic("check")} ${x.status === "pending" ? t("Approve", "موافقة") : t("Turn on", "تفعيل")}</button>`}${x.username !== u.username && !x.demo ? ` <button class="btn sm ghost" onclick="removeUser('${x.username}')">🗑️</button>` : ""}</td></tr>`).join("")}</table></div>
     `; }
   if (tab === "biz") body = DB.businesses.slice().sort((a, b) => (b.closing ? 1 : 0) - (a.closing ? 1 : 0)).map(b => { const o = DB.users.find(x => x.username === b.owner), mg = DB.users.filter(x => x.kind === "manager" && (x.biz || []).includes(b.id)), open = DB.orders.filter(x => x.biz === b.id && ["sent", "confirmed", "ready", "return_req"].includes(x.status)).length;
-    return `<div class="item ${b.closing ? "closingreq" : ""}" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${bizLogo(b, "sm")}<div style="flex:1;min-width:200px"><b>${esc(bname(b))}</b>${b.example ? ` <span class="extag">${t("test", "تجريبي")}</span>` : ""}<div class="meta">${ic("store")} ${esc(o ? o.name : b.owner)}${mg.length ? " · 🤝 " + mg.map(m => esc(m.name)).join(", ") : ""} · ${b.products.length} ${t("products", "منتجات")} · ${DB.orders.filter(x => x.biz === b.id).length} ${t("orders", "طلبات")}</div>
+    return `<div class="item ${b.closing ? "closingreq" : ""}" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${bizLogo(b, "sm")}<div style="flex:1;min-width:200px"><b>${esc(bname(b))}</b> ${bizTag(b)}${R === "admin" && b.approved && !b.closed ? ` <a href="#" class="offlink" onclick="event.preventDefault();setOfficial('${b.id}',${!isOfficial(b)})">${isOfficial(b) ? t("Make test", "اجعله تجريبياً") : t("Make official", "اجعله رسمياً")}</a>` : ""}<div class="meta">${ic("store")} ${esc(o ? o.name : b.owner)}${mg.length ? " · 🤝 " + mg.map(m => esc(m.name)).join(", ") : ""} · ${b.products.length} ${t("products", "منتجات")} · ${DB.orders.filter(x => x.biz === b.id).length} ${t("orders", "طلبات")}</div>
       ${b.closing ? `<div class="meta warnline">${ic("ban")} ${t("Asked to close", "طلب الإغلاق")} ${when(b.closing.at)} · ${esc(b.closing.reason || "")} · ${open ? t(`${open} open orders`, `${open} طلبات مفتوحة`) : t("no open orders", "لا طلبات مفتوحة")}</div>` : ""}</div>
       ${R === "support" ? `<span class="badge" style="background:${b.closed ? "#7a7a7a" : b.approved ? "#3d8b3d" : "#d68910"}">${b.closed ? t("Closed", "مغلق") : b.approved ? t("Live", "ظاهر") : t("Waiting for an admin", "بانتظار مشرف")}</span>` : b.closed ? `<span class="badge" style="background:#7a7a7a">${t("Closed", "مغلق")}</span>` : b.closing ? `<button class="btn sm" style="background:#b23b2e" onclick="closeBizConfirm('${b.id}')" ${open ? "disabled" : ""}>${t("Confirm closing", "تأكيد الإغلاق")}</button><button class="btn sm ghost" onclick="closeBizKeep('${b.id}')">${t("Keep open", "إبقاؤه مفتوحاً")}</button>`
-        : b.approved ? `<span class="badge" style="background:#3d8b3d">${t("Live", "ظاهر")}</span>` : `<button class="btn sm green" onclick="approve('${b.id}')">${ic("check")} ${t("Approve (licence checked)", "موافقة (تم التحقق من الرخصة)")}</button>`}<a class="btn sm ghost" href="#/p/${b.id}" aria-label="${t("View shop", "عرض المتجر")}">${ic("eye")}</a></div>`; }).join("");
+        : b.approved ? `<span class="badge" style="background:#3d8b3d">${t("Live", "ظاهر")}</span>` : `<button class="btn sm ghost" onclick="approve('${b.id}',false)">🧪 ${t("Approve as test", "موافقة كتجريبي")}</button><button class="btn sm green" onclick="approve('${b.id}',true)">${ic("check")} ${t("Approve as official (licence checked)", "موافقة كرسمي (تم التحقق من الرخصة)")}</button>`}<a class="btn sm ghost" href="#/p/${b.id}" aria-label="${t("View shop", "عرض المتجر")}">${ic("eye")}</a></div>`; }).join("");
   if (tab === "fests") body = `<div class="ptools"><h2>${ic("calendar")} ${t("Markets and festivals", "الأسواق والمهرجانات")}</h2><button class="btn sm green" onclick="S.addPick='market';S.addKind='market';S.atab='users';render();setTimeout(()=>{const f=$('addform');if(f)f.scrollIntoView({behavior:'smooth'})},80)">${ic("plus")} ${t("Add a market", "إضافة سوق")}</button></div>` + festSorted().map(f => festRow(f, R === "admin" ? true : "support")).join("");
   if (tab === "orders") { const team = teamBiz(), rows = DB.businesses.filter(b => !b.closed).map(b => { const O = DB.orders.filter(o => o.biz === b.id); return [b, O.length, O.filter(o => ["sent", "confirmed", "ready", "return_req"].includes(o.status)).length, O.filter(o => o.status === "done").length]; });
     body = `<div class="realnote">${ic("shield")}<p>${t("For privacy, the Zabayen team sees only the number of orders for each business. Full order details (names, mobiles, addresses) show only for businesses the team manages with the owner's agreement.", "للخصوصية، يرى فريق زباين عدد الطلبات فقط لكل مشروع. وتظهر تفاصيل الطلبات الكاملة (الأسماء والأرقام والعناوين) فقط للمشاريع التي يديرها الفريق بموافقة صاحبها.")}</p></div>
@@ -1340,7 +1342,8 @@ function closeBizConfirm(id) {
   save(); toast("✔", t("The business account is closed.", "تم إغلاق حساب المشروع.")); render();
 }
 function closeBizKeep(id) { const b = biz(id); b.closing = null; b.paused = false; save(); toast("✔", t("The business stays open.", "المشروع باقٍ مفتوحاً.")); render(); }
-function approve(id) { biz(id).approved = true; save(); toast("✔", t("Business approved and visible to buyers.", "تمت الموافقة على المشروع وأصبح ظاهراً.")); render(); }
+function approve(id, official) { const b = biz(id); b.approved = true; b.official = !!official; save(); toast("✔", official ? t("Approved as official and visible to buyers.", "تمت الموافقة عليه كمشروع رسمي وأصبح ظاهراً.") : t("Approved as test and visible to buyers.", "تمت الموافقة عليه كمشروع تجريبي وأصبح ظاهراً.")); render(); }
+function setOfficial(id, on) { if (role() !== "admin") return; const b = biz(id); if (on && !confirm(t("Make this an official business? Only do this after checking its trade licence.", "هل تجعله مشروعاً رسمياً؟ افعل ذلك فقط بعد التحقق من الرخصة التجارية."))) return; b.official = !!on; save(); toast("✔", on ? t("Now shown as official.", "يظهر الآن كمشروع رسمي.") : t("Now shown as test.", "يظهر الآن كمشروع تجريبي.")); render(); }
 function removeUser(un) { if (!confirm(t("Remove this account?", "حذف هذا الحساب؟"))) return; DB.users = DB.users.filter(x => x.username !== un); save(); render(); }
 
 /* ---------- sign in / join ---------- */

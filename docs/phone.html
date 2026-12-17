@@ -9,10 +9,13 @@
 .side button:hover,.side button.on{background:#6B3E26;color:#fff}
 .phone{width:410px;height:844px;border-radius:54px;background:#111;padding:14px;box-shadow:0 20px 50px rgba(0,0,0,.3);position:relative;flex:none}
 .phone:before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:110px;height:28px;background:#111;border-radius:20px;z-index:3}
-iframe{width:382px;height:816px;border:0;border-radius:42px;background:#fff}.tip{font-size:15px;color:#555}.tip a{color:#6B3E26}
+iframe{display:block;width:382px;height:776px;border:0;border-radius:0 0 42px 42px;background:#fff}.status{height:40px;background:#fff;border-radius:42px 42px 0 0}.tip{font-size:15px;color:#555}.tip a{color:#6B3E26}
 @media(max-width:700px){.phone{display:none}.side:after{content:"On a phone? Just open the app link: this page is for laptops.";display:block;margin-top:12px;color:#a33}}
+.realnote{background:#fff;border:1.5px solid #6B3E26;border-left:6px solid #6B3E26;border-radius:14px;padding:10px 14px;margin:0 0 14px;font-size:16px;line-height:1.45}.realnote b{color:#6B3E26}.realnote .ar{direction:rtl;text-align:right;margin-top:6px;font-family:Tahoma,Arial,sans-serif}.realnote a{color:#6B3E26}
 </style></head><body>
 <div class="row"><div class="side"><img src="../assets/logo-full.png" alt="Zabayen"><h1>Zabayen on a phone</h1><div class="sub">زباين على الجوال</div>
+<div class="realnote"><div>✅ <b>This is the real app in a phone frame.</b> Orders and sign-in work here and go to the same test database. You can also open the <a href="https://yasminbudaham.github.io/zabayen-showcase/">web app</a> directly on your phone.</div><div class="ar">✅ <b>هذا هو التطبيق الحقيقي داخل إطار جوال.</b> الطلبات والدخول تعمل هنا وتصل إلى نفس قاعدة البيانات التجريبية. وتقدر تفتح <a href="https://yasminbudaham.github.io/zabayen-showcase/">تطبيق الويب</a> مباشرة على جوالك.</div></div>
+
 <button onclick="go('#/')">📱 Buyer: home and shops</button>
 <button onclick="go('#/festivals')">🎪 Festivals</button>
 <button onclick="as('fatima','Buyer@2026');setTimeout(()=>go('#/book'),4500)">📖 Buyer: Khatm book</button>
@@ -22,7 +25,7 @@ iframe{width:382px;height:816px;border:0;border-radius:42px;background:#fff}.tip
 <button onclick="go('#/');setTimeout(()=>A().trackModal(),300)">🔎 Track an order</button>
 <button onclick="lang()">🌐 English | عربي</button>
 <p class="tip">Judges on a laptop see exactly what a buyer sees on a phone. It is the live app inside the frame, so every button works. Each button signs in with a public test account.</p><p class="tip"><a href="../index.html">Open the full app</a> · All data is test data.</p></div>
-<div class="phone"><iframe id="app" src="../index.html" title="Zabayen app"></iframe></div></div>
+<div class="phone"><div class="status"></div><iframe id="app" src="../index.html" title="Zabayen app"></iframe></div></div>
 <script>
 const A = () => document.getElementById("app").contentWindow;
 function mark(b) { document.querySelectorAll(".side button").forEach(x => x.classList.toggle("on", x === b)); }
