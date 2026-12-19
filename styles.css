@@ -753,7 +753,7 @@ input.good{border-color:#2e7d32!important}input.bad{border-color:#c0392b!importa
 .ferr b{display:block}.ferr a{color:#8a1f11;text-decoration:underline}
 .jsteps{display:flex;gap:6px;margin:4px 0 8px}.jsteps span{flex:1;height:6px;border-radius:4px;background:#ddd}.jsteps span.on{background:#6B3E26}
 .moreopt{margin:12px 0;border:1px dashed #d8c7b3;border-radius:12px;padding:8px 12px}.moreopt summary{cursor:pointer;color:#6B3E26;font-weight:700}
-/* v11: Khatm book */
+/* v11: Zabayen Rewards */
 .khatm .kpass{background:linear-gradient(135deg,#6B3E26,#b07a3c);color:#fff;border-radius:22px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden}
 .khatm .kpass:after{content:"🌴";position:absolute;right:-14px;bottom:-34px;font-size:130px;opacity:.15}
 .khatm .kpass h1{color:#fff;margin:2px 0}.khatm .kpass p{margin:10px 0 0}.khatm .kpass small{opacity:.85;letter-spacing:1px}
@@ -835,3 +835,7 @@ input.good{border-color:#2e7d32!important}input.bad{border-color:#c0392b!importa
 img.blogo.xl{box-shadow:0 6px 18px rgba(0,0,0,.28);background:transparent}
 
 .methods.inerr{border-radius:14px;padding:4px}
+
+/* v17.1 remind me */
+.rmeth{display:flex;gap:8px;margin:8px 0 12px}.rmeth button{flex:1;border:2px solid #e6d2b0;background:#fff;border-radius:14px;padding:10px;font:inherit;font-size:16px;cursor:pointer}.rmeth button.on{border-color:#6B3E26;background:#f7ecd9;font-weight:bold}
+.okbox{background:#e8f5e9;border:1px solid #a5d6a7;border-radius:12px;padding:8px 12px;color:#1b5e20}

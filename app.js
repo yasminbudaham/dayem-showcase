@@ -282,7 +282,7 @@ const ROLES = {
 function nav(active) {
   const r = role();
   const items = !r ? [["home", "home", "Home", "الرئيسية"], ["how", "info", "How it works", "كيف يعمل"], ["businesses", "store", "Businesses", "المشاريع"], ["festivals", "calendar", "Festivals", "المهرجانات"], ["order", "search", "Track order", "تتبع الطلب"]]
-    : r === "buyer" ? [["home", "home", "Home", "الرئيسية"], ["festivals", "calendar", "Festivals", "المهرجانات"], ["book", "book", "Khatm book", "دفتر أختامي"], ["saved", "heart", "My favourites", "مفضلتي"], ["myorders", "receipt", "My orders", "طلباتي"], ["profile", "user", "Profile", "حسابي"]]
+    : r === "buyer" ? [["home", "home", "Home", "الرئيسية"], ["festivals", "calendar", "Festivals", "المهرجانات"], ["book", "book", "Zabayen Rewards", "مكافآت زباين"], ["saved", "heart", "My favourites", "مفضلتي"], ["myorders", "receipt", "My orders", "طلباتي"], ["profile", "user", "Profile", "حسابي"]]
     : r === "admin" ? [["admin", "control", "Control room", "غرفة التحكم"], ["festivals", "calendar", "Festivals", "المهرجانات"], ["site", "home", "Site", "الموقع"], ["profile", "user", "Profile", "حسابي"]]
     : r === "support" ? [["admin", "control", "Control room", "غرفة التحكم"], ["festivals", "calendar", "Festivals", "المهرجانات"], ["profile", "user", "Profile", "حسابي"]]
     : r === "organiser" ? [["fest", "calendar", "My festivals", "مهرجاناتي"], ["festivals", "map", "All festivals", "كل المهرجانات"], ["profile", "user", "Profile", "حسابي"]]
@@ -426,7 +426,7 @@ const VIEWS = {
     const body = tab === "products" ? (ps.length ? `<div class="pgrid">${ps.map(x => prodCard(x.b, x.p, "fav")).join("")}</div>` : empty("Tap the heart on any product to keep it here.", "اضغط القلب على أي منتج ليظهر هنا.", "#/businesses", "Browse shops", "تصفح المتاجر"))
       : tab === "businesses" ? (bs.length ? `<div class="bgrid">${bs.map(bizCard).join("")}</div>` : empty("Scan a Zabayen card at a stall, or tap the heart on a shop.", "امسح بطاقة زباين في البسطة أو اضغط القلب على أي متجر.", "#/businesses", "Browse businesses", "تصفح المشاريع"))
       : (fs.length ? `<div class="fgrid">${fs.map(festCard).join("")}</div>` : empty("Tap the heart on a festival to remember it.", "اضغط القلب على أي مهرجان لتتذكره.", "#/festivals", "See festivals", "شوف المهرجانات"));
-    return `<a class="kpromo" href="#/book">${ic("book")}<span><b>${t("My Dhafra Khatm book", "دفتر أختامي في الظفرة")}</b><small>${khatm(un).length} ${t("stamps · see what they open", "أختام · شوف وش تفتح")}</small></span>${ic("arrow")}</a><div class="card"><h1 class="ptitle">${ic("heart")} ${t("My favourites", "مفضلتي")}</h1><p class="note">${t("Everything you like in one place, instead of searching social media accounts.", "كل اللي يعجبك في مكان واحد، بدل البحث في حسابات التواصل.")}</p>
+    return `<a class="kpromo" href="#/book">${ic("book")}<span><b>${t("My Zabayen Rewards", "مكافآت زباين")}</b><small>${khatm(un).length} ${t("stamps · see what they open", "أختام · شوف وش تفتح")}</small></span>${ic("arrow")}</a><div class="card"><h1 class="ptitle">${ic("heart")} ${t("My favourites", "مفضلتي")}</h1><p class="note">${t("Everything you like in one place, instead of searching social media accounts.", "كل اللي يعجبك في مكان واحد، بدل البحث في حسابات التواصل.")}</p>
       <div class="segbar">${tabs.map(([k, i, en, ar, n]) => `<button class="${tab === k ? "on" : ""}" onclick="S.ftab='${k}';render()">${ic(i)} ${t(en, ar)} <span class="pill">${n}</span></button>`).join("")}</div>${body}</div>`;
   },
 
@@ -600,13 +600,39 @@ function drawBiz() {
 }
 
 /* ---------- the shop ---------- */
+/* v17.1: sold out → "Remind me when available" (tester E, ZB-1066). Sending the reminder is phase 2. */
+function remindAsk(bid, pid) {
+  const p = biz(bid), x = p && p.products.find(y => y.id === pid); if (!x) return;
+  const u = isBuyer() ? me() : null, mine = (DB.restock || []).find(r => r.prod === pid && ((u && r.user === u.username) || (!u && r.device === devId())));
+  modal(`<div class="trk"><span class="hic">${ic("bell", "big")}</span><h2>${t("Remind me when available", "ذكّرني عند توفّره")}</h2>
+    <p class="note"><b>${esc(L(x))}</b> · ${esc(bname(p))}</p>
+    ${mine ? `<p class="okbox">${ic("check")} ${t("You are already on the list. We will tell you by", "أنت مسجّل في القائمة. بنبلغك عن طريق")} ${mine.via === "email" ? t("email", "البريد") : "WhatsApp"}.</p>` : ""}
+    <p>${t("How would you like us to tell you when it is back?", "كيف تحب نبلغك لما يتوفّر؟")}</p>
+    <div class="rmeth"><button class="on" onclick="remVia('whatsapp',this)">💬 WhatsApp</button><button onclick="remVia('email',this)">✉️ ${t("Email", "البريد")}</button></div>
+    <div id="remWa"><label>${t("WhatsApp number", "رقم الواتساب")}</label><input id="remMob" inputmode="tel" placeholder="05x xxx xxxx" value="${esc(u && u.mobile || "")}"></div>
+    <div id="remEm" hidden><label>${t("Email", "البريد الإلكتروني")}</label><input id="remMail" type="email" placeholder="name@example.com" value="${esc(u && u.email || "")}"></div>
+    <p class="note">${t("Test app: please use fake details. The message itself is sent in phase 2.", "تطبيق تجريبي: استخدم بيانات غير حقيقية. إرسال التنبيه نفسه في المرحلة الثانية.")}</p>
+    <button class="btn green w" onclick="remSave('${bid}','${pid}')">${ic("bell")} ${t("Remind me", "ذكّرني")}</button></div>`);
+  S.remVia = "whatsapp";
+}
+function remVia(v, el) { S.remVia = v; document.querySelectorAll(".rmeth button").forEach(b => b.classList.toggle("on", b === el)); $("remWa").hidden = v !== "whatsapp"; $("remEm").hidden = v !== "email"; inClear(); }
+function devId() { let d = localStorage.getItem("zb_dev"); if (!d) { d = "d" + Math.random().toString(36).slice(2, 10); try { localStorage.setItem("zb_dev", d); } catch (e) {} } return d; }
+function remSave(bid, pid) {
+  inClear(); const v = S.remVia || "whatsapp", u = isBuyer() ? me() : null; let contact = "";
+  if (v === "whatsapp") { contact = ($("remMob").value || "").replace(/[\s-]/g, ""); if (!contact) return inErr("remMob", t("This field is required.", "هذا الحقل مطلوب.")); if (!/^(\+?971|00971|0)?5\d{8}$/.test(contact)) return inErr("remMob", t("Enter a UAE mobile: 10 digits starting with 05, for example 050 123 4567.", "اكتب رقم جوال إماراتي: 10 أرقام تبدأ بـ 05، مثل 050 123 4567.")); }
+  else { contact = ($("remMail").value || "").trim(); if (!contact) return inErr("remMail", t("This field is required.", "هذا الحقل مطلوب.")); if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(contact)) return inErr("remMail", t("Enter a full email, for example name@example.com.", "اكتب بريداً كاملاً، مثل name@example.com.")); }
+  DB.restock = (DB.restock || []).filter(r => !(r.prod === pid && ((u && r.user === u.username) || (!u && r.device === devId()))));
+  DB.restock.push({ biz: bid, prod: pid, via: v, contact, user: u ? u.username : "", device: u ? "" : devId(), at: new Date().toISOString() }); save(); closeModal();
+  toast("🔔", t(`Done. We will tell you by ${v === "email" ? "email" : "WhatsApp"} when it is back.`, `تم. بنبلغك عن طريق ${v === "email" ? "البريد" : "الواتساب"} لما يتوفّر.`));
+}
 function prodCard(p, x, mode) {
   const owner = mode === "owner", q = S.cartFor === p.id ? (S.cart[x.id] || 0) : 0, out = !x.stock, d = x.discount, left = d && d.firstN ? d.firstN - d.used : null, on = d && d.pct && left !== 0;
   const fav = isFav("product", x.id);
   const img = x.photos && x.photos.length ? `<img src="${x.photos[0]}" alt="">` : `<span class="pemoji">${x.icon}</span>`;
-  const act = owner ? `<div class="pstock ${x.stock <= 3 ? "low" : ""}">${ic("grid")} ${x.stock} ${t("in stock", "في المخزون")}${x.available ? "" : ` · ${t("hidden", "مخفي")}`}</div>`
+  const waitN = (DB.restock || []).filter(r => r.prod === x.id).length;
+  const act = owner ? `<div class="pstock ${x.stock <= 3 ? "low" : ""}">${ic("grid")} ${x.stock} ${t("in stock", "في المخزون")}${x.available ? "" : ` · ${t("hidden", "مخفي")}`}${waitN ? ` · 🔔 ${t(`${waitN} waiting`, `${waitN} بانتظاره`)}` : ""}</div>`
     : mode === "fav" ? `<a class="btn sm w" href="#/p/${p.id}">${ic("store")} ${t("Open in the shop", "افتحه في المتجر")}</a>`
-    : out ? `<button class="btn sm w" disabled>${t("Sold out", "نفدت الكمية")}</button>`
+    : out ? `<button class="btn sm w ghost" onclick="remindAsk('${p.id}','${x.id}')">${ic("bell")} ${t("Remind me when available", "ذكّرني عند توفّره")}</button>`
     : q ? `<div class="pstep"><button onclick="qty('${x.id}',-1)" aria-label="${t("One less", "أقل")}">${ic("minus")}</button><b>${q}</b><button onclick="qty('${x.id}',1)" aria-label="${t("One more", "أكثر")}">${ic("plus")}</button></div>`
     : `<button class="btn sm w addbtn" onclick="qty('${x.id}',1,true)">${ic("cart")} ${t("Add to cart", "أضف للسلة")}</button>`;
   return `<article class="pcard ${out ? "out" : ""}" style="--c:${p.color || "#6B3E26"}"><div class="pimgbox">${img}${on ? `<span class="pdisc">-${d.pct}%</span>` : ""}${!owner && x.stock > 0 && x.stock <= 3 ? `<span class="plow">${t(`Only ${x.stock} left`, `باقي ${x.stock} فقط`)}</span>` : ""}${out ? `<span class="psold">${t("Sold out", "نفدت")}</span>` : ""}
@@ -1843,7 +1869,7 @@ function howPage(H) {
   <div class="hw-foot">${H.foot.map(f => `<div><span>${f[0]}</span><b>${t(f[1], f[2])}</b><p>${t(f[3], f[4])}</p></div>`).join("")}</div>`;
 }
 
-/* v11: Dhafra Khatm book (دفتر أختامي): one stamp for each home business you saved at a stall or ordered from */
+/* v11: Dhafra Zabayen Rewards (مكافآت زباين): one stamp for each home business you saved at a stall or ordered from */
 function khatm(un) {
   const st = {};
   DB.saves.filter(x => x.user === un).forEach(x => { const f = x.from && fest(x.from); if (!st[x.biz] || x.at < st[x.biz].at) st[x.biz] = { biz: x.biz, at: x.at, where: f ? t(f.place, f.placeAr).split(",")[0].slice(0, 22) : t("Saved online", "حُفظ أونلاين"), kind: f ? "stall" : "save" }; });
@@ -1854,9 +1880,9 @@ const KHATM_GOALS = [[3, "☕", "Dhafra friend", "صديق الظفرة", "A bad
 VIEWS.book = function () {
   const u = me(), ss = u && isBuyer() ? khatm(u.username) : [], n = ss.length, code = u ? "KH-" + (hashPw(u.username, "khatm") + "").replace(/\W/g, "").slice(-4).toUpperCase() : "KH-DEMO";
   const slots = Math.max(6, Math.ceil((n + 1) / 3) * 3);
-  return `<div class="khatm"><div class="kpass"><small>ZABAYEN · زباين</small><h1>${t("My Dhafra Khatm book", "دفتر أختامي في الظفرة")}</h1><div class="kcode">${esc(code)}</div>
+  return `<div class="khatm"><div class="kpass"><small>ZABAYEN · زباين</small><h1>${t("My Zabayen Rewards", "مكافآت زباين")}</h1><div class="kcode">${esc(code)}</div>
     <p>${t("Get a stamp for each home business you save at a festival stall or order from. Stamps are earned, never bought.", "تحصل على ختم لكل مشروع منزلي تحفظه من بسطة في مهرجان أو تطلب منه. الأختام تُكسب ولا تُشترى.")}</p></div>
-    ${u && isBuyer() ? "" : `<div class="card"><p>${t("Join free to start your Khatm book. You can still order without an account.", "سجّل مجاناً لتبدأ دفتر أختامك. وتقدر تطلب بدون حساب.")}</p><a class="btn green" href="#/login" onclick="S.showRegister=true;S.staffReq=false;S.loginKind='buyer'">${ic("heart")} ${t("Join free", "سجّل مجاناً")}</a></div>`}
+    ${u && isBuyer() ? "" : `<div class="card"><p>${t("Join free to start your Zabayen Rewards. You can still order without an account.", "سجّل مجاناً لتبدأ مكافآت زباين. وتقدر تطلب بدون حساب.")}</p><a class="btn green" href="#/login" onclick="S.showRegister=true;S.staffReq=false;S.loginKind='buyer'">${ic("heart")} ${t("Join free", "سجّل مجاناً")}</a></div>`}
     <div class="card"><h2>${ic("book")} ${t("Stamps", "الأختام")} · ${n}</h2><div class="kstamps">${Array.from({ length: slots }, (_, i) => { const x = ss[i]; if (!x) return `<div class="kst e">${t("next stamp", "الختم القادم")}</div>`; const b = biz(x.biz);
       return `<a class="kst" style="--r:${[-8, 6, -4, 9, -10, 4][i % 6]}deg" href="#/p/${b.id}">${bizLogo(b, "sm")}<b>${esc(bname(b))}</b><small>${esc(x.where)}</small><small>${fdate(x.at)}</small></a>`; }).join("")}</div>
       <p class="note">${t("Test businesses. Product photos are AI pictures.", "مشاريع تجريبية. صور المنتجات بالذكاء الاصطناعي.")}</p></div>
@@ -1872,7 +1898,7 @@ VIEWS.how = function () { return howPage({ color: "#6B3E26", color2: "#B07A2A", 
   big: [["🎪", "Meet at the festival", "في المهرجان", "The stall has a Zabayen QR card.", "البسطة فيها بطاقة QR من زباين."], ["📱", "Scan the card", "امسح البطاقة", "The shop opens. No app needed.", "يفتح المتجر. بدون تطبيق."], ["❤️", "Save the business", "احفظ المشروع", "Find it again any time.", "تلقاه متى ما تبي."], ["🛍️", "Order all year", "اطلب طول السنة", "Pickup or delivery, track with ZB-.", "استلام أو توصيل، وتابع برقم ZB-."]],
   roles: [
    { emo: "🛍️", color: "#2e7d32", en: "Buyer (no account)", ar: "المشتري (بدون حساب)", whoEn: "Anyone, no account needed", whoAr: "أي أحد، بدون حساب", steps: [["Open a shop", "افتح متجر", "Scan the QR card or pick from Businesses.", "امسح البطاقة أو اختر من المشاريع."], ["Add to the cart", "أضف للسلة", "See the price before and after discount.", "شوف السعر قبل وبعد الخصم."], ["Order", "اطلب", "Pickup or delivery; send it on WhatsApp too.", "استلام أو توصيل، وأرسله على واتساب بعد."], ["Track", "تابع", "Type only the number after ZB-.", "اكتب الرقم بعد ZB- فقط."]] },
-   { emo: "💛", color: "#c0392b", en: "Buyer with an account", ar: "المشتري بحساب", whoEn: "Joins free to keep favourites and orders", whoAr: "يسجّل مجاناً ليحفظ المفضلة والطلبات", login: "fatima / Buyer@2026", steps: [["Join free or sign in", "سجّل مجاناً أو ادخل", "Name and mobile, or sign in with your account.", "الاسم والجوال، أو ادخل بحسابك."], ["Save favourites", "احفظ المفضلة", "Businesses, products and festivals, all in one place.", "المشاريع والمنتجات والمهرجانات في مكان واحد."], ["Order faster", "اطلب أسرع", "Your name, mobile and address are filled in. See every order in My orders.", "اسمك وجوالك وعنوانك جاهزة. وكل طلباتك في طلباتي."], ["Collect stamps", "اجمع الأختام", "A stamp in your Khatm book for each business, plus gifts and birthday wishes.", "ختم في دفتر أختامك لكل مشروع، مع هدايا وتهنئة عيد ميلاد."]] },
+   { emo: "💛", color: "#c0392b", en: "Buyer with an account", ar: "المشتري بحساب", whoEn: "Joins free to keep favourites and orders", whoAr: "يسجّل مجاناً ليحفظ المفضلة والطلبات", login: "fatima / Buyer@2026", steps: [["Join free or sign in", "سجّل مجاناً أو ادخل", "Name and mobile, or sign in with your account.", "الاسم والجوال، أو ادخل بحسابك."], ["Save favourites", "احفظ المفضلة", "Businesses, products and festivals, all in one place.", "المشاريع والمنتجات والمهرجانات في مكان واحد."], ["Order faster", "اطلب أسرع", "Your name, mobile and address are filled in. See every order in My orders.", "اسمك وجوالك وعنوانك جاهزة. وكل طلباتك في طلباتي."], ["Collect stamps", "اجمع الأختام", "A stamp in your Zabayen Rewards for each business, plus gifts and birthday wishes.", "ختم في مكافآت زباين لكل مشروع، مع هدايا وتهنئة عيد ميلاد."]] },
    { emo: "🧺", color: "#6B3E26", en: "Home business owner", ar: "صاحب المشروع المنزلي", whoEn: "Registers free, shop shows after approval", whoAr: "يسجّل مجاناً، ويظهر المتجر بعد الموافقة", login: "umsaeed / Dates@2026", steps: [["Register", "سجّل", "Get your QR card straight away.", "تطلع لك بطاقة QR فوراً."], ["Add products", "أضف منتجاتك", "Photos, price, stock and discounts.", "صور وسعر وكمية وخصومات."], ["Confirm orders", "أكّد الطلبات", "Confirm, Ready, Delivered; tell the buyer.", "تأكيد، جاهز، تم التسليم، وبلّغ المشتري."], ["Keep customers", "حافظ على زبائنك", "Customers, gifts and reports.", "الزبائن والهدايا والتقارير."]] },
    { emo: "🎪", color: "#b7791f", en: "Festival organiser", ar: "منظم المهرجان", whoEn: "Adds festivals and accepts stalls", whoAr: "يضيف المهرجانات ويقبل البسطات", login: "organiser / Fest@2026", steps: [["Add a festival", "أضف مهرجان", "Dates, place and rules.", "التواريخ والمكان والشروط."], ["Accept businesses", "اقبل المشاريع", "Home businesses ask to join.", "المشاريع المنزلية تطلب الانضمام."], ["Share the list", "شارك القائمة", "Visitors see who is there.", "الزوار يشوفون منو موجود."], ["After the festival", "بعد المهرجان", "Buyers keep ordering.", "المشترون يكملون الطلب."]] }],
   foot: [["🆓", "Free for testing", "مجاني للتجربة", "The first businesses and buyers join free.", "أول المشاريع والمشترين ينضمون مجاناً."], ["🔒", "Private", "خصوصية", "Buyers share only what an order needs.", "المشتري يعطي فقط ما يحتاجه الطلب."], ["🧪", "Test data", "بيانات تجريبية", "Example businesses; product photos are AI concept pictures.", "مشاريع تجريبية، وصور المنتجات توضيحية بالذكاء الاصطناعي."]] }); };

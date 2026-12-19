@@ -16,3 +16,6 @@ Message texts, numbers, names and the zabayen.ae address in the pictures are exa
 
 ## بالعربي
 **غير منفّذة بعد.** صور توضيحية لما سيصل للمشتري بعد إرسال الطلب، ضمن **المرحلة الثانية بعد اجتياز المراحل فقط**: أولاً المجانية (البريد، التحديث المباشر في الصفحة، إشعار الجوال)، ثم الرسائل النصية وواتساب (مدفوعة من رسوم عضوية المشاريع).
+
+## Back in stock (added 19 Dec, tester E)
+Since Version 17.1 a buyer can tap **Remind me when available** on a sold-out item and choose WhatsApp or email. Phase 2 sends the message when the owner adds stock again.

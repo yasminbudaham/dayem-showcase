@@ -37,6 +37,10 @@ Both testers used fake details and agreed that their words can be used without t
 |---|---|---|---|---|---|---|
 | C | Tester (role to be added) | 17&nbsp;Dec | Remotely, phone view on a laptop (docs/phone.html) | Placed a test order and got ZB-1063 | Sign in and sign up are only on the first page; on other pages they had to go back to the first page to sign in | Version 14: a Sign in button at the top of every page, in Zabayen and Dirtna |
 | D | Buyer, no account (role to be added) | 17&nbsp;Dec | Remotely, scanned the QR card of the Bait Al Luqaimat test shop | Ordered 2 products for pickup and got ZB-1062 | Did not like Google Maps opening by itself after choosing pickup; because it opened, she missed the next steps, like sending the order on WhatsApp | Version 14: the map never opens by itself; the order page has Google Maps and Apple Maps links |
+| E | Buyer (role to be added) | 19&nbsp;Dec | Remotely, live link | Placed a test order and got ZB-1066 | Asked for a way to be told when a sold-out item is back | Version 17.1: **Remind me when available** on sold-out items, by WhatsApp or email (the message itself is phase 2) |
+
+**Feedback form numbers** (each tester's answers in the online form): A FB-MXUP8CZWVW28 · B FB-MXUPBAO2AX4N · C FB-MXUPD2EGYJ8L · D FB-MXUPEOPYJ8KJ · E FB-MXUPV2CYSML1. Also in [docs/evidence-log.csv](docs/evidence-log.csv).
+
 
 **Testing:** the first tests took place on 15 Dec 2026, with feedback given by WhatsApp. The online feedback form was added after that, so those answers are copied into the form by the team from 16 Dec. Testing is still going on: new testers fill in the form themselves. [docs/evidence-log.csv](docs/evidence-log.csv) shows which, for each answer.
 

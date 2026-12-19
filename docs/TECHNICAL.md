@@ -11,7 +11,7 @@
 ## Where data is saved
 - Since 15 Dec: a shared online database (Supabase, `cloud.js`), so an order placed on one phone reaches the business owner's phone within seconds, and accounts work on any phone. Each device also keeps a copy in the browser (localStorage, key `dy_db4`), so it still opens offline. Passwords are scrambled with SHA-256. Setup: [DATABASE_SETUP.md](DATABASE_SETUP.md) · plan: [DATABASE_PLAN.md](DATABASE_PLAN.md).
 - Next: Sign in with Google (phase 2).
-- Version 11: the Khatm book is worked out from each buyer's saves and orders, so no new table is needed.
+- Version 11: the Zabayen Rewards is worked out from each buyer's saves and orders, so no new table is needed.
 
 ## Run it
 - **On a computer:** double-click `index.html`, or open the live link.

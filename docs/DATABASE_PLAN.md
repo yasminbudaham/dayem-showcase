@@ -10,7 +10,7 @@
 | Photos | Made smaller on the phone and saved inside the record | Supabase Storage (a private bucket) |
 | Who can read | Anyone with the app link can read the **test** data, so testers use fake details only | Each person reads only what the security rules below allow |
 | Sync | `cloud.js` sends changes about 1 second after saving and checks for new ones every 20 seconds | The same, or live updates |
-| Added since this plan was written | Festivals and organiser requests, gifts and the gift tracker, favourites (products and festivals), carts, site settings, the Khatm book (worked out from saves and orders, no table), feedback form | To be added as tables in phase 2 |
+| Added since this plan was written | Festivals and organiser requests, gifts and the gift tracker, favourites (products and festivals), carts, site settings, the Zabayen Rewards (worked out from saves and orders, no table), feedback form | To be added as tables in phase 2 |
 
 Before 15 Dec the demo saved everything in the browser of each device. The plan was one shared online database (Supabase, free plan), so an order sent from a buyer's phone reaches the business owner's phone at once, and accounts work on any phone.
 

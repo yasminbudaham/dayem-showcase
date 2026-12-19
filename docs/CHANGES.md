@@ -4,6 +4,7 @@ Newest first. Every version stays below, so the whole journey can be checked.
 
 | Version | Date | In short |
 |---|---|---|
+| [Version&nbsp;17.1](#version-171-19-dec--النسخة-171) | 19&nbsp;Dec | New name: Zabayen Rewards; Remind me when available (tester E); feedback form numbers |
 | [Version&nbsp;17](#version-17-19-dec--النسخة-17) | 19&nbsp;Dec | Track shows the last search only, delivery choice check, sign-in field checks |
 | [Version&nbsp;16](#version-16-19-dec--النسخة-16) | 19&nbsp;Dec | JUDGES.md, checkout field checks, clear Track messages, logo without ring |
 | [Version&nbsp;15](#version-15-18-dec--النسخة-15) | 18-19&nbsp;Dec | How it works page, buyer with an account, order number stays, owner cover picture, Changes since Milestone 3, Who runs it and what it costs, feedback form note |
@@ -23,6 +24,15 @@ Newest first. Every version stays below, so the whole journey can be checked.
 | [11 Dec](#11-dec-update--تحديث-11-ديسمبر) | 11&nbsp;Dec | Showcase README, souq survey app, gifts category and guest sellers, proposal, flowchart |
 | [Check-in 2](#check-in-2-10-dec--المرحلة-الثانية) | 10&nbsp;Dec | First working prototype in English and Arabic |
 | [Check-in 1](#check-in-1-5-dec--المرحلة-الأولى) | 5&nbsp;Dec | The idea, the place and the people |
+
+# Version 17.1 (19 Dec) | النسخة 17.1
+
+| What changed | Why |
+|---|---|
+| New name: the Khatm book is now **Zabayen Rewards / مكافآت زباين**, in the app, README, JUDGES.md, flows and docs | Chosen by the team owner |
+| Feedback form numbers (FB-) added for A, B, C and D in the evidence log and MILESTONE3.md | Evidence from real users |
+| **Remind me when available** on sold-out items: a window asks WhatsApp or email (with checks); the owner sees how many are waiting. Sending the message is phase 2 | Tester E (ZB-1066, FB-MXUPV2CYSML1), 19 Dec |
+| Tester E added to the evidence log, MILESTONE3.md, README and JUDGES.md (5 real testers) | Evidence from real users |
 
 # Version 17 (19 Dec) | النسخة 17
 

@@ -23,7 +23,7 @@ Last updated: 18 Dec 2026. Zabayen is a prototype for Tatweer Hackathon Edition 
 | Business details, licence number, bank details | Business owners | To show the shop, check the Tajer licence, and make the payment QR card | Licence and bank details: the owner and Zabayen admins only |
 | Festival details (organisers) and join requests (business owners) | When an organiser adds a festival, or a business asks to join one | So visitors know where and when, and the organiser can plan the stalls | Festival details: everyone. A join request (what the business sells, what it needs, note): that organiser, the business and Zabayen admins |
 
-The Dhafra Khatm book (Version 11) is made from your own saves and orders; only you see it.
+The Dhafra Zabayen Rewards (Version 11) is made from your own saves and orders; only you see it.
 
 Zabayen does not use cookies for ads, and does not sell or share data.
 

@@ -12,7 +12,7 @@ Tatweer Hackathon Edition 2 · Track 2: Community · Al Dhafra</p>
 </p>
 
 <p align="center">
-<a href="README.ar.md"><img src="docs/badges/languages-en.png" alt="English and Arabic" height="30"></a> <a href="MILESTONE3.md"><img src="docs/badges/tested-en.png" alt="Tested by real people, 15 to 17 Dec" height="30"></a> <a href="MILESTONE3.md"><img src="docs/badges/milestone3-en.png" alt="Milestone 3 passed" height="30"></a> <a href="docs/CHANGES.md"><img src="docs/badges/version-en.png" alt="Version 17" height="30"></a> <a href="docs/DATABASE_PLAN.md"><img src="docs/badges/database-en.png" alt="Shared live database" height="30"></a>
+<a href="README.ar.md"><img src="docs/badges/languages-en.png" alt="English and Arabic" height="30"></a> <a href="MILESTONE3.md"><img src="docs/badges/tested-en.png" alt="Tested by real people, 15 to 17 Dec" height="30"></a> <a href="MILESTONE3.md"><img src="docs/badges/milestone3-en.png" alt="Milestone 3 passed" height="30"></a> <a href="docs/CHANGES.md"><img src="docs/badges/version-en.png" alt="Version 17.1" height="30"></a> <a href="docs/DATABASE_PLAN.md"><img src="docs/badges/database-en.png" alt="Shared live database" height="30"></a>
 </p>
 
 <p align="center"><b>👩‍⚖️ Judges: start with <a href="JUDGES.md">JUDGES.md</a></b> (what is live, how it works, how to run it, what is new)</p>
@@ -30,7 +30,7 @@ Home and family businesses in Al Dhafra meet many buyers at festivals, but lose 
 <table align="center"><tr><td align="center" width="33%"><a href="docs/shop.jpg"><img src="docs/shop.jpg" alt="1. Scan" width="300"></a><br><b>1. Scan</b> the QR card at the stall: the shop opens</td><td align="center" width="33%"><a href="docs/step2-track.jpg"><img src="docs/step2-track.jpg" alt="2. Order and track" width="300"></a><br><b>2. Order and track</b> with the ZB- number, no account</td><td align="center" width="33%"><a href="docs/festivals.jpg"><img src="docs/festivals.jpg" alt="3. Find them again" width="300"></a><br><b>3. Find them again</b> at the next festival or market</td></tr></table>
 
 <p align="center"><b>At a glance</b></p>
-<table align="center"><tr><td align="center"><b>700,000+</b><br>festival visitors in 23 days (Liwa 2026)</td><td align="center"><b>7</b><br>festivals and markets listed</td><td align="center"><b>4</b><br>real testers, their feedback shaped the app</td><td align="center"><b>6</b><br>account types</td><td align="center"><b>2</b><br>languages: English and Arabic</td><td align="center"><b>within 20 seconds</b><br>for an order to reach the owner</td></tr></table>
+<table align="center"><tr><td align="center"><b>700,000+</b><br>festival visitors in 23 days (Liwa 2026)</td><td align="center"><b>7</b><br>festivals and markets listed</td><td align="center"><b>5</b><br>real testers, their feedback shaped the app</td><td align="center"><b>6</b><br>account types</td><td align="center"><b>2</b><br>languages: English and Arabic</td><td align="center"><b>within 20 seconds</b><br>for an order to reach the owner</td></tr></table>
 
 ## The solution
 Zabayen keeps that link all year.
@@ -53,6 +53,7 @@ Business owners get a shop page, orders with a status, their customers (repeat b
 - [x] Feedback form with no sign-in, anonymous (no name or number): [English](https://yasminbudaham.github.io/zabayen-showcase/feedback/?lang=en) · [العربية](https://yasminbudaham.github.io/zabayen-showcase/feedback/?lang=ar). It has a note for anyone filling it in for someone else, for example an older family member, and asks under-18s to check with a parent or guardian first
 - [x] Tested by real people (2 friends, remotely, 15 Dec), logged in the evidence log, and their feedback changed the app (Version 11)
 - [x] Two more testers on 17 Dec: C (phone view, ZB-1063) found Sign in only on the first page; D (pickup, ZB-1062) did not want the map to open by itself. Both fixed in Version 14
+- [x] One more tester on 19 Dec: E (ZB-1066) asked to be told when a sold-out item is back. Done in Version 17.1: **Remind me when available**, by WhatsApp or email
 - [x] **Milestone 3 passed** (result announced 16 Dec 2026)
 - 🗓️ **Planned:** pilot with real home businesses, after the hackathon (see the pilot plan)
 
@@ -60,7 +61,7 @@ Business owners get a shop page, orders with a status, their customers (repeat b
 
 ## Changes since Milestone 3
 Milestone 3 was submitted on 15 Dec 2026. Since then:
-- **From real users:** 2 more testers (17 Dec) changed the app: Sign in on every page, the map opens only when the buyer taps it, and shops show "test" until an admin approves them as Official.
+- **From real users:** 3 more testers changed the app. On 19 Dec, E asked for **Remind me when available** on sold-out items (done). On 17 Dec: Sign in on every page, the map opens only when the buyer taps it, and shops show "test" until an admin approves them as Official.
 - **For buyers:** a new How it works page with "Who are you? Pick one" (now with "Buyer with an account"), and the order number stays on screen with Copy and "Done, I saved it" buttons.
 - **For home businesses:** cover pictures on the shop, also in the owner's own page.
 - **Showing it:** pitch deck in English and Arabic, demo and how-to videos, a Guide for Judges, numbers with sources, prices, and the build log below.
@@ -135,7 +136,7 @@ Why not now: real businesses must agree first, and real buyers' details bring re
 
 | Who | Price | What they get |
 |---|---|---|
-| Buyers | **Free, always** | Scan, order, track, favourites, Khatm book |
+| Buyers | **Free, always** | Scan, order, track, favourites, Zabayen Rewards |
 | Pilot businesses (first 15) | **Free for 1 year** | Everything in Plus |
 | Home business: Basic | **0 AED a month + 5% per Zabayen order** | Shop, QR card, orders, tracking, customer list |
 | Home business: Plus | **49 AED a month + 2% per Zabayen order** | Basic, plus reports (Excel, PDF), gift tracker and birthdays, discounts, a business manager, priority at festivals |
@@ -147,7 +148,7 @@ Example: a business that sells 2,000 AED a month through Zabayen pays 100 AED on
 
 ## Next steps
 - Order alerts when the app is closed (web push or email)
-- Khatm book offers (Gahwa welcome, free delivery once) with the businesses that choose to join
+- Zabayen Rewards offers (Gahwa welcome, free delivery once) with the businesses that choose to join
 - The pilot plan below
 - Sign in with Google, and "fresh batch" alerts for seasonal products
 
