@@ -660,7 +660,7 @@ button.lrow.w{width:100%;border:0;border-bottom:1px solid var(--line);background
 .codebox{flex:1;display:flex;align-items:center;border:2px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;direction:ltr}
 .codebox:focus-within{border-color:var(--teal)}.cpre{padding:0 6px 0 14px;font:bold 22px "Times New Roman",serif;color:var(--teal);letter-spacing:1px}
 .codebox input{border:0;outline:0;box-shadow:none;margin:0;padding:10px 8px 10px 0;font:bold 22px "Times New Roman",serif;letter-spacing:3px;background:none;min-width:0}
-.trkerr{color:#b23b2e;font-size:16px}
+.trkerr{background:#fdecea;border:1px solid #f1b8b0;color:#8a1f11;border-radius:14px;padding:12px 14px;margin-top:12px;font-size:16px}.trkerr b{display:block;font-size:17px;margin-bottom:2px}
 .tcard{text-align:start;border:1px solid var(--line);border-radius:16px;padding:12px;margin:10px 0;background:#fffaf1}
 .tchead{display:flex;gap:10px;align-items:center}.tchead>div{flex:1}.tchead small{display:block;color:var(--muted)}
 .tsteps{display:flex;list-style:none;padding:0;margin:12px 0 8px}.tsteps li{flex:1;text-align:center;position:relative;font-size:13px;color:var(--muted)}
@@ -827,3 +827,9 @@ input.good{border-color:#2e7d32!important}input.bad{border-color:#c0392b!importa
 @keyframes hwfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media (prefers-reduced-motion:reduce){.hw-stop,.hw-role,.hw-hero img{animation:none;opacity:1}}
 @media (max-width:760px){.hw-path{grid-template-columns:1fr 1fr}.hw-path:before{display:none}.hw-role{grid-template-columns:1fr}.hw-hero{flex-direction:column;text-align:center}.hw-hero p{margin:0 auto}.hw-chips{justify-content:center}.hw-hero img{width:120px;height:120px}.hw-phone{width:200px;height:330px}}
+
+/* v16 field errors */
+.inerr{border-color:#c0392b!important;box-shadow:0 0 0 3px #c0392b22!important;background:#fff8f7!important}
+.inerrmsg{display:block;color:#b42318;font-size:14px;margin-top:4px}
+.inerrmsg:before{content:"⚠ "}
+img.blogo.xl{box-shadow:0 6px 18px rgba(0,0,0,.28);background:transparent}

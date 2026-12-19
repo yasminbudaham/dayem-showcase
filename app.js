@@ -196,13 +196,24 @@ const codeVal = (id, prefix) => prefix + (($(id) || {}).value || "").replace(/\D
 function trackModal(code) {
   if (code && /^\d+$/.test(code)) code = "ZB-" + code; // a number alone also works
   const o = code && DB.orders.find(x => x.code === code), go = "trackFind()";
-  const res = !code ? "" : !o ? `<p class="trkerr">${ic("search")} ${t("No order with this number. Check the number on your receipt.", "لا يوجد طلب بهذا الرقم. تأكد من الرقم في إيصالك.")}</p>` : trackCard(o);
+  const res = !code ? "" : !o ? `<div class="trkerr"><b>${t(`Order ${esc(code)} was not found`, `لم نجد الطلب ${esc(code)}`)}</b>${t("Check the number on your order screen or message and try again.", "تأكد من الرقم في شاشة الطلب أو رسالتك وحاول مرة أخرى.")}</div>` : trackCard(o);
   modal(`<div class="trk"><span class="hic">${ic("search", "big")}</span><h2>${t("Track your order", "تتبع طلبك")}</h2><p class="note">${t("Type only the number of your order.", "اكتب رقم طلبك فقط.")}</p>
     <div class="trkrow">${codeBox("trk", "ZB-", code, go)}<button class="btn" onclick="${go}">${t("Track", "تتبع")}</button></div>${res}
     ${isBuyer() ? `<a class="linkbtn" href="#/myorders" onclick="closeModal()">${ic("receipt")} ${t("All my orders", "كل طلباتي")}</a>` : ""}</div>`);
   setTimeout(() => { const i = $("trk"); if (i && !code) i.focus(); }, 60);
 }
-function trackFind() { const c = codeVal("trk", "ZB-"); if (c === "ZB-") return toast("🔎", t("Type the order number.", "اكتب رقم الطلب.")); trackModal(c); }
+function trackFind() {
+  /* v16: a clear message for each kind of mistake */
+  const raw = (($("trk") || {}).value || "").trim().toUpperCase().replace(/\s/g, ""), body = raw.replace(/^ZB-?/, ""), n = body.replace(/\D/g, "");
+  const err = (h, m) => { let box = document.querySelector(".trk .trkerr"); if (!box) { box = document.createElement("div"); box.className = "trkerr"; document.querySelector(".trk .trkrow").after(box); } box.innerHTML = `<b>${h}</b>${m}`; const i = $("trk"); if (i) i.focus(); };
+  if (!raw) return err(t("Type your order number", "اكتب رقم طلبك"), t("You can find it on your order screen or message, for example ZB-1061.", "تجده في شاشة الطلب أو رسالتك، مثل ZB-1061."));
+  if (/^[A-Z]{2}-?/.test(raw) && !/^ZB/.test(raw)) return err(t("This is not a Zabayen number", "هذا ليس رقم زباين"), t("Zabayen order numbers start with ZB-, for example ZB-1061.", "أرقام طلبات زباين تبدأ بـ ZB-، مثل ZB-1061."));
+  if (/\D/.test(body)) return err(t("Numbers only", "أرقام فقط"), t("Type only the 4 digits after ZB-, for example 1061.", "اكتب الأرقام الأربعة بعد ZB- فقط، مثل 1061."));
+  if (n.length < 4) return err(t("The number is too short", "الرقم قصير"), t(`Order numbers have 4 digits. You typed ${n.length}.`, `رقم الطلب من 4 أرقام. كتبت ${n.length}.`));
+  if (n.length > 4) return err(t("The number is too long", "الرقم طويل"), t(`Order numbers have 4 digits. You typed ${n.length}.`, `رقم الطلب من 4 أرقام. كتبت ${n.length}.`));
+  if (!DB.orders.find(x => x.code === "ZB-" + n)) return err(t(`Order ZB-${n} was not found`, `لم نجد الطلب ZB-${n}`), t("Check the number on your order screen or message and try again. A new order can take up to 20 seconds to appear.", "تأكد من الرقم في شاشة الطلب أو رسالتك وحاول مرة أخرى. الطلب الجديد قد يحتاج حتى 20 ثانية ليظهر."));
+  trackModal("ZB-" + n);
+}
 function trackCard(o) {
   const p = biz(o.biz) || { cat: "food", en: "-", ar: "-" }, idx = ZABAYEN.status.findIndex(s => s.id === o.status);
   const steps = idx < 0 ? endNote(o) : `<ol class="tsteps">${ZABAYEN.status.map((s, i) => `<li class="${i < idx || (i === idx && s.id === "done") ? "done" : i === idx ? "now" : ""}"><i></i><span>${esc(L(s))}</span></li>`).join("")}</ol>`;
@@ -368,7 +379,7 @@ const VIEWS = {
       <img src="assets/logo-full.png" alt="Zabayen - Min Al Dhafra | زباين - من الظفرة">
       <button class="scrollhint" onclick="location.hash='#/how'" aria-label="${t("See how it works", "شاهد كيف يعمل")}"><span>${t("How it works", "كيف يعمل")}</span>${ic("down")}</button></section>
     ${feat}${H("how") ? "" : `<span id="how"></span>
-    <a class="howlink" href="#/how"><div><b>${t("New here? See how Zabayen works", "جديد هنا؟ شوف كيف يعمل زباين")}</b><div class="hl-steps"><span>📱 ${t("Scan", "امسح")}</span><span>❤️ ${t("Save", "احفظ")}</span><span>🛍️ ${t("Order", "اطلب")}</span><span>🔁 ${t("Come back", "ارجع")}</span></div></div><span class="btn sm">${t("How it works", "كيف يعمل")} ${ic("arrow")}</span></a>`}
+    `}
     ${H("numbers") ? "" : `<div class="kpis home">${kpi(all.length, "store", "home businesses", "مشاريع منزلية", "location.hash='#/businesses'")}${kpi(DB.saves.length, "heart", "times saved by buyers", "مرة حفظها المشترون", "topList('saves')")}${kpi(DB.orders.length, "bag", "orders", "طلبات", "topList('orders')")}${kpi(repeat, "repeat", "buyers who came back", "مشترين رجعوا يطلبون", "comeBack()")}</div>`}
     ${H("festivals") ? "" : festHome()}
     ${role() || H("join") ? "" : `<div class="joincard"><span class="jic">${ic("heart")}</span><div><b>${t("Keep your favourite home businesses in one place", "خلّ مشاريعك المنزلية المفضلة في مكان واحد")}</b><p>${t("Join Zabayen for free to save businesses, products and festivals, order again in one tap and get loyalty and birthday gifts. You can still order without an account.", "سجّل في زباين مجاناً لتحفظ المشاريع والمنتجات والمهرجانات وتطلب مرة ثانية بضغطة وتحصل على هدايا الولاء وعيد الميلاد. ويمكنك الطلب بدون حساب.")}</p>
@@ -696,13 +707,25 @@ function orderForm(p, T) {
 }
 function setMethod(m) { S.method = m; document.querySelectorAll(".methods button").forEach(b => b.classList.toggle("on", b.dataset.m === m)); const d = document.querySelector(".mdeliv"), k = document.querySelector(".mpick"); if (d) d.hidden = m !== "delivery"; if (k) k.hidden = m !== "pickup"; }
 function editAddress() { S.returnTo = { hash: location.hash, drawer: S.drawer }; S.focusAddr = true; closeModal(); location.hash = "#/profile"; setTimeout(() => { const b = $("addrbox"); if (b) b.scrollIntoView({ behavior: "smooth", block: "center" }); }, 80); }
+/* v16: field-level messages for forms */
+function inErr(id, msg) { const el = $(id); if (!el) return; el.classList.add("inerr"); el.setAttribute("aria-invalid", "true"); let m = el.parentNode.querySelector(".inerrmsg"); if (!m) { m = document.createElement("small"); m.className = "inerrmsg"; m.setAttribute("role", "alert"); el.after(m); } m.textContent = msg; el.addEventListener("input", () => { el.classList.remove("inerr"); el.removeAttribute("aria-invalid"); m.remove(); }, { once: true }); }
+function inClear() { document.querySelectorAll(".inerr").forEach(e => { e.classList.remove("inerr"); e.removeAttribute("aria-invalid"); }); document.querySelectorAll(".inerrmsg").forEach(e => e.remove()); }
 function placeOrder(bid) {
   const p = biz(bid), u = isBuyer() ? me() : null, v = id => (($(id) || {}).value || "").trim(), T = cartTotals(p);
   if (!T.lines.length) return toast("🛍️", t("Your cart is empty.", "سلتك فاضية."));
   const name = u ? u.name : v("oName"), mobile = u ? u.mobile : v("oMobile");
-  if (!name || !mobile) return toast("👤", t("Write your name and mobile.", "اكتب اسمك وجوالك."));
+  /* v16: each missing or wrong field says what is needed, next to the field */
+  inClear(); const REQ = t("This field is required.", "هذا الحقل مطلوب."), bad = [];
+  if (!u) {
+    if (!name) bad.push(["oName", REQ]); else if (name.length < 2) bad.push(["oName", t("Write your full name (at least 2 letters).", "اكتب اسمك (حرفان على الأقل).")]);
+    else if (/\d/.test(name)) bad.push(["oName", t("A name cannot have numbers.", "الاسم لا يحتوي على أرقام.")]);
+    const m = mobile.replace(/[\s-]/g, "");
+    if (!mobile) bad.push(["oMobile", REQ]); else if (/[^\d+]/.test(m)) bad.push(["oMobile", t("Use numbers only, for example 050 123 4567.", "استخدم الأرقام فقط، مثل 050 123 4567.")]);
+    else if (!/^(\+?971|00971|0)?5\d{8}$/.test(m)) bad.push(["oMobile", t("Enter a UAE mobile: 10 digits starting with 05, for example 050 123 4567.", "اكتب رقم جوال إماراتي: 10 أرقام تبدأ بـ 05، مثل 050 123 4567.")]);
+  }
+  if (S.method === "delivery") { if (!v("oArea")) bad.push(["oArea", REQ]); if (!v("oAddr")) bad.push(["oAddr", REQ]); else if (v("oAddr").length < 6) bad.push(["oAddr", t("Add more detail: villa or building, street, landmark.", "أضف تفاصيل أكثر: الفيلا أو البناية، الشارع، علامة مميزة.")]); }
+  if (bad.length) { bad.forEach(([id, msg]) => inErr(id, msg)); const f = $(bad[0][0]); if (f) { f.scrollIntoView({ block: "center", behavior: "smooth" }); f.focus(); } return toast("✍️", t("Please check the fields in red.", "تأكد من الحقول باللون الأحمر.")); }
   if (!S.method) return toast("🚚", t("Choose delivery or pickup.", "اختر توصيل أو استلام."));
-  if (S.method === "delivery" && (!v("oArea") || !v("oAddr"))) return toast("📍", t("Delivery needs the area and full address.", "التوصيل يحتاج المنطقة والعنوان الكامل."));
   const short = T.lines.find(l => l.q > p.products.find(x => x.id === l.id).stock); if (short) return toast("📦", t(`Not enough ${L(short)} left.`, `الكمية المتبقية من ${L(short)} لا تكفي.`));
   const o = makeOrder(p, T.lines.map(l => ({ id: l.id, q: l.q })), { name, mobile, username: u ? u.username : "", method: S.method, contactVia: v("oVia") || (u && u.contact) || "whatsapp", emirate: v("oEm"), area: v("oArea"), address: v("oAddr"), locShare: v("oLoc"), note: v("oNote") });
   T.lines.forEach(l => { const x = p.products.find(y => y.id === l.id); x.stock = Math.max(0, x.stock - l.q); });
@@ -1798,6 +1821,8 @@ VIEWS.privacy = function () {
 
 
 /* ---------- How it works page (Version 10) ---------- */
+/* v16: switching role keeps the page where it is */
+function hwPick(i) { const y = window.scrollY; S.howRole = i; render(); requestAnimationFrame(() => window.scrollTo(0, y)); }
 function howPage(H) {
   const R = H.roles, k = Math.min(S.howRole || 0, R.length - 1), r = R[k], arrowSide = S.lang === "ar" ? "←" : "→";
   return `<section class="hw-hero" style="--c:${H.color};--c2:${H.color2}">
@@ -1809,7 +1834,7 @@ function howPage(H) {
   <h2 class="hw-h2"><span>2</span>${t("Try it now: start with any of them", "جرّبه الحين: ابدأ بأي واحدة")}</h2>
   <div class="hw-try">${H.tryit.map((s, i) => `<button class="hw-tile" style="--t:${s[6]}" onclick="${s[5]}"><span class="hw-tic">${ic(s[0])}</span><b>${t(s[1], s[2])}</b><small>${t(s[3], s[4])}</small><span class="hw-go">${t("Open", "افتح")} ${arrowSide}</span></button>`).join("")}</div>
   <h2 class="hw-h2"><span>3</span>${t("Who are you? Pick one", "منو أنت؟ اختر واحد")}</h2>
-  <div class="hw-tabs" role="tablist">${R.map((x, i) => `<button role="tab" aria-selected="${i === k}" class="${i === k ? "on" : ""}" style="--c:${x.color}" onclick="S.howRole=${i};render()"><span>${x.emo}</span>${t(x.en, x.ar)}</button>`).join("")}</div>
+  <div class="hw-tabs" role="tablist">${R.map((x, i) => `<button role="tab" aria-selected="${i === k}" class="${i === k ? "on" : ""}" style="--c:${x.color}" onclick="hwPick(${i})"><span>${x.emo}</span>${t(x.en, x.ar)}</button>`).join("")}</div>
   <article class="hw-role" style="--c:${r.color}"><div class="hw-rl"><div class="hw-rh"><span class="hw-remo">${r.emo}</span><div><b>${t(r.en, r.ar)}</b><small>${t(r.whoEn, r.whoAr)}</small></div></div>
     <ol class="hw-tl">${r.steps.map((s, i) => `<li><span class="hw-dot">${i + 1}</span><div><b>${t(s[0], s[1])}</b><p>${t(s[2], s[3])}</p></div></li>`).join("")}</ol></div>
     <div class="hw-card"><div class="hw-phone"><span class="hw-notch"></span><div class="hw-screen"><span class="hw-pemo">${r.emo}</span><b>${t(r.en, r.ar)}</b>

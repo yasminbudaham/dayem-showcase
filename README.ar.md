@@ -5,27 +5,32 @@
 <p align="center"><b>عرفتهم في المهرجان؟ خلّهم معك طول السنة.</b><br>
 هاكاثون تطوير النسخة الثانية · المسار الثاني: المجتمع · الظفرة</p>
 
-<p align="center"><b>للجنة التحكيم (المطلوب في الهاكاثون)</b><br>
+<p align="center">
 <a href="https://yasminbudaham.github.io/zabayen-showcase/"><img src="docs/badges/link-try-ar.png" alt="جرّبه مباشرة" height="38"></a> <a href="https://yasminbudaham.github.io/zabayen-showcase/docs/videos.html?only=demo"><img src="docs/badges/link-demo-ar.png" alt="فيديو العرض" height="38"></a> <a href="https://yasminbudaham.github.io/zabayen-showcase/docs/deck.html?lang=ar"><img src="docs/badges/link-deck-ar.png" alt="العرض التقديمي" height="38"></a> <a href="#كيف-يتكامل-زباين-مع-الموجود"><img src="docs/badges/link-differs-ar.png" alt="كيف يختلف" height="38"></a> <a href="docs/SOURCES.md#ai-tools-used"><img src="docs/badges/link-ai-ar.png" alt="أدوات الذكاء الاصطناعي" height="38"></a>
 </p>
 
-<p align="center">المزيد<br>
+<p align="center">
 <a href="https://yasminbudaham.github.io/zabayen-showcase/docs/phone.html"><img src="docs/badges/link-phone-ar.png" alt="عرض الجوال على اللابتوب" height="28"></a> <a href="docs/Zabayen_Guide_for_Judges.pdf"><img src="docs/badges/link-guide-ar.png" alt="دليل لجنة التحكيم" height="28"></a> <a href="docs/TRY_THE_DEMO.md"><img src="docs/badges/link-accounts-ar.png" alt="حسابات التجربة" height="28"></a> <a href="docs/Zabayen_Proposal_Updated.pdf"><img src="docs/badges/link-proposal-ar.png" alt="المقترح" height="28"></a> <a href="https://yasminbudaham.github.io/zabayen-showcase/docs/videos.html?only=how"><img src="docs/badges/link-howto-ar.png" alt="فيديوهات الشرح" height="28"></a>
 </p>
 
 <p align="center">
-<a href="README.md"><img src="docs/badges/languages-ar.png" alt="العربية والإنجليزية" height="30"></a> <a href="MILESTONE3.md"><img src="docs/badges/tested-ar.png" alt="جرّبه أشخاص حقيقيون من 15 إلى 17 ديسمبر" height="30"></a> <a href="MILESTONE3.md"><img src="docs/badges/milestone3-ar.png" alt="اجتازت المرحلة الثالثة" height="30"></a> <a href="docs/CHANGES.md"><img src="docs/badges/version-ar.png" alt="النسخة 15" height="30"></a> <a href="docs/DATABASE_PLAN.md"><img src="docs/badges/database-ar.png" alt="قاعدة بيانات مشتركة ومباشرة" height="30"></a>
+<a href="README.md"><img src="docs/badges/languages-ar.png" alt="العربية والإنجليزية" height="30"></a> <a href="MILESTONE3.md"><img src="docs/badges/tested-ar.png" alt="جرّبه أشخاص حقيقيون من 15 إلى 17 ديسمبر" height="30"></a> <a href="MILESTONE3.md"><img src="docs/badges/milestone3-ar.png" alt="اجتازت المرحلة الثالثة" height="30"></a> <a href="docs/CHANGES.md"><img src="docs/badges/version-ar.png" alt="النسخة 16" height="30"></a> <a href="docs/DATABASE_PLAN.md"><img src="docs/badges/database-ar.png" alt="قاعدة بيانات مشتركة ومباشرة" height="30"></a>
 </p>
+
+
+<p align="center"><b>👩‍⚖️ للجنة التحكيم: ابدأوا من <a href="JUDGES.md">JUDGES.md</a></b> (ما يعمل مباشرة، كيف يعمل، كيف يُشغَّل، وما الجديد، بالإنجليزية)</p>
 
 > **اسم جديد:** زباين (Zabayen) كان اسمه **دايم** حتى ١٣ ديسمبر ٢٠٢٦. غيّرنا الاسم لأن dayem.ae مشروع موجود بفكرة مشابهة.
 
 ## المشكلة
 المشاريع المنزلية والأسر المنتجة في الظفرة تلتقي بمشترين كثيرين في المهرجانات، لكنها تفقدهم بعد انتهاء المهرجان. المشتري الذي أعجبه المنتج لا يعرف كيف يصل إلى المشروع مرة أخرى، وصاحب المشروع لا يملك قائمة بمن اشترى منه.
 
-**بالأرقام:** أكثر من 700,000 زائر لمهرجان ليوا الدولي 2026 خلال 23 يوماً ([المكتب الإعلامي لأبوظبي](https://www.mediaoffice.abudhabi/en/arts-culture/liwa-international-festival-2026-liwa-2026-highlights-al-dhafra-region-as-leading-winter-tourism-destination-in-abu-dhabi/))، وزادت رخص المشاريع المنزلية (مبدع) في أبوظبي 15% في الربع الأول من 2026 ([Gulf News](https://gulfnews.com/business/economy/abu-dhabi-new-business-licences-jump-21-in-first-quarter-of-2026-1.500582677)).
+**بالأرقام:** أكثر من **700,000** زائر لمهرجان ليوا الدولي 2026 خلال 23 يوماً<sup>[1]</sup>، وزادت رخص المشاريع المنزلية (مبدع) في أبوظبي **15%** في الربع الأول من 2026<sup>[2]</sup>.
+
+<sub>المراجع: [1] المكتب الإعلامي لأبوظبي، *أبرز نتائج مهرجان ليوا الدولي 2026* ([الرابط](https://www.mediaoffice.abudhabi/en/arts-culture/liwa-international-festival-2026-liwa-2026-highlights-al-dhafra-region-as-leading-winter-tourism-destination-in-abu-dhabi/)) · [2] جلف نيوز، *رخص الأعمال الجديدة في أبوظبي، الربع الأول 2026* ([الرابط](https://gulfnews.com/business/economy/abu-dhabi-new-business-licences-jump-21-in-first-quarter-of-2026-1.500582677)). كل المصادر: [docs/SOURCES.md](docs/SOURCES.md)</sub>
 
 <p align="center"><b>في 30 ثانية</b></p>
-<table align="center"><tr><td align="center" width="33%"><a href="https://yasminbudaham.github.io/zabayen-showcase/"><img src="docs/shop-ar.jpg" alt="امسح" width="300"></a><br><b>امسح</b> بطاقة QR عند الكشك: يفتح المتجر</td><td align="center" width="33%"><a href="https://yasminbudaham.github.io/zabayen-showcase/"><img src="docs/step2-track-ar.jpg" alt="اطلب وتابع" width="300"></a><br><b>اطلب وتابع</b> برقم ZB- بدون حساب</td><td align="center" width="33%"><a href="https://yasminbudaham.github.io/zabayen-showcase/"><img src="docs/festivals-ar.jpg" alt="لاقهم من جديد" width="300"></a><br><b>لاقهم من جديد</b> في المهرجان أو السوق القادم</td></tr></table>
+<table align="center"><tr><td align="center" width="33%"><a href="docs/shop-ar.jpg"><img src="docs/shop-ar.jpg" alt="امسح" width="300"></a><br><b>امسح</b> بطاقة QR عند الكشك: يفتح المتجر</td><td align="center" width="33%"><a href="docs/step2-track-ar.jpg"><img src="docs/step2-track-ar.jpg" alt="اطلب وتابع" width="300"></a><br><b>اطلب وتابع</b> برقم ZB- بدون حساب</td><td align="center" width="33%"><a href="docs/festivals-ar.jpg"><img src="docs/festivals-ar.jpg" alt="لاقهم من جديد" width="300"></a><br><b>لاقهم من جديد</b> في المهرجان أو السوق القادم</td></tr></table>
 
 <p align="center"><b>نظرة سريعة</b></p>
 <table align="center"><tr><td align="center"><b>+700,000</b><br>زائر للمهرجان في 23 يوماً (ليوا 2026)</td><td align="center"><b>7</b><br>مهرجانات وأسواق</td><td align="center"><b>4</b><br>مختبرون حقيقيون، آراؤهم شكّلت التطبيق</td><td align="center"><b>6</b><br>أنواع حسابات</td><td align="center"><b>2</b><br>لغتان: الإنجليزية والعربية</td><td align="center"><b>خلال 20 ثانية</b><br>لوصول الطلب لصاحب المشروع</td></tr></table>
@@ -49,7 +54,7 @@
 - [x] اختبرها أشخاص حقيقيون (صديقتان، عن بُعد، 15 ديسمبر)، مسجلة في سجل الأدلة، وغيّرت آراؤهم التطبيق (النسخة 11)
 - [x] مختبران آخران في 17 ديسمبر: C (عرض الجوال، ZB-1063) وجد الدخول في الصفحة الأولى فقط، وD (استلام، ZB-1062) ما تبي الخريطة تفتح بنفسها. الاثنان تم إصلاحهما في النسخة 14
 - [x] **اجتازت المرحلة الثالثة** (أُعلنت النتيجة 16 ديسمبر 2026)
-- [ ] تجربة مع مشاريع منزلية حقيقية: بعد الهاكاثون (انظر خطة التجربة)
+- 🗓️ **مخطط:** تجربة مع مشاريع منزلية حقيقية، بعد الهاكاثون (انظر خطة التجربة)
 
 **الاختبار:** أُجريت أول الاختبارات في 15 ديسمبر 2026، وأرسل المختبرون آراءهم عبر واتساب. أُضيف نموذج الرأي بعد ذلك، لذلك ينقل الفريق تلك الإجابات إلى النموذج من 16 ديسمبر. الاختبار مستمر: المختبرون الجدد يعبّئون النموذج بأنفسهم. كل تواصل واختبار حقيقي مسجّل بتاريخه في [سجل الأدلة](docs/evidence-log.csv)، بالأحرف الأولى أو الصفة فقط حفاظاً على الخصوصية، ويوضح كيف وصلت كل إجابة. ما ليس في السجل لا ندّعيه.
 
@@ -59,6 +64,7 @@
 - **للمشترين:** صفحة جديدة "كيف يعمل" فيها "من أنت؟ اختر واحداً" (ومعها "مشترٍ بحساب")، ورقم الطلب يبقى على الشاشة مع زر النسخ وزر "تم، حفظته".
 - **للمشاريع المنزلية:** صورة غلاف للمتجر، وتظهر أيضاً في صفحة صاحب المشروع.
 - **العرض:** عرض تقديمي بالعربية والإنجليزية، فيديو العرض وفيديوهات الشرح، دليل للحكام، أرقام مع مصادرها، الأسعار، وسجل البناء في الأسفل.
+- **للجنة التحكيم (19 ديسمبر):** [JUDGES.md](JUDGES.md) فيه ما يعمل مباشرة وما هو تجريبي، وفحص كل الحقول عند الطلب، ورسائل أوضح في التتبع.
 - **التخطيط:** خطة التجربة و"من يشغّله وكم يكلّف".
 
 كل التغييرات نسخة بنسخة: [docs/CHANGES.md](docs/CHANGES.md)
@@ -103,7 +109,7 @@
 - [منظم المهرجان](docs/flows/festival-organiser.md)
 - [المشرف](docs/flows/admin.md)
 
-<a href="https://yasminbudaham.github.io/zabayen-showcase/"><img src="docs/home-ar.jpg" alt="الرئيسية"></a>
+<a href="docs/home-ar.jpg"><img src="docs/home-ar.jpg" alt="الرئيسية"></a>
 
 ## خطة التجربة (بعد الهاكاثون)
 تجربة صغيرة نقيس نتائجها في مهرجان واحد:
@@ -116,7 +122,7 @@
 | المدة | أيام المهرجان، و4 أسابيع بعد انتهائه |
 | ماذا نقيس | المسح عند الكشك، المشترون الذين يحفظون المشروع، الطلبات بعد المهرجان، تكرار الطلب |
 | النتيجة الجيدة | مشترٍ واحد على الأقل من كل 10 حفظوا مشروعاً يطلب مرة أخرى خلال 4 أسابيع |
-| التكلفة | طباعة البطاقات؛ التطبيق يعمل على الخطط المجانية بهذا الحجم |
+| التكلفة | مجاناً للمشاريع والمشترين. فريق نخلة يدفع طباعة بطاقات QR؛ التطبيق يعمل على الخطط المجانية بهذا الحجم |
 
 لماذا ليس الآن: يجب أن توافق المشاريع الحقيقية أولاً، وبيانات المشترين الحقيقيين تعني مسؤولية حقيقية عن الخصوصية. المتجر وبطاقات QR وصفحات المنظمين وقاعدة البيانات المشتركة جاهزة لذلك.
 

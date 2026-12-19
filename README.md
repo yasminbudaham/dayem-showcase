@@ -3,27 +3,31 @@
 <p align="center"><b>Met them at the festival? Keep them all year.</b><br>
 Tatweer Hackathon Edition 2 · Track 2: Community · Al Dhafra</p>
 
-<p align="center"><b>For the judges (what the hackathon asks for)</b><br>
+<p align="center">
 <a href="https://yasminbudaham.github.io/zabayen-showcase/"><img src="docs/badges/link-try-en.png" alt="Try it live" height="38"></a> <a href="https://yasminbudaham.github.io/zabayen-showcase/docs/videos.html?only=demo"><img src="docs/badges/link-demo-en.png" alt="Demo video" height="38"></a> <a href="https://yasminbudaham.github.io/zabayen-showcase/docs/deck.html"><img src="docs/badges/link-deck-en.png" alt="Pitch deck" height="38"></a> <a href="#how-zabayen-fits-with-what-already-exists"><img src="docs/badges/link-differs-en.png" alt="How it differs" height="38"></a> <a href="docs/SOURCES.md#ai-tools-used"><img src="docs/badges/link-ai-en.png" alt="AI tools used" height="38"></a>
 </p>
 
-<p align="center">More<br>
+<p align="center">
 <a href="https://yasminbudaham.github.io/zabayen-showcase/docs/phone.html"><img src="docs/badges/link-phone-en.png" alt="Phone view on a laptop" height="28"></a> <a href="docs/Zabayen_Guide_for_Judges.pdf"><img src="docs/badges/link-guide-en.png" alt="Guide for judges" height="28"></a> <a href="docs/TRY_THE_DEMO.md"><img src="docs/badges/link-accounts-en.png" alt="Demo accounts" height="28"></a> <a href="docs/Zabayen_Proposal_Updated.pdf"><img src="docs/badges/link-proposal-en.png" alt="Proposal" height="28"></a> <a href="https://yasminbudaham.github.io/zabayen-showcase/docs/videos.html?only=how"><img src="docs/badges/link-howto-en.png" alt="How-to videos" height="28"></a>
 </p>
 
 <p align="center">
-<a href="README.ar.md"><img src="docs/badges/languages-en.png" alt="English and Arabic" height="30"></a> <a href="MILESTONE3.md"><img src="docs/badges/tested-en.png" alt="Tested by real people, 15 to 17 Dec" height="30"></a> <a href="MILESTONE3.md"><img src="docs/badges/milestone3-en.png" alt="Milestone 3 passed" height="30"></a> <a href="docs/CHANGES.md"><img src="docs/badges/version-en.png" alt="Version 15" height="30"></a> <a href="docs/DATABASE_PLAN.md"><img src="docs/badges/database-en.png" alt="Shared live database" height="30"></a>
+<a href="README.ar.md"><img src="docs/badges/languages-en.png" alt="English and Arabic" height="30"></a> <a href="MILESTONE3.md"><img src="docs/badges/tested-en.png" alt="Tested by real people, 15 to 17 Dec" height="30"></a> <a href="MILESTONE3.md"><img src="docs/badges/milestone3-en.png" alt="Milestone 3 passed" height="30"></a> <a href="docs/CHANGES.md"><img src="docs/badges/version-en.png" alt="Version 16" height="30"></a> <a href="docs/DATABASE_PLAN.md"><img src="docs/badges/database-en.png" alt="Shared live database" height="30"></a>
 </p>
+
+<p align="center"><b>👩‍⚖️ Judges: start with <a href="JUDGES.md">JUDGES.md</a></b> (what is live, how it works, how to run it, what is new)</p>
 
 > **New name:** Zabayen | زباين ("customers" in Emirati) was called **Dayem** until 13 Dec 2026. We renamed it because dayem.ae is an existing project with a similar idea.
 
 ## The problem
 Home and family businesses in Al Dhafra meet many buyers at festivals, but lose them when the festival ends. A buyer who liked a product often can't find the business again, and the business owner has no list of who bought from them.
 
-**In numbers:** more than 700,000 people visited Liwa International Festival 2026 in 23 days ([Abu Dhabi Media Office](https://www.mediaoffice.abudhabi/en/arts-culture/liwa-international-festival-2026-liwa-2026-highlights-al-dhafra-region-as-leading-winter-tourism-destination-in-abu-dhabi/)), and new home-business (Mobdea) licences in Abu Dhabi rose 15% in Q1 2026 ([Gulf News](https://gulfnews.com/business/economy/abu-dhabi-new-business-licences-jump-21-in-first-quarter-of-2026-1.500582677)).
+**In numbers:** more than **700,000** people visited Liwa International Festival 2026 in 23 days<sup>[1]</sup>, and new home-business (Mobdea) licences in Abu Dhabi rose **15%** in Q1 2026<sup>[2]</sup>.
+
+<sub>References: [1] Abu Dhabi Media Office, *Liwa International Festival 2026 highlights* ([link](https://www.mediaoffice.abudhabi/en/arts-culture/liwa-international-festival-2026-liwa-2026-highlights-al-dhafra-region-as-leading-winter-tourism-destination-in-abu-dhabi/)) · [2] Gulf News, *Abu Dhabi new business licences, Q1 2026* ([link](https://gulfnews.com/business/economy/abu-dhabi-new-business-licences-jump-21-in-first-quarter-of-2026-1.500582677)). All sources: [docs/SOURCES.md](docs/SOURCES.md)</sub>
 
 <p align="center"><b>In 30 seconds</b></p>
-<table align="center"><tr><td align="center" width="33%"><a href="https://yasminbudaham.github.io/zabayen-showcase/"><img src="docs/shop.jpg" alt="1. Scan" width="300"></a><br><b>1. Scan</b> the QR card at the stall: the shop opens</td><td align="center" width="33%"><a href="https://yasminbudaham.github.io/zabayen-showcase/"><img src="docs/step2-track.jpg" alt="2. Order and track" width="300"></a><br><b>2. Order and track</b> with the ZB- number, no account</td><td align="center" width="33%"><a href="https://yasminbudaham.github.io/zabayen-showcase/"><img src="docs/festivals.jpg" alt="3. Find them again" width="300"></a><br><b>3. Find them again</b> at the next festival or market</td></tr></table>
+<table align="center"><tr><td align="center" width="33%"><a href="docs/shop.jpg"><img src="docs/shop.jpg" alt="1. Scan" width="300"></a><br><b>1. Scan</b> the QR card at the stall: the shop opens</td><td align="center" width="33%"><a href="docs/step2-track.jpg"><img src="docs/step2-track.jpg" alt="2. Order and track" width="300"></a><br><b>2. Order and track</b> with the ZB- number, no account</td><td align="center" width="33%"><a href="docs/festivals.jpg"><img src="docs/festivals.jpg" alt="3. Find them again" width="300"></a><br><b>3. Find them again</b> at the next festival or market</td></tr></table>
 
 <p align="center"><b>At a glance</b></p>
 <table align="center"><tr><td align="center"><b>700,000+</b><br>festival visitors in 23 days (Liwa 2026)</td><td align="center"><b>7</b><br>festivals and markets listed</td><td align="center"><b>4</b><br>real testers, their feedback shaped the app</td><td align="center"><b>6</b><br>account types</td><td align="center"><b>2</b><br>languages: English and Arabic</td><td align="center"><b>within 20 seconds</b><br>for an order to reach the owner</td></tr></table>
@@ -50,7 +54,7 @@ Business owners get a shop page, orders with a status, their customers (repeat b
 - [x] Tested by real people (2 friends, remotely, 15 Dec), logged in the evidence log, and their feedback changed the app (Version 11)
 - [x] Two more testers on 17 Dec: C (phone view, ZB-1063) found Sign in only on the first page; D (pickup, ZB-1062) did not want the map to open by itself. Both fixed in Version 14
 - [x] **Milestone 3 passed** (result announced 16 Dec 2026)
-- [ ] Pilot with real home businesses: after the hackathon (see the pilot plan)
+- 🗓️ **Planned:** pilot with real home businesses, after the hackathon (see the pilot plan)
 
 **Testing:** the first tests took place on 15 Dec 2026, with feedback given by WhatsApp. The online feedback form was added after that, so those answers are copied into the form by the team from 16 Dec. Testing is still going on: new testers fill in the form themselves. Every real contact and test is logged with its date in [docs/evidence-log.csv](docs/evidence-log.csv), using initials or roles only for privacy, and it shows how each answer came in. If it is not in the log, it is not claimed.
 
@@ -60,6 +64,7 @@ Milestone 3 was submitted on 15 Dec 2026. Since then:
 - **For buyers:** a new How it works page with "Who are you? Pick one" (now with "Buyer with an account"), and the order number stays on screen with Copy and "Done, I saved it" buttons.
 - **For home businesses:** cover pictures on the shop, also in the owner's own page.
 - **Showing it:** pitch deck in English and Arabic, demo and how-to videos, a Guide for Judges, numbers with sources, prices, and the build log below.
+- **For the judges (19 Dec):** [JUDGES.md](JUDGES.md) with what is live and what is sample, checkout checks for every field, and clear Track messages.
 - **Planning:** a pilot plan and "Who runs it and what it costs".
 
 Every change, version by version: [docs/CHANGES.md](docs/CHANGES.md)
@@ -119,7 +124,7 @@ A small, measured pilot at one festival:
 | How long | The festival, plus 4 weeks after it ends |
 | We count | Scans at the stall, buyers who save a business, orders after the festival ends, reorders |
 | A good result | At least 1 in 10 buyers who saved a business orders again within 4 weeks |
-| Cost | Printing the cards; the app runs on free plans at this size |
+| Cost | Free for the businesses and buyers. Team Nakhla pays for printing the QR cards; the app runs on free plans at this size |
 
 Why not now: real businesses must agree first, and real buyers' details bring real privacy duties. The shop, the QR cards, the organiser pages and the shared database are ready for it.
 

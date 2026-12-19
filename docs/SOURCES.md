@@ -3,7 +3,7 @@
 Every outside fact used in Zabayen's proposal, README and pitch, with its link. Checked 17 December 2026.
 
 ## In numbers | بالأرقام
-In numbers: more than 700,000 people visited Liwa International Festival 2026 in 23 days ([Abu Dhabi Media Office](https://www.mediaoffice.abudhabi/en/arts-culture/liwa-international-festival-2026-liwa-2026-highlights-al-dhafra-region-as-leading-winter-tourism-destination-in-abu-dhabi/)), and new home-business (Mobdea) licences in Abu Dhabi rose 15% in Q1 2026 ([Gulf News](https://gulfnews.com/business/economy/abu-dhabi-new-business-licences-jump-21-in-first-quarter-of-2026-1.500582677)).
+The numbers in the README and the pitch deck come from these sources:
 
 | Source | What it supports | Used in |
 |---|---|---|
@@ -13,7 +13,7 @@ In numbers: more than 700,000 people visited Liwa International Festival 2026 in
 ## Selling online and home businesses
 | Source | What it supports |
 |---|---|
-| [UAE government portal: Tajer Abu Dhabi e-commerce licence](https://u.ae/en/information-and-services/business/ecommerce/tajer-abu-dhabi) | The licence that lets people sell online and on social media in Abu Dhabi |
+| [UAE government portal: Tajer Abu Dhabi e-commerce licence](https://u.ae/en/information-and-services/business/ecommerce/tajer-abu-dhabi) (government site, can load slowly; the Gulf News guide below explains the same licence) | The licence that lets people sell online and on social media in Abu Dhabi |
 | [Gulf News: how to apply for the Tajer licence through TAMM](https://gulfnews.com/living-in-uae/ask-us/abu-dhabi-want-to-sell-products-online-or-on-social-media-here-is-how-to-apply-for-the-tajer-ecommerce-licence-1.1666949239326) | Business owners apply for it on TAMM |
 | [Khaleej Times: fines for selling without a licence on social media](https://khaleejtimes.com/uae/up-to-dh500000-fine-for-selling-without-licence-on-social-media-in-uae?amp=1) | Why the admin approval step should check a business owner's licence |
 | [Gulf News: Emirati-run home businesses and support programmes](https://gulfnews.com/uae-success-stories/emirati-run-home-businesses-soar-force-behind-these-5-uae-startups-1.500271351) | Tajer licence, Khalifa Fund and the growth of home businesses |

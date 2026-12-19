@@ -4,6 +4,7 @@ Newest first. Every version stays below, so the whole journey can be checked.
 
 | Version | Date | In short |
 |---|---|---|
+| [Version 16](#version-16-19-dec--النسخة-16) | 19 Dec | JUDGES.md, checkout field checks, clear Track messages, logo without ring |
 | [Version 15](#version-15-18-dec--النسخة-15) | 18-19 Dec | How it works page, buyer with an account, order number stays, owner cover picture, Changes since Milestone 3, Who runs it and what it costs, feedback form note |
 | [Version 14.2](#version-142-17-dec--النسخة-142) | 17 Dec | README in judges' order, English and Arabic pitch decks, loading screen on Try it live, business cover pictures |
 | [Version 14.1](#version-141-17-dec--النسخة-141) | 17 Dec | New README top (judges row first), build log, video slider, numbers with sources, prices, light deck viewer |
@@ -21,6 +22,17 @@ Newest first. Every version stays below, so the whole journey can be checked.
 | [11 Dec](#11-dec-update--تحديث-11-ديسمبر) | 11 Dec | Showcase README, souq survey app, gifts category and guest sellers, proposal, flowchart |
 | [Check-in 2](#check-in-2-10-dec--المرحلة-الثانية) | 10 Dec | First working prototype in English and Arabic |
 | [Check-in 1](#check-in-1-5-dec--المرحلة-الأولى) | 5 Dec | The idea, the place and the people |
+
+# Version 16 (19 Dec) | النسخة 16
+
+| What changed | Why |
+|---|---|
+| JUDGES.md: one page with what is live and what is sample, how it works (diagram and data), how to run it, what is new and where to see it, and order numbers to try | The organisers asked for one proof file |
+| Checkout: each missing or wrong field says what is needed next to it (required, UAE mobile, full address) | Found while testing (IMG_3564) |
+| Track: a clear message for each mistake (empty, letters, too short, too long, other prefix, not found) | Easier for buyers and judges |
+| Owner page: the logo shows without a white ring | Feedback from the team owner |
+| How it works: switching role keeps your place on the page; home page How it works strip removed (it is in the menu) | Feedback from the team owner |
+| README: references for In numbers, screenshots open as pictures, planned items marked Planned, clearer pilot cost | Broken links found while checking |
 
 # Version 15 (18 Dec) | النسخة 15
 
