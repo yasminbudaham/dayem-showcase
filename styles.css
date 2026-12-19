@@ -833,3 +833,5 @@ input.good{border-color:#2e7d32!important}input.bad{border-color:#c0392b!importa
 .inerrmsg{display:block;color:#b42318;font-size:14px;margin-top:4px}
 .inerrmsg:before{content:"⚠ "}
 img.blogo.xl{box-shadow:0 6px 18px rgba(0,0,0,.28);background:transparent}
+
+.methods.inerr{border-radius:14px;padding:4px}

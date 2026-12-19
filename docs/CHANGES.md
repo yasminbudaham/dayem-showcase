@@ -4,24 +4,34 @@ Newest first. Every version stays below, so the whole journey can be checked.
 
 | Version | Date | In short |
 |---|---|---|
-| [Version 16](#version-16-19-dec--النسخة-16) | 19 Dec | JUDGES.md, checkout field checks, clear Track messages, logo without ring |
-| [Version 15](#version-15-18-dec--النسخة-15) | 18-19 Dec | How it works page, buyer with an account, order number stays, owner cover picture, Changes since Milestone 3, Who runs it and what it costs, feedback form note |
-| [Version 14.2](#version-142-17-dec--النسخة-142) | 17 Dec | README in judges' order, English and Arabic pitch decks, loading screen on Try it live, business cover pictures |
-| [Version 14.1](#version-141-17-dec--النسخة-141) | 17 Dec | New README top (judges row first), build log, video slider, numbers with sources, prices, light deck viewer |
-| [Version 14](#version-14-16-dec--النسخة-14) | 16 Dec | Fresh screenshots (Arabic ones in the Arabic README), demo and how-to videos on their own pages, pilot plan, lighter pitch deck cover |
-| [Version 13.2](#version-132-16-dec--النسخة-132) | 16 Dec | README: badges, 3 screens "In 30 seconds", "At a glance" numbers; AI tools named (ChatGPT, Canva); demo video length |
-| [Version 13.1](#version-131-16-dec--النسخة-131) | 16 Dec | Welcome window stays in the phone view, lighter feedback banner with the full logo, README links in order of importance, AI tools used, testing note |
-| [Version 13](#version-13-16-dec--النسخة-13) | 16 Dec | Pitch deck as slides with Back and Next, videos play in the browser, Guide for Judges as PDF, pitch deck says "live web app, no download" |
-| [Version 12](#version-12-16-dec--النسخة-12) | 16 Dec | Pitch deck, new how-to videos, updated flow charts, privacy and technical pages |
-| [Version 11](#version-11-16-dec--النسخة-11) | 16 Dec | Sign-in errors and rules on the form, 2-step business sign-up, Dhafra Khatm book, phone view for laptops |
-| [Version 7](#version-7-14-dec-night--النسخة-7) | 14 Dec, night | Track pop-up (ZB- fixed), order details, join by account, admin Site settings, support role, gift table, shared database ready, new videos and flow charts |
-| [Version 6](#version-6-14-dec--النسخة-6) | 14 Dec | Real festivals and dates, cart and side checkout, stock, My favourites, cancels and returns, gift tracker, Excel and PDF reports, admin adds access or a market |
-| [Version 5](#version-5-13-dec--النسخة-5) | 13 Dec | Dayem renamed to Zabayen, festivals and markets, festival organisers, join requests |
-| [Version 4](#version-4-12-dec-afternoon--النسخة-4) | 12 Dec, afternoon | the founder's own shop removed from the demo, many social media links, judge accounts tidied |
-| [12 Dec](#what-changed-on-12-dec--ما-الذي-تغيّر-في-12-ديسمبر) | 12 Dec | Business owners, registered buyers, managers, photos and discounts, customers, reports, QR cards, several admins |
-| [11 Dec](#11-dec-update--تحديث-11-ديسمبر) | 11 Dec | Showcase README, souq survey app, gifts category and guest sellers, proposal, flowchart |
-| [Check-in 2](#check-in-2-10-dec--المرحلة-الثانية) | 10 Dec | First working prototype in English and Arabic |
-| [Check-in 1](#check-in-1-5-dec--المرحلة-الأولى) | 5 Dec | The idea, the place and the people |
+| [Version&nbsp;17](#version-17-19-dec--النسخة-17) | 19&nbsp;Dec | Track shows the last search only, delivery choice check, sign-in field checks |
+| [Version&nbsp;16](#version-16-19-dec--النسخة-16) | 19&nbsp;Dec | JUDGES.md, checkout field checks, clear Track messages, logo without ring |
+| [Version&nbsp;15](#version-15-18-dec--النسخة-15) | 18-19&nbsp;Dec | How it works page, buyer with an account, order number stays, owner cover picture, Changes since Milestone 3, Who runs it and what it costs, feedback form note |
+| [Version&nbsp;14.2](#version-142-17-dec--النسخة-142) | 17&nbsp;Dec | README in judges' order, English and Arabic pitch decks, loading screen on Try it live, business cover pictures |
+| [Version&nbsp;14.1](#version-141-17-dec--النسخة-141) | 17&nbsp;Dec | New README top (judges row first), build log, video slider, numbers with sources, prices, light deck viewer |
+| [Version&nbsp;14](#version-14-16-dec--النسخة-14) | 16&nbsp;Dec | Fresh screenshots (Arabic ones in the Arabic README), demo and how-to videos on their own pages, pilot plan, lighter pitch deck cover |
+| [Version&nbsp;13.2](#version-132-16-dec--النسخة-132) | 16&nbsp;Dec | README: badges, 3 screens "In 30 seconds", "At a glance" numbers; AI tools named (ChatGPT, Canva); demo video length |
+| [Version&nbsp;13.1](#version-131-16-dec--النسخة-131) | 16&nbsp;Dec | Welcome window stays in the phone view, lighter feedback banner with the full logo, README links in order of importance, AI tools used, testing note |
+| [Version&nbsp;13](#version-13-16-dec--النسخة-13) | 16&nbsp;Dec | Pitch deck as slides with Back and Next, videos play in the browser, Guide for Judges as PDF, pitch deck says "live web app, no download" |
+| [Version&nbsp;12](#version-12-16-dec--النسخة-12) | 16&nbsp;Dec | Pitch deck, new how-to videos, updated flow charts, privacy and technical pages |
+| [Version&nbsp;11](#version-11-16-dec--النسخة-11) | 16&nbsp;Dec | Sign-in errors and rules on the form, 2-step business sign-up, Dhafra Khatm book, phone view for laptops |
+| [Version&nbsp;7](#version-7-14-dec-night--النسخة-7) | 14 Dec, night | Track pop-up (ZB- fixed), order details, join by account, admin Site settings, support role, gift table, shared database ready, new videos and flow charts |
+| [Version&nbsp;6](#version-6-14-dec--النسخة-6) | 14&nbsp;Dec | Real festivals and dates, cart and side checkout, stock, My favourites, cancels and returns, gift tracker, Excel and PDF reports, admin adds access or a market |
+| [Version&nbsp;5](#version-5-13-dec--النسخة-5) | 13&nbsp;Dec | Dayem renamed to Zabayen, festivals and markets, festival organisers, join requests |
+| [Version&nbsp;4](#version-4-12-dec-afternoon--النسخة-4) | 12 Dec, afternoon | the founder's own shop removed from the demo, many social media links, judge accounts tidied |
+| [12 Dec](#what-changed-on-12-dec--ما-الذي-تغيّر-في-12-ديسمبر) | 12&nbsp;Dec | Business owners, registered buyers, managers, photos and discounts, customers, reports, QR cards, several admins |
+| [11 Dec](#11-dec-update--تحديث-11-ديسمبر) | 11&nbsp;Dec | Showcase README, souq survey app, gifts category and guest sellers, proposal, flowchart |
+| [Check-in 2](#check-in-2-10-dec--المرحلة-الثانية) | 10&nbsp;Dec | First working prototype in English and Arabic |
+| [Check-in 1](#check-in-1-5-dec--المرحلة-الأولى) | 5&nbsp;Dec | The idea, the place and the people |
+
+# Version 17 (19 Dec) | النسخة 17
+
+| What changed | Why |
+|---|---|
+| Track: an old result no longer stays under a new search | Found while testing (IMG_1208) |
+| Checkout: "Choose delivery or pickup" shows next to the options, with the other field messages | Feedback from the team owner |
+| Sign in: each empty field says "This field is required" next to it | Clearer forms |
+| JUDGES.md: pitch deck link and the flows for each type of user; tables keep version and date on one line | Feedback from the team owner |
 
 # Version 16 (19 Dec) | النسخة 16
 

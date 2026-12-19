@@ -205,7 +205,7 @@ function trackModal(code) {
 function trackFind() {
   /* v16: a clear message for each kind of mistake */
   const raw = (($("trk") || {}).value || "").trim().toUpperCase().replace(/\s/g, ""), body = raw.replace(/^ZB-?/, ""), n = body.replace(/\D/g, "");
-  const err = (h, m) => { let box = document.querySelector(".trk .trkerr"); if (!box) { box = document.createElement("div"); box.className = "trkerr"; document.querySelector(".trk .trkrow").after(box); } box.innerHTML = `<b>${h}</b>${m}`; const i = $("trk"); if (i) i.focus(); };
+  const err = (h, m) => { document.querySelectorAll(".trk .tcard").forEach(e => e.remove()); let box = document.querySelector(".trk .trkerr"); if (!box) { box = document.createElement("div"); box.className = "trkerr"; document.querySelector(".trk .trkrow").after(box); } box.innerHTML = `<b>${h}</b>${m}`; const i = $("trk"); if (i) i.focus(); };
   if (!raw) return err(t("Type your order number", "اكتب رقم طلبك"), t("You can find it on your order screen or message, for example ZB-1061.", "تجده في شاشة الطلب أو رسالتك، مثل ZB-1061."));
   if (/^[A-Z]{2}-?/.test(raw) && !/^ZB/.test(raw)) return err(t("This is not a Zabayen number", "هذا ليس رقم زباين"), t("Zabayen order numbers start with ZB-, for example ZB-1061.", "أرقام طلبات زباين تبدأ بـ ZB-، مثل ZB-1061."));
   if (/\D/.test(body)) return err(t("Numbers only", "أرقام فقط"), t("Type only the 4 digits after ZB-, for example 1061.", "اكتب الأرقام الأربعة بعد ZB- فقط، مثل 1061."));
@@ -705,7 +705,7 @@ function orderForm(p, T) {
     <div class="ctot">${T.disc ? `<div><span>${t("Before discount", "قبل الخصم")}</span><s>${aed(T.sub)}</s></div><div class="sale"><span>${t("Discount", "الخصم")}</span><b>-${aed(T.disc)}</b></div>` : ""}<div class="big"><span>${t("Total", "المجموع")}</span><b>${aed(T.total)}</b></div></div>
     <button class="btn big green w" onclick="placeOrder('${p.id}')">${ic("check")} ${t("Send order", "إرسال الطلب")}</button>`;
 }
-function setMethod(m) { S.method = m; document.querySelectorAll(".methods button").forEach(b => b.classList.toggle("on", b.dataset.m === m)); const d = document.querySelector(".mdeliv"), k = document.querySelector(".mpick"); if (d) d.hidden = m !== "delivery"; if (k) k.hidden = m !== "pickup"; }
+function setMethod(m) { S.method = m; const me_ = $("oMethod"); if (me_) { me_.classList.remove("inerr"); const x = me_.parentNode.querySelector(".inerrmsg"); if (x) x.remove(); } document.querySelectorAll(".methods button").forEach(b => b.classList.toggle("on", b.dataset.m === m)); const d = document.querySelector(".mdeliv"), k = document.querySelector(".mpick"); if (d) d.hidden = m !== "delivery"; if (k) k.hidden = m !== "pickup"; }
 function editAddress() { S.returnTo = { hash: location.hash, drawer: S.drawer }; S.focusAddr = true; closeModal(); location.hash = "#/profile"; setTimeout(() => { const b = $("addrbox"); if (b) b.scrollIntoView({ behavior: "smooth", block: "center" }); }, 80); }
 /* v16: field-level messages for forms */
 function inErr(id, msg) { const el = $(id); if (!el) return; el.classList.add("inerr"); el.setAttribute("aria-invalid", "true"); let m = el.parentNode.querySelector(".inerrmsg"); if (!m) { m = document.createElement("small"); m.className = "inerrmsg"; m.setAttribute("role", "alert"); el.after(m); } m.textContent = msg; el.addEventListener("input", () => { el.classList.remove("inerr"); el.removeAttribute("aria-invalid"); m.remove(); }, { once: true }); }
@@ -724,6 +724,7 @@ function placeOrder(bid) {
     else if (!/^(\+?971|00971|0)?5\d{8}$/.test(m)) bad.push(["oMobile", t("Enter a UAE mobile: 10 digits starting with 05, for example 050 123 4567.", "اكتب رقم جوال إماراتي: 10 أرقام تبدأ بـ 05، مثل 050 123 4567.")]);
   }
   if (S.method === "delivery") { if (!v("oArea")) bad.push(["oArea", REQ]); if (!v("oAddr")) bad.push(["oAddr", REQ]); else if (v("oAddr").length < 6) bad.push(["oAddr", t("Add more detail: villa or building, street, landmark.", "أضف تفاصيل أكثر: الفيلا أو البناية، الشارع، علامة مميزة.")]); }
+  if (!S.method) { const mb = document.querySelector(".methods"); if (mb) { mb.id = mb.id || "oMethod"; bad.unshift([mb.id, t("Choose how you get your order: delivery or pickup.", "اختر طريقة الاستلام: توصيل أو استلام من المكان.")]); } }
   if (bad.length) { bad.forEach(([id, msg]) => inErr(id, msg)); const f = $(bad[0][0]); if (f) { f.scrollIntoView({ block: "center", behavior: "smooth" }); f.focus(); } return toast("✍️", t("Please check the fields in red.", "تأكد من الحقول باللون الأحمر.")); }
   if (!S.method) return toast("🚚", t("Choose delivery or pickup.", "اختر توصيل أو استلام."));
   const short = T.lines.find(l => l.q > p.products.find(x => x.id === l.id).stock); if (short) return toast("📦", t(`Not enough ${L(short)} left.`, `الكمية المتبقية من ${L(short)} لا تكفي.`));
@@ -1435,7 +1436,7 @@ let NEWLOGO = "";
 async function pickLogo(inp) { const f = inp.files && inp.files[0]; if (!f) return; try { NEWLOGO = await compress(f, 360); $("bLogoPrev").outerHTML = `<img id="bLogoPrev" class="blogo big" src="${NEWLOGO}" alt="">`; } catch (e) { toast("📷", t("This picture could not be opened.", "ما قدرنا نفتح الصورة.")); } }
 function doLogin() {
   const un = $("lUser").value.trim().toLowerCase(), pw = $("lPass").value, u = DB.users.find(x => x.username === un);
-  if (!un || !pw) return formErr(t("Almost there", "باقي خطوة"), t("Write your username and password.", "اكتب اسم المستخدم وكلمة المرور."));
+  if (!un || !pw) { inClear(); if (!un) inErr("lUser", t("This field is required.", "هذا الحقل مطلوب.")); if (!pw) inErr("lPass", t("This field is required.", "هذا الحقل مطلوب.")); return formErr(t("Almost there", "باقي خطوة"), t("Write your username and password.", "اكتب اسم المستخدم وكلمة المرور.")); }
   if (!u || u.hash !== hashPw(un, pw)) { $("lUser").classList.add("bad"); return formErr(t("We could not sign you in.", "ما قدرنا ندخلك."), t(`The username or password is not right. Usernames are small English letters, 3 to 20. No account yet? <a href="#/login" onclick="S.showRegister=true;S.staffReq=false;S.loginKind='buyer';render();return false">Join free</a>.`, `اسم المستخدم أو كلمة المرور غير صحيحة. اسم المستخدم حروف إنجليزية صغيرة من 3 إلى 20. ما عندك حساب؟ <a href="#/login" onclick="S.showRegister=true;S.staffReq=false;S.loginKind='buyer';render();return false">سجّل مجاناً</a>.`)); }
   if (u.status === "pending") return formErr("⏳ " + t("Waiting for approval", "بانتظار الموافقة"), t("Your account is waiting for approval.", "حسابك بانتظار الموافقة."));
   if (u.status === "disabled") return formErr("⛔ " + t("Account stopped", "الحساب موقوف"), t("This account was stopped.", "تم إيقاف هذا الحساب."));

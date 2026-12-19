@@ -1,11 +1,12 @@
 # Zabayen - Min Al Dhafra | زباين: proof for the judges
 
 Everything the judges need in one place: what works, how it works, how to run it, what is new, and what is real.
-Track 2 (Community) · Team Nakhla · Version 16 (19 Dec 2026)
+Track 2 (Community) · Team Nakhla · Version 17 (19 Dec 2026)
 
 ## 1. Try it in 2 minutes
 **Live app:** https://yasminbudaham.github.io/zabayen-showcase/ (any phone or laptop, no install, English and Arabic)
 **Demo video:** https://yasminbudaham.github.io/zabayen-showcase/docs/videos.html?only=demo
+**Pitch deck:** https://yasminbudaham.github.io/zabayen-showcase/docs/deck.html (English and Arabic)
 **Phone view on a laptop:** https://yasminbudaham.github.io/zabayen-showcase/docs/phone.html
 
 | Try this | How | What you should see |
@@ -46,7 +47,16 @@ All accounts: [docs/TRY_THE_DEMO.md](docs/TRY_THE_DEMO.md)
 
 **Data flow:** buyer scans the QR card at a festival stall → saves the shop → orders (pickup or delivery) → shared database (`items` table) → the owner confirms → ready → delivered or picked up → the buyer tracks it with the ZB- number and gets a Khatm book stamp.
 
-**Data structure (prototype):** one Supabase table, `items`. Each row is one record (a business with its products, an order, an account, a festival) with its details as JSON. An order keeps: `code` (ZB-1061), `biz`, `items` (product, quantity, price), `total`, `method` (pickup or delivery), `status`, the buyer's name and mobile, and the history of changes. The full table design for the pilot: [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md). Flows for every role: [docs/flows/](docs/flows/README.md).
+**Data structure (prototype):** one Supabase table, `items`. Each row is one record (a business with its products, an order, an account, a festival) with its details as JSON. An order keeps: `code` (ZB-1061), `biz`, `items` (product, quantity, price), `total`, `method` (pickup or delivery), `status`, the buyer's name and mobile, and the history of changes. The full table design for the pilot: [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md). 
+
+**Flows by type of user** (what each user can see and do):
+- [Guest buyer (no account)](docs/flows/guest-buyer.md)
+- [Registered buyer](docs/flows/registered-buyer.md)
+- [Business owner](docs/flows/business-owner.md)
+- [Business manager](docs/flows/business-manager.md)
+- [Festival organiser](docs/flows/festival-organiser.md)
+- [Admin](docs/flows/admin.md)
+- [Support](docs/flows/support.md)
 
 ## 4. Technical notes
 - Plain HTML, CSS and JavaScript. **No build step.** Main files: `index.html`, `app.js` (all pages), `data.js` (example businesses, festivals, demo accounts), `cloud.js` (shared database sync), `sw.js` (works offline after the first visit).
