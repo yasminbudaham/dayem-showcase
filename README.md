@@ -12,7 +12,7 @@ Tatweer Hackathon Edition 2 · Track 2: Community · Al Dhafra</p>
 </p>
 
 <p align="center">
-<a href="README.ar.md"><img src="docs/badges/languages-en.png" alt="English and Arabic" height="30"></a> <a href="MILESTONE3.md"><img src="docs/badges/tested-en.png" alt="Tested by real people, 15 to 17 Dec" height="30"></a> <a href="MILESTONE3.md"><img src="docs/badges/milestone3-en.png" alt="Milestone 3 passed" height="30"></a> <a href="docs/CHANGES.md"><img src="docs/badges/version-en.png" alt="Version 14.2" height="30"></a> <a href="docs/DATABASE_PLAN.md"><img src="docs/badges/database-en.png" alt="Shared live database" height="30"></a>
+<a href="README.ar.md"><img src="docs/badges/languages-en.png" alt="English and Arabic" height="30"></a> <a href="MILESTONE3.md"><img src="docs/badges/tested-en.png" alt="Tested by real people, 15 to 17 Dec" height="30"></a> <a href="MILESTONE3.md"><img src="docs/badges/milestone3-en.png" alt="Milestone 3 passed" height="30"></a> <a href="docs/CHANGES.md"><img src="docs/badges/version-en.png" alt="Version 15" height="30"></a> <a href="docs/DATABASE_PLAN.md"><img src="docs/badges/database-en.png" alt="Shared live database" height="30"></a>
 </p>
 
 > **New name:** Zabayen | زباين ("customers" in Emirati) was called **Dayem** until 13 Dec 2026. We renamed it because dayem.ae is an existing project with a similar idea.
@@ -38,7 +38,7 @@ Zabayen keeps that link all year.
 
 Business owners get a shop page, orders with a status, their customers (repeat buyers, birthdays, loyalty gifts), reports by day, week, month and year, and QR cards made automatically. Works in English and Arabic, on phones, tablets and computers, and can be installed on the home screen.
 
-## Status and evidence (updated 17 Dec 2026)
+## Status and evidence (updated 18 Dec 2026)
 **Working now:** QR card to shop, cart and checkout with pickup or delivery, free order confirmation on WhatsApp and alerts on the device, Track pop-up (type only the number), order details, My favourites and order again for registered buyers, business owner dashboard (orders, products with stock and editing with photos, customers and gift tracker, reports with Excel and PDF), festivals and markets with join requests and organiser preview, admin approval, Site settings and support accounts, English and Arabic on all devices, shared Supabase database on (since 15 Dec).
 **Planned:** alerts when the app is closed (web push or email),  sign in with Google, pilot with real business owners. The database plan: [docs/DATABASE_PLAN.md](docs/DATABASE_PLAN.md). Details: [proposal](docs/Zabayen_Proposal_Updated.pdf). Switch on the shared database: [docs/DATABASE_SETUP.md](docs/DATABASE_SETUP.md). Messages after an order (phase 2, after the milestones): [docs/PHASE2_MESSAGES.md](docs/PHASE2_MESSAGES.md).
 
@@ -46,17 +46,27 @@ Business owners get a shop page, orders with a status, their customers (repeat b
 
 - [x] Working prototype, live link, demo video, how-to videos, QR cards
 - [x] Shared online database on (15 Dec): orders reach the owner's phone
-- [x] Feedback form with no sign-in: [feedback/](https://yasminbudaham.github.io/zabayen-showcase/feedback/)
+- [x] Feedback form with no sign-in, anonymous (no name or number): [English](https://yasminbudaham.github.io/zabayen-showcase/feedback/?lang=en) · [العربية](https://yasminbudaham.github.io/zabayen-showcase/feedback/?lang=ar). It has a note for anyone filling it in for someone else, for example an older family member, and asks under-18s to check with a parent or guardian first
 - [x] Tested by real people (2 friends, remotely, 15 Dec), logged in the evidence log, and their feedback changed the app (Version 11)
 - [x] Two more testers on 17 Dec: C (phone view, ZB-1063) found Sign in only on the first page; D (pickup, ZB-1062) did not want the map to open by itself. Both fixed in Version 14
 - [x] **Milestone 3 passed** (result announced 16 Dec 2026)
 - [ ] Pilot with real home businesses: after the hackathon (see the pilot plan)
 
-**Testing:** the first tests took place on 15 Dec 2026, with feedback given by WhatsApp. The online feedback form was added after that, so those answers are copied into the form by the team from 16 Dec. Testing is still going on: new testers fill in the form themselves. [docs/evidence-log.csv](docs/evidence-log.csv) shows which, for each answer.
+**Testing:** the first tests took place on 15 Dec 2026, with feedback given by WhatsApp. The online feedback form was added after that, so those answers are copied into the form by the team from 16 Dec. Testing is still going on: new testers fill in the form themselves. Every real contact and test is logged with its date in [docs/evidence-log.csv](docs/evidence-log.csv), using initials or roles only for privacy, and it shows how each answer came in. If it is not in the log, it is not claimed.
 
-Every real contact is logged with its date in [docs/evidence-log.csv](docs/evidence-log.csv) (initials or roles only, for privacy). If it is not in the log, it is not claimed.
+## Changes since Milestone 3
+Milestone 3 was submitted on 15 Dec 2026. Since then:
+- **From real users:** 2 more testers (17 Dec) changed the app: Sign in on every page, the map opens only when the buyer taps it, and shops show "test" until an admin approves them as Official.
+- **For buyers:** a new How it works page with "Who are you? Pick one" (now with "Buyer with an account"), and the order number stays on screen with Copy and "Done, I saved it" buttons.
+- **For home businesses:** cover pictures on the shop, also in the owner's own page.
+- **Showing it:** pitch deck in English and Arabic, demo and how-to videos, a Guide for Judges, numbers with sources, prices, and the build log below.
+- **Planning:** a pilot plan and "Who runs it and what it costs".
+
+Every change, version by version: [docs/CHANGES.md](docs/CHANGES.md)
 
 ## How Zabayen fits with what already exists
+**What is new:** the shop starts at the festival stall. One QR card turns a festival visitor into a buyer who can order again after the festival ends, with order tracking, while the business keeps its own Instagram and WhatsApp. Selling online is not new; keeping the festival buyer is.
+
 Home businesses already sell at festival souqs and on Instagram and WhatsApp. Zabayen does not replace either; it connects them so a festival buyer becomes a year-round buyer.
 
 | What exists | Where Zabayen adds value |
@@ -113,7 +123,11 @@ A small, measured pilot at one festival:
 
 Why not now: real businesses must agree first, and real buyers' details bring real privacy duties. The shop, the QR cards, the organiser pages and the shared database are ready for it.
 
-### How Zabayen pays for itself (plan after the free first year)
+### Who runs it and what it costs
+**Who runs it:** Team Nakhla runs the app and approves businesses; festival organisers accept the businesses at their festival; each home business runs its own shop and orders. **Buyers never pay.** During the pilot, nobody pays: the first 15 businesses are free for a year, and the app runs on free plans at this size.
+
+**After the free first year:**
+
 | Who | Price | What they get |
 |---|---|---|
 | Buyers | **Free, always** | Scan, order, track, favourites, Khatm book |
@@ -133,8 +147,7 @@ Example: a business that sells 2,000 AED a month through Zabayen pays 100 AED on
 - Sign in with Google, and "fresh batch" alerts for seasonal products
 
 ## Project journey
-<details>
-<summary><b>Build log: how Zabayen grew, 4 to 19 Dec (click to open)</b></summary>
+**Build log: how Zabayen grew, 4 to 19 Dec**
 
 | Stage | Date | What happened |
 |---|---|---|
@@ -144,9 +157,8 @@ Example: a business that sells 2,000 AED a month through Zabayen pays 100 AED on
 | **Update&nbsp;1** | 11&#8209;15&nbsp;Dec | Business owners and managers, renamed from Dayem to Zabayen, festivals and organisers, cart and checkout, favourites, gift tracker, reports, shared database, feedback form. [All changes](docs/CHANGES.md) · [Feedback form](https://yasminbudaham.github.io/zabayen-showcase/feedback/) |
 | **Milestone&nbsp;3** | 16&nbsp;Dec | ✅ **Passed**, with 2 real testers whose feedback changed the app. [Who tested it](MILESTONE3.md) |
 | **Update&nbsp;2** | 17&nbsp;Dec | 2 more testers: Sign in on every page, the map opens only when the buyer taps it, shops show "test" until approved as Official. [Evidence log](docs/evidence-log.csv) · [All changes](docs/CHANGES.md) |
-| **Final** | 19&nbsp;Dec | Final submission. The pilot comes after the hackathon ([pilot plan](#pilot-plan-after-the-hackathon)). |
+| **Final** | 19&nbsp;Dec | Version 15: How it works page, buyer with an account, the order number stays on screen, shop cover pictures. Final submission. The pilot comes after the hackathon ([pilot plan](#pilot-plan-after-the-hackathon)). |
 
-</details>
 
 ## Project files
 | What | Link |

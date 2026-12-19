@@ -4,6 +4,7 @@ Newest first. Every version stays below, so the whole journey can be checked.
 
 | Version | Date | In short |
 |---|---|---|
+| [Version 15](#version-15-18-dec--النسخة-15) | 18-19 Dec | How it works page, buyer with an account, order number stays, owner cover picture, Changes since Milestone 3, Who runs it and what it costs, feedback form note |
 | [Version 14.2](#version-142-17-dec--النسخة-142) | 17 Dec | README in judges' order, English and Arabic pitch decks, loading screen on Try it live, business cover pictures |
 | [Version 14.1](#version-141-17-dec--النسخة-141) | 17 Dec | New README top (judges row first), build log, video slider, numbers with sources, prices, light deck viewer |
 | [Version 14](#version-14-16-dec--النسخة-14) | 16 Dec | Fresh screenshots (Arabic ones in the Arabic README), demo and how-to videos on their own pages, pilot plan, lighter pitch deck cover |
@@ -20,6 +21,22 @@ Newest first. Every version stays below, so the whole journey can be checked.
 | [11 Dec](#11-dec-update--تحديث-11-ديسمبر) | 11 Dec | Showcase README, souq survey app, gifts category and guest sellers, proposal, flowchart |
 | [Check-in 2](#check-in-2-10-dec--المرحلة-الثانية) | 10 Dec | First working prototype in English and Arabic |
 | [Check-in 1](#check-in-1-5-dec--المرحلة-الأولى) | 5 Dec | The idea, the place and the people |
+
+# Version 15 (18 Dec) | النسخة 15
+
+| What changed | Why |
+|---|---|
+| How it works page redesigned: a colour header with the logo, the journey in 4 big steps, "Try it now" tiles, and "Who are you? Pick one" with a timeline and a phone card for each person | The old page was plain; judges and users see the whole idea at a glance |
+| Home: the How it works boxes moved to the How it works page; the home page shows one short "New here? See how it works" link | A shorter home page, and nothing repeated |
+| A direct link to the How it works page now opens it (before, it opened the home page) | Found while testing |
+| README: the build log is always open, not hidden in a closed section | So judges don't miss it |
+| How it works: new person "Buyer with an account" (fatima / Buyer@2026): join, favourites, faster orders, Khatm stamps | Buyers who sign in were missing |
+| After checkout, the thank-you box with the ZB- number stays until you leave the page, with Copy the number and Done, I saved it | On a laptop the number disappeared too fast (seen while testing ZB-1064) |
+| The owner's My business header shows the cover picture too | The cover showed to visitors but not on the owner's page |
+| Evidence log: tester D's row had one column missing; fixed | Found while checking |
+| README: the evidence log is mentioned once, inside the Testing note, instead of twice | Easier to read |
+| README: new "Changes since Milestone 3" section, "What is new" line at the top of How Zabayen fits, and "Who runs it and what it costs" | The organisers recommend a Changes since Milestone 3 section; Novelty and Feasibility are scored |
+| Feedback form: a note for anyone filling it in for someone else (for example an older family member) and for under-18s, in English and Arabic; README and privacy page now link the form in both languages | Tatweer's survey guidance |
 
 # Version 14.2 (17 Dec) | النسخة 14.2
 

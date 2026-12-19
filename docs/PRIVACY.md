@@ -1,6 +1,6 @@
 # Zabayen privacy | خصوصية زباين
 
-Last updated: 16 Dec 2026. Zabayen is a prototype for Tatweer Hackathon Edition 2.
+Last updated: 18 Dec 2026. Zabayen is a prototype for Tatweer Hackathon Edition 2.
 
 ## In short
 - Buyers can browse and order **without an account**.
@@ -26,6 +26,15 @@ Last updated: 16 Dec 2026. Zabayen is a prototype for Tatweer Hackathon Edition 
 The Dhafra Khatm book (Version 11) is made from your own saves and orders; only you see it.
 
 Zabayen does not use cookies for ads, and does not sell or share data.
+
+## Feedback form | نموذج الرأي
+- The form ([English](https://yasminbudaham.github.io/zabayen-showcase/feedback/?lang=en) · [العربية](https://yasminbudaham.github.io/zabayen-showcase/feedback/?lang=ar)) needs no sign-in and asks for **no name, mobile, email or ID**. Answers are used only for this hackathon project.
+- **Filling it in for someone else**, for example an older family member: read the questions to them, ask if they agree, and write their answers, not yours.
+- **Under 18:** please ask a parent or guardian before you answer. The project does not look for testers under 18.
+
+- النموذج ([العربية](https://yasminbudaham.github.io/zabayen-showcase/feedback/?lang=ar) · [English](https://yasminbudaham.github.io/zabayen-showcase/feedback/?lang=en)) بدون تسجيل دخول، ولا يطلب **اسماً أو رقم هاتف أو بريداً أو رقم هوية**. تُستخدم الإجابات لمشروع الهاكاثون فقط.
+- **إذا كنت تعبّئه عن شخص آخر**، مثل أحد كبار السن في العائلة: اقرأ له الأسئلة، واسأله إذا كان موافقاً، واكتب إجاباته هو لا إجاباتك.
+- **أقل من 18 سنة:** اسأل ولي أمرك قبل أن تجيب. المشروع لا يبحث عن مختبرين أقل من 18 سنة.
 
 ## How long it is kept
 - Prototype: until you delete it, or the browser data is cleared.
